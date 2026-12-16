@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "chitram": {
+      "command": "python3",
+      "args": [
+        "/workspace/chitram/mcp/server.py"
+      ],
+      "env": {
+        "CHITRAM_JOBS_DIR": "/workspace/chitram/data/jobs"
+      }
+    }
+  }
+}

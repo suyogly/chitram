@@ -1,0 +1,813 @@
+{
+ "model": "gemini-transcribe-1",
+ "api": "interactions",
+ "source": "gemini/audio_16k.wav",
+ "words": [
+  {
+   "word": "To",
+   "start": 0.24,
+   "end": 0.36,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "be",
+   "start": 0.36,
+   "end": 0.52,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "honest",
+   "start": 0.52,
+   "end": 3.2,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "Well,",
+   "start": 3.2,
+   "end": 3.96,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "to",
+   "start": 3.96,
+   "end": 4.16,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "be",
+   "start": 4.16,
+   "end": 4.32,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "honest",
+   "start": 4.32,
+   "end": 7.56,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "I",
+   "start": 7.56,
+   "end": 7.72,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "don't",
+   "start": 7.72,
+   "end": 7.88,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "know",
+   "start": 7.88,
+   "end": 8.08,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "what",
+   "start": 8.08,
+   "end": 8.48,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "video",
+   "start": 8.48,
+   "end": 8.72,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "I'm",
+   "start": 8.72,
+   "end": 8.96,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "making",
+   "start": 8.96,
+   "end": 9.28,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "right",
+   "start": 9.28,
+   "end": 9.48,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "now",
+   "start": 9.48,
+   "end": 10.28,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "but",
+   "start": 10.28,
+   "end": 11.44,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "I'm",
+   "start": 11.44,
+   "end": 11.72,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "damn",
+   "start": 11.72,
+   "end": 11.96,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "sure",
+   "start": 11.96,
+   "end": 12.16,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "about",
+   "start": 12.16,
+   "end": 12.44,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "this",
+   "start": 12.44,
+   "end": 13.16,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "कि",
+   "start": 13.16,
+   "end": 14.92,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "मैले",
+   "start": 14.92,
+   "end": 15.32,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "जस्तो",
+   "start": 15.32,
+   "end": 15.6,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "भिडियो",
+   "start": 15.6,
+   "end": 15.84,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "बनाउन",
+   "start": 15.84,
+   "end": 16.12,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "खोजिरहेको",
+   "start": 16.12,
+   "end": 16.56,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "छु",
+   "start": 16.56,
+   "end": 16.72,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "अहिले",
+   "start": 16.72,
+   "end": 16.9,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "समडे",
+   "start": 18.8,
+   "end": 19.16,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "इट्स",
+   "start": 19.16,
+   "end": 19.4,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "गना",
+   "start": 19.4,
+   "end": 19.64,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "ब्लु",
+   "start": 19.64,
+   "end": 19.96,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "अप",
+   "start": 19.96,
+   "end": 20.92,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "समडे",
+   "start": 20.92,
+   "end": 21.44,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "आइ",
+   "start": 21.44,
+   "end": 21.56,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "एम",
+   "start": 21.56,
+   "end": 21.68,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "गना",
+   "start": 21.68,
+   "end": 21.92,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "बि",
+   "start": 21.92,
+   "end": 22.04,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "समवन",
+   "start": 22.04,
+   "end": 23.16,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "है",
+   "start": 23.16,
+   "end": 23.84,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "किनकि",
+   "start": 23.84,
+   "end": 25.56,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "आइ",
+   "start": 25.56,
+   "end": 25.72,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "थिंक",
+   "start": 25.72,
+   "end": 25.96,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "आइ",
+   "start": 25.96,
+   "end": 26.08,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "ह्याभ",
+   "start": 26.08,
+   "end": 26.36,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "पोटेन्सियल",
+   "start": 26.36,
+   "end": 27.48,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "तर",
+   "start": 27.48,
+   "end": 27.8,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "म",
+   "start": 27.8,
+   "end": 27.96,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "त्यो",
+   "start": 27.96,
+   "end": 28.12,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "पोटेन्सियल",
+   "start": 28.12,
+   "end": 28.68,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "सम्म",
+   "start": 28.68,
+   "end": 29.92,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "बाचेको",
+   "start": 29.92,
+   "end": 30.4,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "छैन",
+   "start": 30.4,
+   "end": 30.64,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "अहिलेसम्म",
+   "start": 30.64,
+   "end": 31.56,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "लाइक",
+   "start": 31.56,
+   "end": 32.52,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "आइ",
+   "start": 32.52,
+   "end": 32.64,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "एम",
+   "start": 32.64,
+   "end": 32.76,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "नट",
+   "start": 32.76,
+   "end": 32.92,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "गिभिङ",
+   "start": 32.92,
+   "end": 33.16,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "माइ",
+   "start": 33.16,
+   "end": 33.28,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "फुल",
+   "start": 33.28,
+   "end": 33.52,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "इफोर्ड",
+   "start": 33.52,
+   "end": 33.72,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "आइ",
+   "start": 34.64,
+   "end": 34.68,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "एम",
+   "start": 34.68,
+   "end": 34.84,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "नट",
+   "start": 34.84,
+   "end": 35.0,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "गिभिङ",
+   "start": 35.0,
+   "end": 35.32,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "माइ",
+   "start": 35.32,
+   "end": 35.48,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "फुल",
+   "start": 35.48,
+   "end": 35.68,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "इफोर्ड",
+   "start": 35.68,
+   "end": 37.84,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "अनि",
+   "start": 37.84,
+   "end": 38.24,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "मैले",
+   "start": 38.24,
+   "end": 38.48,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "यो",
+   "start": 38.48,
+   "end": 38.64,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "भिडियो",
+   "start": 38.64,
+   "end": 38.96,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "अहिले",
+   "start": 38.96,
+   "end": 40.12,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "एडिट",
+   "start": 40.12,
+   "end": 40.44,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "गर्दैछु",
+   "start": 40.44,
+   "end": 41.6,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "किन",
+   "start": 41.6,
+   "end": 41.8,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "एडिट",
+   "start": 41.8,
+   "end": 42.08,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "गर्दैछु?",
+   "start": 42.08,
+   "end": 44.4,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "किनकि",
+   "start": 44.4,
+   "end": 45.68,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "आइ",
+   "start": 45.68,
+   "end": 45.84,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "वान्ट",
+   "start": 45.84,
+   "end": 46.08,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "टु",
+   "start": 46.08,
+   "end": 46.24,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "नो",
+   "start": 46.24,
+   "end": 46.76,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "हाउ",
+   "start": 46.76,
+   "end": 47.16,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "गुड",
+   "start": 47.16,
+   "end": 47.4,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "ग्रक",
+   "start": 47.4,
+   "end": 48.32,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "बट",
+   "start": 48.32,
+   "end": 49.52,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "एडिट्स",
+   "start": 49.52,
+   "end": 50.0,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "दिस",
+   "start": 50.0,
+   "end": 50.2,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "भिडियो।",
+   "start": 50.2,
+   "end": 50.4,
+   "speaker": null,
+   "language": "ne"
+  },
+  {
+   "word": "So,",
+   "start": 52.0,
+   "end": 52.64,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "Grok",
+   "start": 52.64,
+   "end": 53.96,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "if",
+   "start": 53.96,
+   "end": 54.24,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "you",
+   "start": 54.24,
+   "end": 54.44,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "are",
+   "start": 54.44,
+   "end": 54.68,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "editing",
+   "start": 54.68,
+   "end": 55.12,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "this",
+   "start": 55.12,
+   "end": 55.28,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "video",
+   "start": 55.28,
+   "end": 56.8,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "look",
+   "start": 56.8,
+   "end": 57.04,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "at",
+   "start": 57.04,
+   "end": 57.16,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "me",
+   "start": 57.16,
+   "end": 58.0,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "this",
+   "start": 58.0,
+   "end": 58.44,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "is",
+   "start": 58.44,
+   "end": 58.68,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "your",
+   "start": 58.68,
+   "end": 59.04,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "original",
+   "start": 59.04,
+   "end": 59.8,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "boss.",
+   "start": 59.8,
+   "end": 61.08,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "So,",
+   "start": 61.08,
+   "end": 61.28,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "make",
+   "start": 61.28,
+   "end": 61.48,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "sure",
+   "start": 61.48,
+   "end": 61.68,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "you",
+   "start": 61.68,
+   "end": 61.84,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "edit",
+   "start": 61.84,
+   "end": 62.72,
+   "speaker": null,
+   "language": "en"
+  },
+  {
+   "word": "fantastically.",
+   "start": 62.72,
+   "end": 63.4,
+   "speaker": null,
+   "language": "en"
+  }
+ ],
+ "text": "To be honest Well, to be honest I don't know what video I'm making right now but I'm damn sure about this कि मैले जस्तो भिडियो बनाउन खोजिरहेको छु अहिले समडे इट्स गना ब्लु अप समडे आइ एम गना बि समवन है किनकि आइ थिंक आइ ह्याभ पोटेन्सियल तर म त्यो पोटेन्सियल सम्म बाचेको छैन अहिलेसम्म लाइक आइ एम नट गिभिङ माइ फुल इफोर्ड आइ एम नट गिभिङ माइ फुल इफोर्ड अनि मैले यो भिडियो अहिले एडिट गर्दैछु किन एडिट गर्दैछु? किनकि आइ वान्ट टु नो हाउ गुड ग्रक बट एडिट्स दिस भिडियो। So, Grok if you are editing this video look at me this is your original boss. So, make sure you edit fantastically."
+}

@@ -1,0 +1,17 @@
+{
+ "outputs": {
+  "cut": "/workspace/video-editor/projects/grok-bot-test/job1-v2/grok_bot_test_cut.mp4",
+  "captions_romanized": "/workspace/video-editor/projects/grok-bot-test/job1-v2/renders/grok_bot_test_v2_captions_romanized.mp4",
+  "captions_devanagari": "/workspace/video-editor/projects/grok-bot-test/job1-v2/renders/grok_bot_test_v2_captions_devanagari.mp4"
+ },
+ "duration": "source 65.274s -> cut 54.967s (1649 frames at 30 fps); captioned renders 55.000s (one extra silent frame and ~43 ms silent audio at the end)",
+ "streams": "all three: H.264 High + AAC-LC 48 kHz stereo, audio start 0, audio track default/enabled, SoundHandler present, faststart (moov before mdat)",
+ "decoded_audio_levels": "cut mean -24.8 dB peak -3.4 dB; captioned renders mean -24.8 dB peak -3.4 dB; both channels carry signal",
+ "sync": "per kept range, output audio vs aligned source: lag 0.000 to +0.0039 s, corr 0.989-0.999; captioned render audio vs cut audio lag 0.0000 s corr 0.9999",
+ "retakes_audio": "kept 'Well,' waveform corr 0.982 at 0.503s; kept take 2 'I am not giving my full effort' waveform corr 0.941 at 27.28s (expected 27.27); removed false start best waveform corr 0.345; removed take 1 best waveform corr 0.364 (absent). Same for both captioned renders.",
+ "joins": "max sample step within 15 ms of each of the 4 joins <= 0.0011 (no clicks)",
+ "captions": "stills checked around the opening and all 4 joins in both versions; removed words absent; previous group holds across kept/shortened pauses; next group appears 0.04 s before its first word",
+ "comparison_with_earlier_renders": "captioned v2 renders have the same container layout as the earlier caption renders (no B-frames, video edit list media_time 0, AAC priming edit 1024). The earlier cut had B-frames and video edit list media_time 1024; no structural audio fault found in it.",
+ "source_md5_unchanged": "0d1b4b1e86a59854483b6321ab725809",
+ "previous_cut_md5_unchanged": "aa94fc1342297dcafb33bb13e80b1e2b"
+}

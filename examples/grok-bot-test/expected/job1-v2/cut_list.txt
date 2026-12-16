@@ -1,0 +1,47 @@
+grok_bot_test.mov - Job 1 v2 cut list (pause rule: cut only silences > 1.5 s, keep 0.5 s air = 0.40 s after + 0.10 s before)
+All source times are on the aligned presentation timeline = video time (transcript times + 0.125375 s).
+Source duration 65.274s -> cut 54.967s
+
+REMOVALS
+ 0     0.000    2.767   2.767  false_start+lead_in    To be honest                             | false start 'To be honest' (words 0-2), abandoned; restarted as 'Well, to be honest...' (words 3-6). Last clean take kept. The loud non-speech sound at 0.13-0.28s before it is removed with the lead-in. / opening after removed false start: 1.87s remaining silence > 1.50s, kept 0.50s before first kept speech
+ 1     5.267    7.567   2.300  pause                  -                                        | silence 2.82s > 1.50s shortened, leaving 0.40s after outgoing speech and 0.10s before incoming speech (0.50s air)
+ 2    31.600   34.000   2.400  retake                 like I am not giving my full effort      | repeated line 'like I am not giving my full effort' (words 56-63, 'like' belongs to the discarded take), said again cleanly at words 64-70. Last clean take kept.
+ 3    36.467   37.867   1.400  pause                  -                                        | silence 1.91s > 1.50s shortened, leaving 0.40s after outgoing speech and 0.10s before incoming speech (0.50s air)
+ 4    43.033   44.467   1.433  pause                  -                                        | silence 1.95s > 1.50s shortened, leaving 0.40s after outgoing speech and 0.10s before incoming speech (0.50s air)
+
+PAUSES (silence measured from Silero + RMS speech edges)
+  lead_in    0.000-  3.270 gap 3.270 remaining silence 1.870  shorten  kept air 0.500
+  internal   3.550-  4.085 gap 0.535 remaining silence 0.535  keep (<= threshold)  kept air 0.535
+  internal   4.850-  7.670 gap 2.820 remaining silence 2.820  shorten  kept air 0.500
+  internal   9.810- 10.300 gap 0.490 remaining silence 0.490  keep (<= threshold)  kept air 0.490
+  internal  10.550- 11.565 gap 1.015 remaining silence 1.015  keep (<= threshold)  kept air 1.015
+  internal  13.110- 13.310 gap 0.200 remaining silence 0.200  keep (<= threshold)  kept air 0.200
+  internal  14.020- 14.970 gap 0.950 remaining silence 0.950  keep (<= threshold)  kept air 0.950
+  internal  17.120- 18.420 gap 1.300 remaining silence 1.300  keep (<= threshold)  kept air 1.300
+  internal  20.150- 21.080 gap 0.930 remaining silence 0.930  keep (<= threshold)  kept air 0.930
+  internal  22.510- 23.290 gap 0.780 remaining silence 0.780  keep (<= threshold)  kept air 0.780
+  internal  23.520- 24.000 gap 0.480 remaining silence 0.480  keep (<= threshold)  kept air 0.480
+  internal  24.900- 25.685 gap 0.785 remaining silence 0.785  keep (<= threshold)  kept air 0.785
+  internal  27.060- 27.605 gap 0.545 remaining silence 0.545  keep (<= threshold)  kept air 0.545
+  internal  29.220- 29.920 gap 0.700 remaining silence 0.700  keep (<= threshold)  kept air 0.700
+  internal  31.220- 34.740 gap 3.520 remaining silence 1.115  keep (<= threshold)  kept air 1.115
+  internal  36.060- 37.970 gap 1.910 remaining silence 1.910  shorten  kept air 0.500
+  internal  39.510- 40.290 gap 0.780 remaining silence 0.780  keep (<= threshold)  kept air 0.780
+  internal  41.000- 41.725 gap 0.725 remaining silence 0.725  keep (<= threshold)  kept air 0.725
+  internal  42.620- 44.570 gap 1.950 remaining silence 1.950  shorten  kept air 0.500
+  internal  45.430- 45.805 gap 0.375 remaining silence 0.375  keep (<= threshold)  kept air 0.375
+  internal  48.740- 49.620 gap 0.880 remaining silence 0.880  keep (<= threshold)  kept air 0.880
+  internal  50.670- 52.080 gap 1.410 remaining silence 1.410  keep (<= threshold)  kept air 1.410
+  internal  53.280- 54.085 gap 0.805 remaining silence 0.805  keep (<= threshold)  kept air 0.805
+  internal  55.700- 56.910 gap 1.210 remaining silence 1.210  keep (<= threshold)  kept air 1.210
+  internal  57.460- 58.010 gap 0.550 remaining silence 0.550  keep (<= threshold)  kept air 0.550
+  internal  60.400- 61.205 gap 0.805 remaining silence 0.805  keep (<= threshold)  kept air 0.805
+  internal  62.360- 62.820 gap 0.460 remaining silence 0.460  keep (<= threshold)  kept air 0.460
+  tail      63.780- 65.274 gap 1.494 remaining silence 1.494  keep (<= threshold)  kept air 1.494
+
+KEEP RANGES (source -> new)
+ 0  src    2.767-   5.267 -> new    0.000-   2.500
+ 1  src    7.567-  31.600 -> new    2.500-  26.533
+ 2  src   34.000-  36.467 -> new   26.533-  29.000
+ 3  src   37.867-  43.033 -> new   29.000-  34.167
+ 4  src   44.467-  65.267 -> new   34.167-  54.967

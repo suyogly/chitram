@@ -1,0 +1,1103 @@
+{
+ "dropped_token_indices": [
+  0,
+  1,
+  2,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63
+ ],
+ "notes": [
+  {
+   "split_group": "To be honest Well,",
+   "kept": "Well,",
+   "removed": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "split_group": "bacheko chaina ahilesamma like",
+   "kept": "bacheko chaina ahilesamma",
+   "removed": [
+    56
+   ]
+  },
+  {
+   "dropped_group": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "token_indices": [
+    57,
+    58,
+    59,
+    60
+   ]
+  },
+  {
+   "dropped_group": [
+    null,
+    null,
+    null
+   ],
+   "token_indices": [
+    61,
+    62,
+    63
+   ]
+  }
+ ],
+ "offset_added_s": 0.125375,
+ "duration": 54.9667,
+ "words": [
+  {
+   "i": 3,
+   "text": "Well,",
+   "start": 0.559,
+   "end": 0.783,
+   "orig": "Well,",
+   "src_start": 3.325,
+   "src_end": 4.085,
+   "speech_end": 3.55
+  },
+  {
+   "i": 4,
+   "text": "to",
+   "start": 1.319,
+   "end": 1.519,
+   "orig": "to",
+   "src_start": 4.085,
+   "src_end": 4.285,
+   "speech_end": 4.85
+  },
+  {
+   "i": 5,
+   "text": "be",
+   "start": 1.519,
+   "end": 1.679,
+   "orig": "be",
+   "src_start": 4.285,
+   "src_end": 4.445,
+   "speech_end": 4.85
+  },
+  {
+   "i": 6,
+   "text": "honest",
+   "start": 1.679,
+   "end": 2.083,
+   "orig": "honest",
+   "src_start": 4.445,
+   "src_end": 7.685,
+   "speech_end": 4.85
+  },
+  {
+   "i": 7,
+   "text": "I",
+   "start": 2.619,
+   "end": 2.779,
+   "orig": "I",
+   "src_start": 7.685,
+   "src_end": 7.845,
+   "speech_end": 9.81
+  },
+  {
+   "i": 8,
+   "text": "don't",
+   "start": 2.779,
+   "end": 2.939,
+   "orig": "don't",
+   "src_start": 7.845,
+   "src_end": 8.005,
+   "speech_end": 9.81
+  },
+  {
+   "i": 9,
+   "text": "know",
+   "start": 2.939,
+   "end": 3.139,
+   "orig": "know",
+   "src_start": 8.005,
+   "src_end": 8.205,
+   "speech_end": 9.81
+  },
+  {
+   "i": 10,
+   "text": "what",
+   "start": 3.139,
+   "end": 3.539,
+   "orig": "what",
+   "src_start": 8.205,
+   "src_end": 8.605,
+   "speech_end": 9.81
+  },
+  {
+   "i": 11,
+   "text": "video",
+   "start": 3.539,
+   "end": 3.779,
+   "orig": "video",
+   "src_start": 8.605,
+   "src_end": 8.845,
+   "speech_end": 9.81
+  },
+  {
+   "i": 12,
+   "text": "I'm",
+   "start": 3.779,
+   "end": 4.019,
+   "orig": "I'm",
+   "src_start": 8.845,
+   "src_end": 9.085,
+   "speech_end": 9.81
+  },
+  {
+   "i": 13,
+   "text": "making",
+   "start": 4.019,
+   "end": 4.339,
+   "orig": "making",
+   "src_start": 9.085,
+   "src_end": 9.405,
+   "speech_end": 9.81
+  },
+  {
+   "i": 14,
+   "text": "right",
+   "start": 4.339,
+   "end": 4.539,
+   "orig": "right",
+   "src_start": 9.405,
+   "src_end": 9.605,
+   "speech_end": 9.81
+  },
+  {
+   "i": 15,
+   "text": "now",
+   "start": 4.539,
+   "end": 4.743,
+   "orig": "now",
+   "src_start": 9.605,
+   "src_end": 10.405,
+   "speech_end": 9.81
+  },
+  {
+   "i": 16,
+   "text": "but",
+   "start": 5.339,
+   "end": 5.483,
+   "orig": "but",
+   "src_start": 10.405,
+   "src_end": 11.565,
+   "speech_end": 10.55
+  },
+  {
+   "i": 17,
+   "text": "I'm",
+   "start": 6.499,
+   "end": 6.779,
+   "orig": "I'm",
+   "src_start": 11.565,
+   "src_end": 11.845,
+   "speech_end": 13.11
+  },
+  {
+   "i": 18,
+   "text": "damn",
+   "start": 6.779,
+   "end": 7.019,
+   "orig": "damn",
+   "src_start": 11.845,
+   "src_end": 12.085,
+   "speech_end": 13.11
+  },
+  {
+   "i": 19,
+   "text": "sure",
+   "start": 7.019,
+   "end": 7.219,
+   "orig": "sure",
+   "src_start": 12.085,
+   "src_end": 12.285,
+   "speech_end": 13.11
+  },
+  {
+   "i": 20,
+   "text": "about",
+   "start": 7.219,
+   "end": 7.499,
+   "orig": "about",
+   "src_start": 12.285,
+   "src_end": 12.565,
+   "speech_end": 13.11
+  },
+  {
+   "i": 21,
+   "text": "this",
+   "start": 7.499,
+   "end": 8.043,
+   "orig": "this",
+   "src_start": 12.565,
+   "src_end": 13.285,
+   "speech_end": 13.11
+  },
+  {
+   "i": 22,
+   "text": "ki",
+   "start": 8.219,
+   "end": 8.953,
+   "orig": "कि",
+   "src_start": 13.285,
+   "src_end": 15.045,
+   "speech_end": 14.02
+  },
+  {
+   "i": 23,
+   "text": "maile",
+   "start": 9.979,
+   "end": 10.379,
+   "orig": "मैले",
+   "src_start": 15.045,
+   "src_end": 15.445,
+   "speech_end": 17.12
+  },
+  {
+   "i": 24,
+   "text": "jasto",
+   "start": 10.379,
+   "end": 10.659,
+   "orig": "जस्तो",
+   "src_start": 15.445,
+   "src_end": 15.725,
+   "speech_end": 17.12
+  },
+  {
+   "i": 25,
+   "text": "video",
+   "start": 10.659,
+   "end": 10.899,
+   "orig": "भिडियो",
+   "src_start": 15.725,
+   "src_end": 15.965,
+   "speech_end": 17.12
+  },
+  {
+   "i": 26,
+   "text": "banauna",
+   "start": 10.899,
+   "end": 11.179,
+   "orig": "बनाउन",
+   "src_start": 15.965,
+   "src_end": 16.245,
+   "speech_end": 17.12
+  },
+  {
+   "i": 27,
+   "text": "khojiraheko",
+   "start": 11.179,
+   "end": 11.619,
+   "orig": "खोजिरहेको",
+   "src_start": 16.245,
+   "src_end": 16.685,
+   "speech_end": 17.12
+  },
+  {
+   "i": 28,
+   "text": "chu",
+   "start": 11.619,
+   "end": 11.779,
+   "orig": "छु",
+   "src_start": 16.685,
+   "src_end": 16.845,
+   "speech_end": 17.12
+  },
+  {
+   "i": 29,
+   "text": "ahile",
+   "start": 11.779,
+   "end": 11.959,
+   "orig": "अहिले",
+   "src_start": 16.845,
+   "src_end": 17.025,
+   "speech_end": 17.12
+  },
+  {
+   "i": 30,
+   "text": "someday",
+   "start": 13.859,
+   "end": 14.219,
+   "orig": "समडे",
+   "src_start": 18.925,
+   "src_end": 19.285,
+   "speech_end": 20.15
+  },
+  {
+   "i": 31,
+   "text": "it's",
+   "start": 14.219,
+   "end": 14.459,
+   "orig": "इट्स",
+   "src_start": 19.285,
+   "src_end": 19.525,
+   "speech_end": 20.15
+  },
+  {
+   "i": 32,
+   "text": "gonna",
+   "start": 14.459,
+   "end": 14.699,
+   "orig": "गना",
+   "src_start": 19.525,
+   "src_end": 19.765,
+   "speech_end": 20.15
+  },
+  {
+   "i": 33,
+   "text": "blow",
+   "start": 14.699,
+   "end": 15.019,
+   "orig": "ब्लु",
+   "src_start": 19.765,
+   "src_end": 20.085,
+   "speech_end": 20.15
+  },
+  {
+   "i": 34,
+   "text": "up",
+   "start": 15.019,
+   "end": 15.083,
+   "orig": "अप",
+   "src_start": 20.085,
+   "src_end": 21.045,
+   "speech_end": 20.15
+  },
+  {
+   "i": 35,
+   "text": "someday",
+   "start": 15.979,
+   "end": 16.499,
+   "orig": "समडे",
+   "src_start": 21.045,
+   "src_end": 21.565,
+   "speech_end": 22.51
+  },
+  {
+   "i": 36,
+   "text": "I",
+   "start": 16.499,
+   "end": 16.619,
+   "orig": "आइ",
+   "src_start": 21.565,
+   "src_end": 21.685,
+   "speech_end": 22.51
+  },
+  {
+   "i": 37,
+   "text": "am",
+   "start": 16.619,
+   "end": 16.739,
+   "orig": "एम",
+   "src_start": 21.685,
+   "src_end": 21.805,
+   "speech_end": 22.51
+  },
+  {
+   "i": 38,
+   "text": "gonna",
+   "start": 16.739,
+   "end": 16.979,
+   "orig": "गना",
+   "src_start": 21.805,
+   "src_end": 22.045,
+   "speech_end": 22.51
+  },
+  {
+   "i": 39,
+   "text": "be",
+   "start": 16.979,
+   "end": 17.099,
+   "orig": "बि",
+   "src_start": 22.045,
+   "src_end": 22.165,
+   "speech_end": 22.51
+  },
+  {
+   "i": 40,
+   "text": "someone",
+   "start": 17.099,
+   "end": 17.443,
+   "orig": "समवन",
+   "src_start": 22.165,
+   "src_end": 23.285,
+   "speech_end": 22.51
+  },
+  {
+   "i": 41,
+   "text": "hai",
+   "start": 18.219,
+   "end": 18.453,
+   "orig": "है",
+   "src_start": 23.285,
+   "src_end": 23.965,
+   "speech_end": 23.52
+  },
+  {
+   "i": 42,
+   "text": "kinki",
+   "start": 18.899,
+   "end": 19.833,
+   "orig": "किनकि",
+   "src_start": 23.965,
+   "src_end": 25.685,
+   "speech_end": 24.9
+  },
+  {
+   "i": 43,
+   "text": "I",
+   "start": 20.619,
+   "end": 20.779,
+   "orig": "आइ",
+   "src_start": 25.685,
+   "src_end": 25.845,
+   "speech_end": 27.06
+  },
+  {
+   "i": 44,
+   "text": "think",
+   "start": 20.779,
+   "end": 21.019,
+   "orig": "थिंक",
+   "src_start": 25.845,
+   "src_end": 26.085,
+   "speech_end": 27.06
+  },
+  {
+   "i": 45,
+   "text": "I",
+   "start": 21.019,
+   "end": 21.139,
+   "orig": "आइ",
+   "src_start": 26.085,
+   "src_end": 26.205,
+   "speech_end": 27.06
+  },
+  {
+   "i": 46,
+   "text": "have",
+   "start": 21.139,
+   "end": 21.419,
+   "orig": "ह्याभ",
+   "src_start": 26.205,
+   "src_end": 26.485,
+   "speech_end": 27.06
+  },
+  {
+   "i": 47,
+   "text": "potential",
+   "start": 21.419,
+   "end": 21.993,
+   "orig": "पोटेन्सियल",
+   "src_start": 26.485,
+   "src_end": 27.605,
+   "speech_end": 27.06
+  },
+  {
+   "i": 48,
+   "text": "tar",
+   "start": 22.539,
+   "end": 22.859,
+   "orig": "तर",
+   "src_start": 27.605,
+   "src_end": 27.925,
+   "speech_end": 29.22
+  },
+  {
+   "i": 49,
+   "text": "ma",
+   "start": 22.859,
+   "end": 23.019,
+   "orig": "म",
+   "src_start": 27.925,
+   "src_end": 28.085,
+   "speech_end": 29.22
+  },
+  {
+   "i": 50,
+   "text": "tyo",
+   "start": 23.019,
+   "end": 23.179,
+   "orig": "त्यो",
+   "src_start": 28.085,
+   "src_end": 28.245,
+   "speech_end": 29.22
+  },
+  {
+   "i": 51,
+   "text": "potential",
+   "start": 23.179,
+   "end": 23.739,
+   "orig": "पोटेन्सियल",
+   "src_start": 28.245,
+   "src_end": 28.805,
+   "speech_end": 29.22
+  },
+  {
+   "i": 52,
+   "text": "samma",
+   "start": 23.739,
+   "end": 24.153,
+   "orig": "सम्म",
+   "src_start": 28.805,
+   "src_end": 30.045,
+   "speech_end": 29.22
+  },
+  {
+   "i": 53,
+   "text": "bacheko",
+   "start": 24.979,
+   "end": 25.459,
+   "orig": "बाचेको",
+   "src_start": 30.045,
+   "src_end": 30.525,
+   "speech_end": 31.22
+  },
+  {
+   "i": 54,
+   "text": "chaina",
+   "start": 25.459,
+   "end": 25.699,
+   "orig": "छैन",
+   "src_start": 30.525,
+   "src_end": 30.765,
+   "speech_end": 31.22
+  },
+  {
+   "i": 55,
+   "text": "ahilesamma",
+   "start": 25.699,
+   "end": 26.153,
+   "orig": "अहिलेसम्म",
+   "src_start": 30.765,
+   "src_end": 31.685,
+   "speech_end": 31.22
+  },
+  {
+   "i": 64,
+   "text": "I",
+   "start": 27.299,
+   "end": 27.349,
+   "orig": "आइ",
+   "src_start": 34.765,
+   "src_end": 34.805,
+   "speech_end": 36.06
+  },
+  {
+   "i": 65,
+   "text": "am",
+   "start": 27.339,
+   "end": 27.499,
+   "orig": "एम",
+   "src_start": 34.805,
+   "src_end": 34.965,
+   "speech_end": 36.06
+  },
+  {
+   "i": 66,
+   "text": "not",
+   "start": 27.499,
+   "end": 27.659,
+   "orig": "नट",
+   "src_start": 34.965,
+   "src_end": 35.125,
+   "speech_end": 36.06
+  },
+  {
+   "i": 67,
+   "text": "giving",
+   "start": 27.659,
+   "end": 27.979,
+   "orig": "गिभिङ",
+   "src_start": 35.125,
+   "src_end": 35.445,
+   "speech_end": 36.06
+  },
+  {
+   "i": 68,
+   "text": "my",
+   "start": 27.979,
+   "end": 28.139,
+   "orig": "माइ",
+   "src_start": 35.445,
+   "src_end": 35.605,
+   "speech_end": 36.06
+  },
+  {
+   "i": 69,
+   "text": "full",
+   "start": 28.139,
+   "end": 28.339,
+   "orig": "फुल",
+   "src_start": 35.605,
+   "src_end": 35.805,
+   "speech_end": 36.06
+  },
+  {
+   "i": 70,
+   "text": "effort",
+   "start": 28.339,
+   "end": 28.593,
+   "orig": "इफोर्ड",
+   "src_start": 35.805,
+   "src_end": 37.965,
+   "speech_end": 36.06
+  },
+  {
+   "i": 71,
+   "text": "ani",
+   "start": 29.099,
+   "end": 29.499,
+   "orig": "अनि",
+   "src_start": 37.965,
+   "src_end": 38.365,
+   "speech_end": 39.51
+  },
+  {
+   "i": 72,
+   "text": "maile",
+   "start": 29.499,
+   "end": 29.739,
+   "orig": "मैले",
+   "src_start": 38.365,
+   "src_end": 38.605,
+   "speech_end": 39.51
+  },
+  {
+   "i": 73,
+   "text": "yo",
+   "start": 29.739,
+   "end": 29.899,
+   "orig": "यो",
+   "src_start": 38.605,
+   "src_end": 38.765,
+   "speech_end": 39.51
+  },
+  {
+   "i": 74,
+   "text": "video",
+   "start": 29.899,
+   "end": 30.219,
+   "orig": "भिडियो",
+   "src_start": 38.765,
+   "src_end": 39.085,
+   "speech_end": 39.51
+  },
+  {
+   "i": 75,
+   "text": "ahile",
+   "start": 30.219,
+   "end": 30.643,
+   "orig": "अहिले",
+   "src_start": 39.085,
+   "src_end": 40.245,
+   "speech_end": 39.51
+  },
+  {
+   "i": 76,
+   "text": "edit",
+   "start": 31.379,
+   "end": 31.699,
+   "orig": "एडिट",
+   "src_start": 40.245,
+   "src_end": 40.565,
+   "speech_end": 41.0
+  },
+  {
+   "i": 77,
+   "text": "gardeichu",
+   "start": 31.699,
+   "end": 32.133,
+   "orig": "गर्दैछु",
+   "src_start": 40.565,
+   "src_end": 41.725,
+   "speech_end": 41.0
+  },
+  {
+   "i": 78,
+   "text": "kin",
+   "start": 32.859,
+   "end": 33.059,
+   "orig": "किन",
+   "src_start": 41.725,
+   "src_end": 41.925,
+   "speech_end": 42.62
+  },
+  {
+   "i": 79,
+   "text": "edit",
+   "start": 33.059,
+   "end": 33.339,
+   "orig": "एडिट",
+   "src_start": 41.925,
+   "src_end": 42.205,
+   "speech_end": 42.62
+  },
+  {
+   "i": 80,
+   "text": "gardeichu?",
+   "start": 33.339,
+   "end": 33.753,
+   "orig": "गर्दैछु?",
+   "src_start": 42.205,
+   "src_end": 44.525,
+   "speech_end": 42.62
+  },
+  {
+   "i": 81,
+   "text": "kinki",
+   "start": 34.225,
+   "end": 35.13,
+   "orig": "किनकि",
+   "src_start": 44.525,
+   "src_end": 45.805,
+   "speech_end": 45.43
+  },
+  {
+   "i": 82,
+   "text": "I",
+   "start": 35.505,
+   "end": 35.665,
+   "orig": "आइ",
+   "src_start": 45.805,
+   "src_end": 45.965,
+   "speech_end": 48.74
+  },
+  {
+   "i": 83,
+   "text": "want",
+   "start": 35.665,
+   "end": 35.905,
+   "orig": "वान्ट",
+   "src_start": 45.965,
+   "src_end": 46.205,
+   "speech_end": 48.74
+  },
+  {
+   "i": 84,
+   "text": "to",
+   "start": 35.905,
+   "end": 36.065,
+   "orig": "टु",
+   "src_start": 46.205,
+   "src_end": 46.365,
+   "speech_end": 48.74
+  },
+  {
+   "i": 85,
+   "text": "know",
+   "start": 36.065,
+   "end": 36.585,
+   "orig": "नो",
+   "src_start": 46.365,
+   "src_end": 46.885,
+   "speech_end": 48.74
+  },
+  {
+   "i": 86,
+   "text": "how",
+   "start": 36.585,
+   "end": 36.985,
+   "orig": "हाउ",
+   "src_start": 46.885,
+   "src_end": 47.285,
+   "speech_end": 48.74
+  },
+  {
+   "i": 87,
+   "text": "good",
+   "start": 36.985,
+   "end": 37.225,
+   "orig": "गुड",
+   "src_start": 47.285,
+   "src_end": 47.525,
+   "speech_end": 48.74
+  },
+  {
+   "i": 88,
+   "text": "Grok",
+   "start": 37.225,
+   "end": 38.145,
+   "orig": "ग्रक",
+   "src_start": 47.525,
+   "src_end": 48.445,
+   "speech_end": 48.74
+  },
+  {
+   "i": 89,
+   "text": "bot",
+   "start": 38.145,
+   "end": 38.44,
+   "orig": "बट",
+   "src_start": 48.445,
+   "src_end": 49.645,
+   "speech_end": 48.74
+  },
+  {
+   "i": 90,
+   "text": "edits",
+   "start": 39.345,
+   "end": 39.825,
+   "orig": "एडिट्स",
+   "src_start": 49.645,
+   "src_end": 50.125,
+   "speech_end": 50.67
+  },
+  {
+   "i": 91,
+   "text": "this",
+   "start": 39.825,
+   "end": 40.025,
+   "orig": "दिस",
+   "src_start": 50.125,
+   "src_end": 50.325,
+   "speech_end": 50.67
+  },
+  {
+   "i": 92,
+   "text": "video",
+   "start": 40.025,
+   "end": 40.225,
+   "orig": "भिडियो।",
+   "src_start": 50.325,
+   "src_end": 50.525,
+   "speech_end": 50.67
+  },
+  {
+   "i": 93,
+   "text": "So,",
+   "start": 41.825,
+   "end": 42.465,
+   "orig": "So,",
+   "src_start": 52.125,
+   "src_end": 52.765,
+   "speech_end": 53.28
+  },
+  {
+   "i": 94,
+   "text": "Grok",
+   "start": 42.465,
+   "end": 42.98,
+   "orig": "Grok",
+   "src_start": 52.765,
+   "src_end": 54.085,
+   "speech_end": 53.28
+  },
+  {
+   "i": 95,
+   "text": "if",
+   "start": 43.785,
+   "end": 44.065,
+   "orig": "if",
+   "src_start": 54.085,
+   "src_end": 54.365,
+   "speech_end": 55.7
+  },
+  {
+   "i": 96,
+   "text": "you",
+   "start": 44.065,
+   "end": 44.265,
+   "orig": "you",
+   "src_start": 54.365,
+   "src_end": 54.565,
+   "speech_end": 55.7
+  },
+  {
+   "i": 97,
+   "text": "are",
+   "start": 44.265,
+   "end": 44.505,
+   "orig": "are",
+   "src_start": 54.565,
+   "src_end": 54.805,
+   "speech_end": 55.7
+  },
+  {
+   "i": 98,
+   "text": "editing",
+   "start": 44.505,
+   "end": 44.945,
+   "orig": "editing",
+   "src_start": 54.805,
+   "src_end": 55.245,
+   "speech_end": 55.7
+  },
+  {
+   "i": 99,
+   "text": "this",
+   "start": 44.945,
+   "end": 45.105,
+   "orig": "this",
+   "src_start": 55.245,
+   "src_end": 55.405,
+   "speech_end": 55.7
+  },
+  {
+   "i": 100,
+   "text": "video",
+   "start": 45.105,
+   "end": 45.4,
+   "orig": "video",
+   "src_start": 55.405,
+   "src_end": 56.925,
+   "speech_end": 55.7
+  },
+  {
+   "i": 101,
+   "text": "look",
+   "start": 46.625,
+   "end": 46.865,
+   "orig": "look",
+   "src_start": 56.925,
+   "src_end": 57.165,
+   "speech_end": 57.46
+  },
+  {
+   "i": 102,
+   "text": "at",
+   "start": 46.865,
+   "end": 46.985,
+   "orig": "at",
+   "src_start": 57.165,
+   "src_end": 57.285,
+   "speech_end": 57.46
+  },
+  {
+   "i": 103,
+   "text": "me",
+   "start": 46.985,
+   "end": 47.16,
+   "orig": "me",
+   "src_start": 57.285,
+   "src_end": 58.125,
+   "speech_end": 57.46
+  },
+  {
+   "i": 104,
+   "text": "this",
+   "start": 47.825,
+   "end": 48.265,
+   "orig": "this",
+   "src_start": 58.125,
+   "src_end": 58.565,
+   "speech_end": 60.4
+  },
+  {
+   "i": 105,
+   "text": "is",
+   "start": 48.265,
+   "end": 48.505,
+   "orig": "is",
+   "src_start": 58.565,
+   "src_end": 58.805,
+   "speech_end": 60.4
+  },
+  {
+   "i": 106,
+   "text": "your",
+   "start": 48.505,
+   "end": 48.865,
+   "orig": "your",
+   "src_start": 58.805,
+   "src_end": 59.165,
+   "speech_end": 60.4
+  },
+  {
+   "i": 107,
+   "text": "original",
+   "start": 48.865,
+   "end": 49.625,
+   "orig": "original",
+   "src_start": 59.165,
+   "src_end": 59.925,
+   "speech_end": 60.4
+  },
+  {
+   "i": 108,
+   "text": "boss",
+   "start": 49.625,
+   "end": 50.1,
+   "orig": "boss.",
+   "src_start": 59.925,
+   "src_end": 61.205,
+   "speech_end": 60.4
+  },
+  {
+   "i": 109,
+   "text": "So,",
+   "start": 50.905,
+   "end": 51.105,
+   "orig": "So,",
+   "src_start": 61.205,
+   "src_end": 61.405,
+   "speech_end": 62.36
+  },
+  {
+   "i": 110,
+   "text": "make",
+   "start": 51.105,
+   "end": 51.305,
+   "orig": "make",
+   "src_start": 61.405,
+   "src_end": 61.605,
+   "speech_end": 62.36
+  },
+  {
+   "i": 111,
+   "text": "sure",
+   "start": 51.305,
+   "end": 51.505,
+   "orig": "sure",
+   "src_start": 61.605,
+   "src_end": 61.805,
+   "speech_end": 62.36
+  },
+  {
+   "i": 112,
+   "text": "you",
+   "start": 51.505,
+   "end": 51.665,
+   "orig": "you",
+   "src_start": 61.805,
+   "src_end": 61.965,
+   "speech_end": 62.36
+  },
+  {
+   "i": 113,
+   "text": "edit",
+   "start": 51.665,
+   "end": 52.06,
+   "orig": "edit",
+   "src_start": 61.965,
+   "src_end": 62.845,
+   "speech_end": 62.36
+  },
+  {
+   "i": 114,
+   "text": "fantastically",
+   "start": 52.545,
+   "end": 53.225,
+   "orig": "fantastically.",
+   "src_start": 62.845,
+   "src_end": 63.525,
+   "speech_end": 63.78
+  }
+ ]
+}

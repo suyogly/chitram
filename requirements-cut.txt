@@ -1,0 +1,3 @@
+# Python packages needed by pipeline/original/cut/cut_video.py (versions used for the approved cut on this box)
+numpy==2.5.4
+faster-whisper==1.2.1   # bundles Silero VAD v6 (silero_vad_v6.onnx); brings onnxruntime

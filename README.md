@@ -1,0 +1,79 @@
+# Chitram
+
+Captioning tool + automatic cuts for talking-head videos (Nepali/English). Local backend with an MCP server for
+OpenCode, Claude Code, Codex or Grok Bot. Job folders are scoped by tenant (`data/jobs/<tenant>/<job>`) so a hosted,
+logged-in multi-tenant service can be added later without moving the pipeline.
+
+**Agents: read [skills/chitram/SKILL.md](skills/chitram/SKILL.md) first.**
+
+## Layout
+
+```
+pipeline/original/        exact approved processing code (byte-identical copies, do not edit)
+  cut/cut_video.py          pauses + retakes, v2 rule (1.5 s / 0.5 s air)
+  connectors/gemini-transcribe/  interactions_transcribe.py, server.py (Gemini Transcribe 1, Interactions API)
+  captions/normalize_prompts.py  Gemini 3.5 Flash Lite normalization (romanized, Devanagari+English)
+  captions/build_captions*.py    caption grouping and locked style template
+  job1-v2/build_captions_cut.py  caption remap onto the cut timeline
+  job1-v2/{verify,verify_retakes,check_audio,atoms}.py  verification helpers from the approved run
+pipeline/reference/       older/reference scripts and earlier skill notes
+pipeline/HANDOFF_SHA256SUMS  checksums of the handoff archive contents
+src/chitram/              wrappers: jobs, steps, legacy path handling, CLI
+mcp/server.py             local stdio MCP server (stdlib only) + client config examples
+skills/chitram/SKILL.md   full instructions (linked from .agents/skills, .claude/skills, ./SKILL.md)
+examples/grok-bot-test/   approved inputs, expected outputs, HyperFrames caption templates
+tests/                    regression test reproducing the approved cut and captions
+docs/PROVENANCE.md        what was copied, from where, and every difference
+data/jobs/                job folders (git-ignored)
+```
+
+## Requirements
+
+- Python >= 3.10 for the wrappers (standard library only).
+- A Python with `numpy` and `faster-whisper` (Silero VAD v6) for the cut step. Auto-detected:
+  `/workspace/video-editor/venvs/whisperx/bin/python`, then `.venv-cut/`, then the current Python.
+  Override with `CHITRAM_CUT_PYTHON`. Install with `uv venv .venv-cut && uv pip install -p .venv-cut -r requirements-cut.txt`.
+- `ffmpeg` / `ffprobe`.
+- Node + `npx` for HyperFrames 0.9.99 (`npx --yes hyperframes@0.9.99`), override with `CHITRAM_HYPERFRAMES`.
+- `GEMINI_API_KEY` in the environment for transcription and normalization. Optional: google-genai SDK
+  (`requirements-gemini.txt`) for the original `interactions_transcribe.py`; otherwise the original `server.py` is driven over stdio.
+- Linux user namespaces (`unshare -Urm`) for running the caption builder unchanged; a logged fallback exists.
+
+## Start the MCP server
+
+```
+python3 /path/to/chitram/mcp/server.py
+```
+
+Client configs: see [mcp/README.md](mcp/README.md).
+
+## CLI
+
+```
+export PYTHONPATH=src
+python3 -m chitram doctor
+python3 -m chitram create-job /path/video.mov --job-id myjob
+python3 -m chitram transcribe myjob
+python3 -m chitram normalize myjob
+python3 -m chitram apply-corrections myjob corrections.json     # optional audit fixes
+python3 -m chitram analyze-cut myjob
+python3 -m chitram set-decisions myjob decisions.json
+python3 -m chitram apply-cut myjob
+python3 -m chitram build-captions myjob
+python3 -m chitram render-captions myjob
+python3 -m chitram verify myjob
+```
+
+## Test
+
+```
+CHITRAM_TEST_SOURCE=/workspace/video-editor/projects/grok-bot-test/input/grok_bot_test.mov python3 -m unittest discover -s tests -v
+```
+
+Without `CHITRAM_TEST_SOURCE` the media steps are skipped (the source video is not in the repo).
+
+## Later: hosted multi-tenant
+
+The wrappers are the application layer. A hosted version would add an API (HTTP) and auth in front of the same
+`pipeline.*` functions, map each logged-in user to a `tenant`, store jobs in per-tenant object storage, and run
+steps as queued jobs. Keep `pipeline/original/` unchanged behind that layer.

@@ -1,0 +1,194 @@
+{
+ "candidates": [
+  {
+   "id": 0,
+   "best_match": {
+    "similarity": 1.0,
+    "a": [
+     0,
+     3
+    ],
+    "b": [
+     4,
+     7
+    ],
+    "a_text": "to be honest",
+    "b_text": "to be honest"
+   },
+   "n_hits": 11,
+   "first_span_words": [
+    0,
+    3
+   ],
+   "second_span_words": [
+    4,
+    7
+   ],
+   "between_words": [
+    3
+   ],
+   "first_span_time": [
+    0.365,
+    1.32
+   ],
+   "second_span_time": [
+    4.085,
+    4.9
+   ],
+   "context": "to be honest well to be honest i don't know what"
+  },
+  {
+   "id": 1,
+   "best_match": {
+    "similarity": 0.833,
+    "a": [
+     30,
+     33
+    ],
+    "b": [
+     35,
+     39
+    ],
+    "a_text": "someday it's gonna",
+    "b_text": "someday i am gonna"
+   },
+   "n_hits": 1,
+   "first_span_words": [
+    30,
+    33
+   ],
+   "second_span_words": [
+    35,
+    39
+   ],
+   "between_words": [
+    33,
+    34
+   ],
+   "first_span_time": [
+    18.925,
+    19.765
+   ],
+   "second_span_time": [
+    21.045,
+    22.045
+   ],
+   "context": "banauna khojiraheko chu ahile someday it's gonna blow up someday i am gonna be someone hai kinki"
+  },
+  {
+   "id": 2,
+   "best_match": {
+    "similarity": 1.0,
+    "a": [
+     57,
+     64
+    ],
+    "b": [
+     64,
+     71
+    ],
+    "a_text": "i am not giving my full effort",
+    "b_text": "i am not giving my full effort"
+   },
+   "n_hits": 200,
+   "first_span_words": [
+    57,
+    64
+   ],
+   "second_span_words": [
+    64,
+    71
+   ],
+   "between_words": [],
+   "first_span_time": [
+    32.645,
+    33.845
+   ],
+   "second_span_time": [
+    34.765,
+    36.11
+   ],
+   "context": "bacheko chaina ahilesamma like i am not giving my full effort i am not giving my full effort ani maile yo video"
+  },
+  {
+   "id": 3,
+   "best_match": {
+    "similarity": 1.0,
+    "a": [
+     76,
+     78
+    ],
+    "b": [
+     79,
+     81
+    ],
+    "a_text": "edit gardeichu",
+    "b_text": "edit gardeichu"
+   },
+   "n_hits": 10,
+   "first_span_words": [
+    76,
+    78
+   ],
+   "second_span_words": [
+    79,
+    81
+   ],
+   "between_words": [
+    78
+   ],
+   "first_span_time": [
+    40.245,
+    41.05
+   ],
+   "second_span_time": [
+    41.925,
+    42.67
+   ],
+   "context": "maile yo video ahile edit gardeichu kin edit gardeichu kinki i want to"
+  },
+  {
+   "id": 4,
+   "best_match": {
+    "similarity": 1.0,
+    "a": [
+     91,
+     93
+    ],
+    "b": [
+     99,
+     101
+    ],
+    "a_text": "this video",
+    "b_text": "this video"
+   },
+   "n_hits": 9,
+   "first_span_words": [
+    91,
+    93
+   ],
+   "second_span_words": [
+    99,
+    101
+   ],
+   "between_words": [
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+   ],
+   "first_span_time": [
+    50.125,
+    50.525
+   ],
+   "second_span_time": [
+    55.245,
+    55.75
+   ],
+   "context": "good grok bot edits this video so grok if you are editing this video look at me this"
+  }
+ ],
+ "immediate_word_repetitions_flag_only": []
+}

@@ -1,0 +1,726 @@
+{
+ "source": "/workspace/video-editor/projects/grok-bot-test/input/grok_bot_test.mov",
+ "timeline": "aligned presentation timeline (video time)",
+ "fps": 30.0,
+ "source_duration": 65.27404,
+ "kept_duration_expected": 54.967,
+ "params": {
+  "pause_threshold": 1.5,
+  "pad_after": 0.4,
+  "pad_before": 0.1,
+  "edge_keep": 0.2,
+  "audio_fade_s": 0.03,
+  "min_silence_ms": 250
+ },
+ "keep_ranges": [
+  {
+   "new_start": 0.0,
+   "new_end": 2.5,
+   "source_start": 2.7667,
+   "source_end": 5.2667,
+   "start_frame": 83,
+   "end_frame": 158
+  },
+  {
+   "new_start": 2.5,
+   "new_end": 26.5333,
+   "source_start": 7.5667,
+   "source_end": 31.6,
+   "start_frame": 227,
+   "end_frame": 948
+  },
+  {
+   "new_start": 26.5333,
+   "new_end": 29.0,
+   "source_start": 34.0,
+   "source_end": 36.4667,
+   "start_frame": 1020,
+   "end_frame": 1094
+  },
+  {
+   "new_start": 29.0,
+   "new_end": 34.1667,
+   "source_start": 37.8667,
+   "source_end": 43.0333,
+   "start_frame": 1136,
+   "end_frame": 1291
+  },
+  {
+   "new_start": 34.1667,
+   "new_end": 54.9667,
+   "source_start": 44.4667,
+   "source_end": 65.2667,
+   "start_frame": 1334,
+   "end_frame": 1958
+  }
+ ],
+ "removals": [
+  {
+   "id": 0,
+   "source_start": 0.0,
+   "source_end": 2.7667,
+   "duration": 2.767,
+   "start_frame": 0,
+   "end_frame": 83,
+   "kinds": [
+    "false_start",
+    "lead_in"
+   ],
+   "reasons": [
+    "false start 'To be honest' (words 0-2), abandoned; restarted as 'Well, to be honest...' (words 3-6). Last clean take kept. The loud non-speech sound at 0.13-0.28s before it is removed with the lead-in.",
+    "opening after removed false start: 1.87s remaining silence > 1.50s, kept 0.50s before first kept speech"
+   ],
+   "word_indices": [
+    0,
+    1,
+    2
+   ],
+   "words_original": "To be honest",
+   "words_romanized": "To be honest",
+   "review": false
+  },
+  {
+   "id": 1,
+   "source_start": 5.2667,
+   "source_end": 7.5667,
+   "duration": 2.3,
+   "start_frame": 158,
+   "end_frame": 227,
+   "kinds": [
+    "pause"
+   ],
+   "reasons": [
+    "silence 2.82s > 1.50s shortened, leaving 0.40s after outgoing speech and 0.10s before incoming speech (0.50s air)"
+   ],
+   "word_indices": [],
+   "words_original": "",
+   "words_romanized": "",
+   "review": false
+  },
+  {
+   "id": 2,
+   "source_start": 31.6,
+   "source_end": 34.0,
+   "duration": 2.4,
+   "start_frame": 948,
+   "end_frame": 1020,
+   "kinds": [
+    "retake"
+   ],
+   "reasons": [
+    "repeated line 'like I am not giving my full effort' (words 56-63, 'like' belongs to the discarded take), said again cleanly at words 64-70. Last clean take kept."
+   ],
+   "word_indices": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "words_original": "लाइक आइ एम नट गिभिङ माइ फुल इफोर्ड",
+   "words_romanized": "like I am not giving my full effort",
+   "review": false
+  },
+  {
+   "id": 3,
+   "source_start": 36.4667,
+   "source_end": 37.8667,
+   "duration": 1.4,
+   "start_frame": 1094,
+   "end_frame": 1136,
+   "kinds": [
+    "pause"
+   ],
+   "reasons": [
+    "silence 1.91s > 1.50s shortened, leaving 0.40s after outgoing speech and 0.10s before incoming speech (0.50s air)"
+   ],
+   "word_indices": [],
+   "words_original": "",
+   "words_romanized": "",
+   "review": false
+  },
+  {
+   "id": 4,
+   "source_start": 43.0333,
+   "source_end": 44.4667,
+   "duration": 1.433,
+   "start_frame": 1291,
+   "end_frame": 1334,
+   "kinds": [
+    "pause"
+   ],
+   "reasons": [
+    "silence 1.95s > 1.50s shortened, leaving 0.40s after outgoing speech and 0.10s before incoming speech (0.50s air)"
+   ],
+   "word_indices": [],
+   "words_original": "",
+   "words_romanized": "",
+   "review": false
+  }
+ ],
+ "joins_new_time": [
+  2.5,
+  26.533,
+  29.0,
+  34.167
+ ],
+ "pause_log": [
+  {
+   "kind": "lead_in",
+   "gap_start": 0.0,
+   "gap_end": 3.27,
+   "gap_dur": 3.27,
+   "removed_by_retake_s": 1.4,
+   "remaining_silence_s": 1.87,
+   "next_to_retake": true,
+   "action": "shorten",
+   "kept_air_s": 0.5
+  },
+  {
+   "kind": "internal",
+   "gap_start": 3.55,
+   "gap_end": 4.085,
+   "gap_dur": 0.535,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.535,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.535
+  },
+  {
+   "kind": "internal",
+   "gap_start": 4.85,
+   "gap_end": 7.67,
+   "gap_dur": 2.82,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 2.82,
+   "next_to_retake": false,
+   "action": "shorten",
+   "cut": [
+    5.25,
+    7.57
+   ],
+   "kept_after_s": 0.4,
+   "kept_before_s": 0.1,
+   "kept_air_s": 0.5
+  },
+  {
+   "kind": "internal",
+   "gap_start": 9.81,
+   "gap_end": 10.3,
+   "gap_dur": 0.49,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.49,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.49
+  },
+  {
+   "kind": "internal",
+   "gap_start": 10.55,
+   "gap_end": 11.565,
+   "gap_dur": 1.015,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 1.015,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 1.015
+  },
+  {
+   "kind": "internal",
+   "gap_start": 13.11,
+   "gap_end": 13.31,
+   "gap_dur": 0.2,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.2,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.2
+  },
+  {
+   "kind": "internal",
+   "gap_start": 14.02,
+   "gap_end": 14.97,
+   "gap_dur": 0.95,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.95,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.95
+  },
+  {
+   "kind": "internal",
+   "gap_start": 17.12,
+   "gap_end": 18.42,
+   "gap_dur": 1.3,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 1.3,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 1.3
+  },
+  {
+   "kind": "internal",
+   "gap_start": 20.15,
+   "gap_end": 21.08,
+   "gap_dur": 0.93,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.93,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.93
+  },
+  {
+   "kind": "internal",
+   "gap_start": 22.51,
+   "gap_end": 23.29,
+   "gap_dur": 0.78,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.78,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.78
+  },
+  {
+   "kind": "internal",
+   "gap_start": 23.52,
+   "gap_end": 24.0,
+   "gap_dur": 0.48,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.48,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.48
+  },
+  {
+   "kind": "internal",
+   "gap_start": 24.9,
+   "gap_end": 25.685,
+   "gap_dur": 0.785,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.785,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.785
+  },
+  {
+   "kind": "internal",
+   "gap_start": 27.06,
+   "gap_end": 27.605,
+   "gap_dur": 0.545,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.545,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.545
+  },
+  {
+   "kind": "internal",
+   "gap_start": 29.22,
+   "gap_end": 29.92,
+   "gap_dur": 0.7,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.7,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.7
+  },
+  {
+   "kind": "internal",
+   "gap_start": 31.22,
+   "gap_end": 34.74,
+   "gap_dur": 3.52,
+   "removed_by_retake_s": 2.405,
+   "remaining_silence_s": 1.115,
+   "next_to_retake": true,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 1.115
+  },
+  {
+   "kind": "internal",
+   "gap_start": 36.06,
+   "gap_end": 37.97,
+   "gap_dur": 1.91,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 1.91,
+   "next_to_retake": false,
+   "action": "shorten",
+   "cut": [
+    36.46,
+    37.87
+   ],
+   "kept_after_s": 0.4,
+   "kept_before_s": 0.1,
+   "kept_air_s": 0.5
+  },
+  {
+   "kind": "internal",
+   "gap_start": 39.51,
+   "gap_end": 40.29,
+   "gap_dur": 0.78,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.78,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.78
+  },
+  {
+   "kind": "internal",
+   "gap_start": 41.0,
+   "gap_end": 41.725,
+   "gap_dur": 0.725,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.725,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.725
+  },
+  {
+   "kind": "internal",
+   "gap_start": 42.62,
+   "gap_end": 44.57,
+   "gap_dur": 1.95,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 1.95,
+   "next_to_retake": false,
+   "action": "shorten",
+   "cut": [
+    43.02,
+    44.47
+   ],
+   "kept_after_s": 0.4,
+   "kept_before_s": 0.1,
+   "kept_air_s": 0.5
+  },
+  {
+   "kind": "internal",
+   "gap_start": 45.43,
+   "gap_end": 45.805,
+   "gap_dur": 0.375,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.375,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.375
+  },
+  {
+   "kind": "internal",
+   "gap_start": 48.74,
+   "gap_end": 49.62,
+   "gap_dur": 0.88,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.88,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.88
+  },
+  {
+   "kind": "internal",
+   "gap_start": 50.67,
+   "gap_end": 52.08,
+   "gap_dur": 1.41,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 1.41,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 1.41
+  },
+  {
+   "kind": "internal",
+   "gap_start": 53.28,
+   "gap_end": 54.085,
+   "gap_dur": 0.805,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.805,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.805
+  },
+  {
+   "kind": "internal",
+   "gap_start": 55.7,
+   "gap_end": 56.91,
+   "gap_dur": 1.21,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 1.21,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 1.21
+  },
+  {
+   "kind": "internal",
+   "gap_start": 57.46,
+   "gap_end": 58.01,
+   "gap_dur": 0.55,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.55,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.55
+  },
+  {
+   "kind": "internal",
+   "gap_start": 60.4,
+   "gap_end": 61.205,
+   "gap_dur": 0.805,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.805,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.805
+  },
+  {
+   "kind": "internal",
+   "gap_start": 62.36,
+   "gap_end": 62.82,
+   "gap_dur": 0.46,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 0.46,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 0.46
+  },
+  {
+   "kind": "tail",
+   "gap_start": 63.78,
+   "gap_end": 65.274,
+   "gap_dur": 1.494,
+   "removed_by_retake_s": 0.0,
+   "remaining_silence_s": 1.494,
+   "next_to_retake": false,
+   "action": "keep (<= threshold)",
+   "kept_air_s": 1.494
+  }
+ ],
+ "kept_speech": [
+  {
+   "vad_start": 3.36,
+   "vad_end": 3.616,
+   "start": 3.27,
+   "end": 3.55
+  },
+  {
+   "start": 4.085,
+   "end": 4.85,
+   "anchored_by_word": 4
+  },
+  {
+   "vad_start": 7.776,
+   "vad_end": 9.856,
+   "start": 7.67,
+   "end": 9.81
+  },
+  {
+   "vad_start": 10.336,
+   "vad_end": 10.624,
+   "start": 10.3,
+   "end": 10.55
+  },
+  {
+   "start": 11.565,
+   "end": 13.11,
+   "anchored_by_word": 17
+  },
+  {
+   "vad_start": 13.408,
+   "vad_end": 14.048,
+   "start": 13.31,
+   "end": 14.02
+  },
+  {
+   "vad_start": 15.04,
+   "vad_end": 17.344,
+   "start": 14.97,
+   "end": 17.12
+  },
+  {
+   "vad_start": 18.432,
+   "vad_end": 20.192,
+   "start": 18.42,
+   "end": 20.15
+  },
+  {
+   "vad_start": 21.12,
+   "vad_end": 22.528,
+   "start": 21.08,
+   "end": 22.51
+  },
+  {
+   "vad_start": 23.296,
+   "vad_end": 23.552,
+   "start": 23.29,
+   "end": 23.52
+  },
+  {
+   "vad_start": 24.032,
+   "vad_end": 24.928,
+   "start": 24.0,
+   "end": 24.9
+  },
+  {
+   "start": 25.685,
+   "end": 27.06,
+   "anchored_by_word": 43
+  },
+  {
+   "start": 27.605,
+   "end": 29.22,
+   "anchored_by_word": 48
+  },
+  {
+   "vad_start": 29.952,
+   "vad_end": 31.264,
+   "start": 29.92,
+   "end": 31.22
+  },
+  {
+   "vad_start": 34.752,
+   "vad_end": 36.096,
+   "start": 34.74,
+   "end": 36.06
+  },
+  {
+   "vad_start": 38.016,
+   "vad_end": 39.52,
+   "start": 37.97,
+   "end": 39.51
+  },
+  {
+   "vad_start": 40.288,
+   "vad_end": 41.056,
+   "start": 40.29,
+   "end": 41.0
+  },
+  {
+   "start": 41.725,
+   "end": 42.62,
+   "anchored_by_word": 78
+  },
+  {
+   "vad_start": 44.608,
+   "vad_end": 45.472,
+   "start": 44.57,
+   "end": 45.43
+  },
+  {
+   "start": 45.805,
+   "end": 48.74,
+   "anchored_by_word": 82
+  },
+  {
+   "vad_start": 49.632,
+   "vad_end": 50.72,
+   "start": 49.62,
+   "end": 50.67
+  },
+  {
+   "vad_start": 52.096,
+   "vad_end": 53.312,
+   "start": 52.08,
+   "end": 53.28
+  },
+  {
+   "start": 54.085,
+   "end": 55.7,
+   "anchored_by_word": 95
+  },
+  {
+   "vad_start": 56.928,
+   "vad_end": 57.504,
+   "start": 56.91,
+   "end": 57.46
+  },
+  {
+   "vad_start": 58.048,
+   "vad_end": 60.416,
+   "start": 58.01,
+   "end": 60.4
+  },
+  {
+   "start": 61.205,
+   "end": 62.36,
+   "anchored_by_word": 109
+  },
+  {
+   "vad_start": 62.816,
+   "vad_end": 63.712,
+   "start": 62.82,
+   "end": 63.78
+  }
+ ],
+ "decisions": {
+  "video": "grok_bot_test.mov",
+  "judged_by": "agent review of retake_candidates.json in context (audio speech map + transcript)",
+  "remove_retakes": [
+   {
+    "words": [
+     0,
+     2
+    ],
+    "label": "false_start",
+    "reason": "false start 'To be honest' (words 0-2), abandoned; restarted as 'Well, to be honest...' (words 3-6). Last clean take kept. The loud non-speech sound at 0.13-0.28s before it is removed with the lead-in."
+   },
+   {
+    "words": [
+     56,
+     63
+    ],
+    "label": "retake",
+    "reason": "repeated line 'like I am not giving my full effort' (words 56-63, 'like' belongs to the discarded take), said again cleanly at words 64-70. Last clean take kept."
+   }
+  ],
+  "kept_repeats": [
+   {
+    "candidate": 1,
+    "words": [
+     30,
+     40
+    ],
+    "label": "intentional_repeat",
+    "reason": "'someday it's gonna blow up someday I am gonna be someone' is a rhetorical parallel, not a retake"
+   },
+   {
+    "candidate": 3,
+    "words": [
+     76,
+     80
+    ],
+    "label": "intentional_repeat",
+    "reason": "'edit gardeichu kin edit gardeichu?' is a deliberate question repeating the phrase"
+   },
+   {
+    "candidate": 4,
+    "words": [
+     91,
+     101
+    ],
+    "label": "not_a_retake",
+    "reason": "'this video' recurs in two different sentences ('...edits this video' / 'if you are editing this video'); separated by 'So, Grok'"
+   }
+  ],
+  "protected_pauses": [],
+  "flags": [
+   {
+    "time": [
+     50.67,
+     52.08
+    ],
+    "note": "1.41s pause before 'So, Grok if you are editing this video, look at me' may be a deliberate beat; shortened by default, listed for review"
+   },
+   {
+    "time": [
+     0.13,
+     0.28
+    ],
+    "note": "loud non-speech sound at the very start (before 'To'); removed with lead-in"
+   },
+   {
+    "word": 53,
+    "note": "बाचेको / bacheko uncertain (maybe पुगेको); kept, irrelevant to cuts"
+   }
+  ]
+ }
+}

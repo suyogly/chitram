@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ne" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+      @font-face { font-family: "Cormorant Garamond"; src: url("assets/fonts/CormorantGaramond-Italic.ttf") format("truetype"); font-weight: 300 700; font-style: italic; }
+      @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/NotoSansDevanagari.ttf") format("truetype"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+      #src { position: absolute; inset: 0; width: 1280px; height: 720px; object-fit: cover; z-index: 0; }
+      #captions { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+      /* moved lower: top 540px (was 470px) on 1280x720 */
+      .grp { position: absolute; left: 0; right: 0; top: 540px; height: 120px; display: flex; align-items: center; justify-content: center; }
+      /* pill background removed: no fill, no shadow */
+      .caption-pill { width: auto; max-width: 1060px; padding: 0; background: transparent; text-align: center; overflow: visible; }
+      .caption-copy { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;
+                      color: #a6a6a6; font-size: 25px; line-height: 1.2; white-space: nowrap; overflow: visible; }
+      .caption-line { display: flex; align-items: baseline; justify-content: center; gap: 0 0.30em; white-space: nowrap; overflow: visible; }
+      .caption-word { display: inline-block; color: #a6a6a6;
+                      -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.55); paint-order: stroke fill; }
+      .inter { font-family: "Inter", sans-serif; font-weight: 450; font-style: normal; letter-spacing: -0.03em;
+               font-variation-settings: "wght" 450, "opsz" 32; }
+      .hl-cormorant { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 350; font-size: 1.2em;
+                      font-variation-settings: "wght" 350; letter-spacing: -0.055em; }
+      .deva { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 350; font-style: normal; font-size: 0.95em;
+              letter-spacing: -0.065em; font-variation-settings: "wght" 350, "wdth" 100; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="captions-romanized" data-start="0" data-duration="65.266667" data-width="1280" data-height="720">
+      <video id="src" class="clip" src="assets/media/source.mp4" data-start="0" data-duration="65.266667" data-track-index="0" data-has-audio="true" playsinline></video>
+      <div id="captions" data-track-kind="captions">
+      <div class="clip grp caption-group" id="grp0" data-start="0.200" data-duration="3.720" data-track-index="2"><div class="caption-pill" id="grp0p"><div class="caption-copy"><div class="caption-line" id="grp0l"><span class="caption-word inter" id="g0w0">To</span><span class="caption-word inter" id="g0w1">be</span><span class="caption-word inter" id="g0w2">honest</span><span class="caption-word inter" id="g0w3">Well,</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp1" data-start="3.920" data-duration="3.760" data-track-index="2"><div class="caption-pill" id="grp1p"><div class="caption-copy"><div class="caption-line" id="grp1l"><span class="caption-word inter" id="g1w0">to</span><span class="caption-word inter" id="g1w1">be</span><span class="caption-word inter" id="g1w2">honest</span><span class="caption-word inter" id="g1w3">I</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp2" data-start="7.680" data-duration="1.000" data-track-index="2"><div class="caption-pill" id="grp2p"><div class="caption-copy"><div class="caption-line" id="grp2l"><span class="caption-word inter" id="g2w0">don&#x27;t</span><span class="caption-word inter" id="g2w1">know</span><span class="caption-word inter" id="g2w2">what</span><span class="caption-word inter" id="g2w3">video</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp3" data-start="8.680" data-duration="1.560" data-track-index="2"><div class="caption-pill" id="grp3p"><div class="caption-copy"><div class="caption-line" id="grp3l"><span class="caption-word inter" id="g3w0">I&#x27;m</span><span class="caption-word inter" id="g3w1">making</span><span class="caption-word inter" id="g3w2">right</span><span class="caption-word inter" id="g3w3">now</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp4" data-start="10.240" data-duration="1.880" data-track-index="2"><div class="caption-pill" id="grp4p"><div class="caption-copy"><div class="caption-line" id="grp4l"><span class="caption-word inter" id="g4w0">but</span><span class="caption-word inter" id="g4w1">I&#x27;m</span><span class="caption-word inter" id="g4w2">damn</span><span class="caption-word inter" id="g4w3">sure</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp5" data-start="12.120" data-duration="2.760" data-track-index="2"><div class="caption-pill" id="grp5p"><div class="caption-copy"><div class="caption-line" id="grp5l"><span class="caption-word inter" id="g5w0">about</span><span class="caption-word inter" id="g5w1">this</span><span class="caption-word inter" id="g5w2">ki</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp6" data-start="14.880" data-duration="1.200" data-track-index="2"><div class="caption-pill" id="grp6p"><div class="caption-copy"><div class="caption-line" id="grp6l"><span class="caption-word inter" id="g6w0">maile</span><span class="caption-word inter" id="g6w1">jasto</span><span class="caption-word inter" id="g6w2">video</span><span class="caption-word inter" id="g6w3">banauna</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp7" data-start="16.080" data-duration="1.120" data-track-index="2"><div class="caption-pill" id="grp7p"><div class="caption-copy"><div class="caption-line" id="grp7l"><span class="caption-word inter" id="g7w0">khojiraheko</span><span class="caption-word inter" id="g7w1">chu</span><span class="caption-word inter" id="g7w2">ahile</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp8" data-start="18.760" data-duration="1.160" data-track-index="2"><div class="caption-pill" id="grp8p"><div class="caption-copy"><div class="caption-line" id="grp8l"><span class="caption-word inter" id="g8w0">someday</span><span class="caption-word inter" id="g8w1">it&#x27;s</span><span class="caption-word inter" id="g8w2">gonna</span><span class="caption-word inter" id="g8w3">blow</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp9" data-start="19.920" data-duration="1.720" data-track-index="2"><div class="caption-pill" id="grp9p"><div class="caption-copy"><div class="caption-line" id="grp9l"><span class="caption-word inter" id="g9w0">up</span><span class="caption-word inter" id="g9w1">someday</span><span class="caption-word inter" id="g9w2">I</span><span class="caption-word inter" id="g9w3">am</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp10" data-start="21.640" data-duration="2.160" data-track-index="2"><div class="caption-pill" id="grp10p"><div class="caption-copy"><div class="caption-line" id="grp10l"><span class="caption-word inter" id="g10w0">gonna</span><span class="caption-word inter" id="g10w1">be</span><span class="caption-word inter" id="g10w2">someone</span><span class="caption-word inter" id="g10w3">hai</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp11" data-start="23.800" data-duration="2.240" data-track-index="2"><div class="caption-pill" id="grp11p"><div class="caption-copy"><div class="caption-line" id="grp11l"><span class="caption-word inter" id="g11w0">kinki</span><span class="caption-word inter" id="g11w1">I</span><span class="caption-word inter" id="g11w2">think</span><span class="caption-word inter" id="g11w3">I</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp12" data-start="26.040" data-duration="1.880" data-track-index="2"><div class="caption-pill" id="grp12p"><div class="caption-copy"><div class="caption-line" id="grp12l"><span class="caption-word inter" id="g12w0">have</span><span class="caption-word inter" id="g12w1">potential</span><span class="caption-word inter" id="g12w2">tar</span><span class="caption-word inter" id="g12w3">ma</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp13" data-start="27.920" data-duration="1.960" data-track-index="2"><div class="caption-pill" id="grp13p"><div class="caption-copy"><div class="caption-line" id="grp13l"><span class="caption-word inter" id="g13w0">tyo</span><span class="caption-word inter" id="g13w1">potential</span><span class="caption-word inter" id="g13w2">samma</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp14" data-start="29.880" data-duration="2.600" data-track-index="2"><div class="caption-pill" id="grp14p"><div class="caption-copy"><div class="caption-line" id="grp14l"><span class="caption-word inter" id="g14w0">bacheko</span><span class="caption-word inter" id="g14w1">chaina</span><span class="caption-word inter" id="g14w2">ahilesamma</span><span class="caption-word inter" id="g14w3">like</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp15" data-start="32.480" data-duration="0.640" data-track-index="2"><div class="caption-pill" id="grp15p"><div class="caption-copy"><div class="caption-line" id="grp15l"><span class="caption-word inter" id="g15w0">I</span><span class="caption-word inter" id="g15w1">am</span><span class="caption-word inter" id="g15w2">not</span><span class="caption-word inter" id="g15w3">giving</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp16" data-start="33.120" data-duration="0.900" data-track-index="2"><div class="caption-pill" id="grp16p"><div class="caption-copy"><div class="caption-line" id="grp16l"><span class="caption-word inter" id="g16w0">my</span><span class="caption-word inter" id="g16w1">full</span><span class="caption-word inter" id="g16w2">effort</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp17" data-start="34.600" data-duration="0.680" data-track-index="2"><div class="caption-pill" id="grp17p"><div class="caption-copy"><div class="caption-line" id="grp17l"><span class="caption-word inter" id="g17w0">I</span><span class="caption-word inter" id="g17w1">am</span><span class="caption-word inter" id="g17w2">not</span><span class="caption-word inter" id="g17w3">giving</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp18" data-start="35.280" data-duration="2.520" data-track-index="2"><div class="caption-pill" id="grp18p"><div class="caption-copy"><div class="caption-line" id="grp18l"><span class="caption-word inter" id="g18w0">my</span><span class="caption-word inter" id="g18w1">full</span><span class="caption-word inter" id="g18w2">effort</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp19" data-start="37.800" data-duration="1.120" data-track-index="2"><div class="caption-pill" id="grp19p"><div class="caption-copy"><div class="caption-line" id="grp19l"><span class="caption-word inter" id="g19w0">ani</span><span class="caption-word inter" id="g19w1">maile</span><span class="caption-word inter" id="g19w2">yo</span><span class="caption-word inter" id="g19w3">video</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp20" data-start="38.920" data-duration="2.640" data-track-index="2"><div class="caption-pill" id="grp20p"><div class="caption-copy"><div class="caption-line" id="grp20l"><span class="caption-word inter" id="g20w0">ahile</span><span class="caption-word inter" id="g20w1">edit</span><span class="caption-word inter" id="g20w2">gardeichu</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp21" data-start="41.560" data-duration="2.800" data-track-index="2"><div class="caption-pill" id="grp21p"><div class="caption-copy"><div class="caption-line" id="grp21l"><span class="caption-word inter" id="g21w0">kin</span><span class="caption-word inter" id="g21w1">edit</span><span class="caption-word inter" id="g21w2">gardeichu?</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp22" data-start="44.360" data-duration="1.840" data-track-index="2"><div class="caption-pill" id="grp22p"><div class="caption-copy"><div class="caption-line" id="grp22l"><span class="caption-word inter" id="g22w0">kinki</span><span class="caption-word inter" id="g22w1">I</span><span class="caption-word inter" id="g22w2">want</span><span class="caption-word inter" id="g22w3">to</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp23" data-start="46.200" data-duration="2.080" data-track-index="2"><div class="caption-pill" id="grp23p"><div class="caption-copy"><div class="caption-line" id="grp23l"><span class="caption-word inter" id="g23w0">know</span><span class="caption-word inter" id="g23w1">how</span><span class="caption-word inter" id="g23w2">good</span><span class="caption-word inter" id="g23w3">Grok</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp24" data-start="48.280" data-duration="2.420" data-track-index="2"><div class="caption-pill" id="grp24p"><div class="caption-copy"><div class="caption-line" id="grp24l"><span class="caption-word inter" id="g24w0">bot</span><span class="caption-word inter" id="g24w1">edits</span><span class="caption-word inter" id="g24w2">this</span><span class="caption-word inter" id="g24w3">video</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp25" data-start="51.960" data-duration="2.440" data-track-index="2"><div class="caption-pill" id="grp25p"><div class="caption-copy"><div class="caption-line" id="grp25l"><span class="caption-word inter" id="g25w0">So,</span><span class="caption-word inter" id="g25w1">Grok</span><span class="caption-word inter" id="g25w2">if</span><span class="caption-word inter" id="g25w3">you</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp26" data-start="54.400" data-duration="2.360" data-track-index="2"><div class="caption-pill" id="grp26p"><div class="caption-copy"><div class="caption-line" id="grp26l"><span class="caption-word inter" id="g26w0">are</span><span class="caption-word inter" id="g26w1">editing</span><span class="caption-word inter" id="g26w2">this</span><span class="caption-word inter" id="g26w3">video</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp27" data-start="56.760" data-duration="1.640" data-track-index="2"><div class="caption-pill" id="grp27p"><div class="caption-copy"><div class="caption-line" id="grp27l"><span class="caption-word inter" id="g27w0">look</span><span class="caption-word inter" id="g27w1">at</span><span class="caption-word inter" id="g27w2">me</span><span class="caption-word inter" id="g27w3">this</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp28" data-start="58.400" data-duration="2.640" data-track-index="2"><div class="caption-pill" id="grp28p"><div class="caption-copy"><div class="caption-line" id="grp28l"><span class="caption-word inter" id="g28w0">is</span><span class="caption-word inter" id="g28w1">your</span><span class="caption-word inter" id="g28w2">original</span><span class="caption-word inter" id="g28w3">boss</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp29" data-start="61.040" data-duration="0.600" data-track-index="2"><div class="caption-pill" id="grp29p"><div class="caption-copy"><div class="caption-line" id="grp29l"><span class="caption-word inter" id="g29w0">So,</span><span class="caption-word inter" id="g29w1">make</span><span class="caption-word inter" id="g29w2">sure</span></div></div></div></div>
+      <div class="clip grp caption-group" id="grp30" data-start="61.640" data-duration="2.060" data-track-index="2"><div class="caption-pill" id="grp30p"><div class="caption-copy"><div class="caption-line" id="grp30l"><span class="caption-word inter" id="g30w0">you</span><span class="caption-word inter" id="g30w1">edit</span><span class="caption-word inter" id="g30w2">fantastically</span></div></div></div></div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#g0w0",{color:"#fcbe11"},0.200);
+      tl.set("#g0w1",{color:"#A6A6A6"},0.200);
+      tl.to("#g0w1",{color:"#fcbe11",duration:0.1,ease:"none"},0.310);
+      tl.set("#g0w2",{color:"#A6A6A6"},0.200);
+      tl.to("#g0w2",{color:"#fcbe11",duration:0.1,ease:"none"},0.470);
+      tl.set("#g0w3",{color:"#A6A6A6"},0.200);
+      tl.to("#g0w3",{color:"#fcbe11",duration:0.1,ease:"none"},3.150);
+      tl.set("#g1w0",{color:"#fcbe11"},3.920);
+      tl.set("#g1w1",{color:"#A6A6A6"},3.920);
+      tl.to("#g1w1",{color:"#fcbe11",duration:0.1,ease:"none"},4.110);
+      tl.set("#g1w2",{color:"#A6A6A6"},3.920);
+      tl.to("#g1w2",{color:"#fcbe11",duration:0.1,ease:"none"},4.270);
+      tl.set("#g1w3",{color:"#A6A6A6"},3.920);
+      tl.to("#g1w3",{color:"#fcbe11",duration:0.1,ease:"none"},7.510);
+      tl.set("#g2w0",{color:"#fcbe11"},7.680);
+      tl.set("#g2w1",{color:"#A6A6A6"},7.680);
+      tl.to("#g2w1",{color:"#fcbe11",duration:0.1,ease:"none"},7.830);
+      tl.set("#g2w2",{color:"#A6A6A6"},7.680);
+      tl.to("#g2w2",{color:"#fcbe11",duration:0.1,ease:"none"},8.030);
+      tl.set("#g2w3",{color:"#A6A6A6"},7.680);
+      tl.to("#g2w3",{color:"#fcbe11",duration:0.1,ease:"none"},8.430);
+      tl.set("#g3w0",{color:"#fcbe11"},8.680);
+      tl.set("#g3w1",{color:"#A6A6A6"},8.680);
+      tl.to("#g3w1",{color:"#fcbe11",duration:0.1,ease:"none"},8.910);
+      tl.set("#g3w2",{color:"#A6A6A6"},8.680);
+      tl.to("#g3w2",{color:"#fcbe11",duration:0.1,ease:"none"},9.230);
+      tl.set("#g3w3",{color:"#A6A6A6"},8.680);
+      tl.to("#g3w3",{color:"#fcbe11",duration:0.1,ease:"none"},9.430);
+      tl.set("#g4w0",{color:"#fcbe11"},10.240);
+      tl.set("#g4w1",{color:"#A6A6A6"},10.240);
+      tl.to("#g4w1",{color:"#fcbe11",duration:0.1,ease:"none"},11.390);
+      tl.set("#g4w2",{color:"#A6A6A6"},10.240);
+      tl.to("#g4w2",{color:"#fcbe11",duration:0.1,ease:"none"},11.670);
+      tl.set("#g4w3",{color:"#A6A6A6"},10.240);
+      tl.to("#g4w3",{color:"#fcbe11",duration:0.1,ease:"none"},11.910);
+      tl.set("#g5w0",{color:"#fcbe11"},12.120);
+      tl.set("#g5w1",{color:"#A6A6A6"},12.120);
+      tl.to("#g5w1",{color:"#fcbe11",duration:0.1,ease:"none"},12.390);
+      tl.set("#g5w2",{color:"#A6A6A6"},12.120);
+      tl.to("#g5w2",{color:"#fcbe11",duration:0.1,ease:"none"},13.110);
+      tl.set("#g6w0",{color:"#fcbe11"},14.880);
+      tl.set("#g6w1",{color:"#A6A6A6"},14.880);
+      tl.to("#g6w1",{color:"#fcbe11",duration:0.1,ease:"none"},15.270);
+      tl.set("#g6w2",{color:"#A6A6A6"},14.880);
+      tl.to("#g6w2",{color:"#fcbe11",duration:0.1,ease:"none"},15.550);
+      tl.set("#g6w3",{color:"#A6A6A6"},14.880);
+      tl.to("#g6w3",{color:"#fcbe11",duration:0.1,ease:"none"},15.790);
+      tl.set("#g7w0",{color:"#fcbe11"},16.080);
+      tl.set("#g7w1",{color:"#A6A6A6"},16.080);
+      tl.to("#g7w1",{color:"#fcbe11",duration:0.1,ease:"none"},16.510);
+      tl.set("#g7w2",{color:"#A6A6A6"},16.080);
+      tl.to("#g7w2",{color:"#fcbe11",duration:0.1,ease:"none"},16.670);
+      tl.set("#g8w0",{color:"#fcbe11"},18.760);
+      tl.set("#g8w1",{color:"#A6A6A6"},18.760);
+      tl.to("#g8w1",{color:"#fcbe11",duration:0.1,ease:"none"},19.110);
+      tl.set("#g8w2",{color:"#A6A6A6"},18.760);
+      tl.to("#g8w2",{color:"#fcbe11",duration:0.1,ease:"none"},19.350);
+      tl.set("#g8w3",{color:"#A6A6A6"},18.760);
+      tl.to("#g8w3",{color:"#fcbe11",duration:0.1,ease:"none"},19.590);
+      tl.set("#g9w0",{color:"#fcbe11"},19.920);
+      tl.set("#g9w1",{color:"#A6A6A6"},19.920);
+      tl.to("#g9w1",{color:"#fcbe11",duration:0.1,ease:"none"},20.870);
+      tl.set("#g9w2",{color:"#A6A6A6"},19.920);
+      tl.to("#g9w2",{color:"#fcbe11",duration:0.1,ease:"none"},21.390);
+      tl.set("#g9w3",{color:"#A6A6A6"},19.920);
+      tl.to("#g9w3",{color:"#fcbe11",duration:0.1,ease:"none"},21.510);
+      tl.set("#g10w0",{color:"#fcbe11"},21.640);
+      tl.set("#g10w1",{color:"#A6A6A6"},21.640);
+      tl.to("#g10w1",{color:"#fcbe11",duration:0.1,ease:"none"},21.870);
+      tl.set("#g10w2",{color:"#A6A6A6"},21.640);
+      tl.to("#g10w2",{color:"#fcbe11",duration:0.1,ease:"none"},21.990);
+      tl.set("#g10w3",{color:"#A6A6A6"},21.640);
+      tl.to("#g10w3",{color:"#fcbe11",duration:0.1,ease:"none"},23.110);
+      tl.set("#g11w0",{color:"#fcbe11"},23.800);
+      tl.set("#g11w1",{color:"#A6A6A6"},23.800);
+      tl.to("#g11w1",{color:"#fcbe11",duration:0.1,ease:"none"},25.510);
+      tl.set("#g11w2",{color:"#A6A6A6"},23.800);
+      tl.to("#g11w2",{color:"#fcbe11",duration:0.1,ease:"none"},25.670);
+      tl.set("#g11w3",{color:"#A6A6A6"},23.800);
+      tl.to("#g11w3",{color:"#fcbe11",duration:0.1,ease:"none"},25.910);
+      tl.set("#g12w0",{color:"#fcbe11"},26.040);
+      tl.set("#g12w1",{color:"#A6A6A6"},26.040);
+      tl.to("#g12w1",{color:"#fcbe11",duration:0.1,ease:"none"},26.310);
+      tl.set("#g12w2",{color:"#A6A6A6"},26.040);
+      tl.to("#g12w2",{color:"#fcbe11",duration:0.1,ease:"none"},27.430);
+      tl.set("#g12w3",{color:"#A6A6A6"},26.040);
+      tl.to("#g12w3",{color:"#fcbe11",duration:0.1,ease:"none"},27.750);
+      tl.set("#g13w0",{color:"#fcbe11"},27.920);
+      tl.set("#g13w1",{color:"#A6A6A6"},27.920);
+      tl.to("#g13w1",{color:"#fcbe11",duration:0.1,ease:"none"},28.070);
+      tl.set("#g13w2",{color:"#A6A6A6"},27.920);
+      tl.to("#g13w2",{color:"#fcbe11",duration:0.1,ease:"none"},28.630);
+      tl.set("#g14w0",{color:"#fcbe11"},29.880);
+      tl.set("#g14w1",{color:"#A6A6A6"},29.880);
+      tl.to("#g14w1",{color:"#fcbe11",duration:0.1,ease:"none"},30.350);
+      tl.set("#g14w2",{color:"#A6A6A6"},29.880);
+      tl.to("#g14w2",{color:"#fcbe11",duration:0.1,ease:"none"},30.590);
+      tl.set("#g14w3",{color:"#A6A6A6"},29.880);
+      tl.to("#g14w3",{color:"#fcbe11",duration:0.1,ease:"none"},31.510);
+      tl.set("#g15w0",{color:"#fcbe11"},32.480);
+      tl.set("#g15w1",{color:"#A6A6A6"},32.480);
+      tl.to("#g15w1",{color:"#fcbe11",duration:0.1,ease:"none"},32.590);
+      tl.set("#g15w2",{color:"#A6A6A6"},32.480);
+      tl.to("#g15w2",{color:"#fcbe11",duration:0.1,ease:"none"},32.710);
+      tl.set("#g15w3",{color:"#A6A6A6"},32.480);
+      tl.to("#g15w3",{color:"#fcbe11",duration:0.1,ease:"none"},32.870);
+      tl.set("#g16w0",{color:"#fcbe11"},33.120);
+      tl.set("#g16w1",{color:"#A6A6A6"},33.120);
+      tl.to("#g16w1",{color:"#fcbe11",duration:0.1,ease:"none"},33.230);
+      tl.set("#g16w2",{color:"#A6A6A6"},33.120);
+      tl.to("#g16w2",{color:"#fcbe11",duration:0.1,ease:"none"},33.470);
+      tl.set("#g17w0",{color:"#fcbe11"},34.600);
+      tl.set("#g17w1",{color:"#A6A6A6"},34.600);
+      tl.to("#g17w1",{color:"#fcbe11",duration:0.1,ease:"none"},34.630);
+      tl.set("#g17w2",{color:"#A6A6A6"},34.600);
+      tl.to("#g17w2",{color:"#fcbe11",duration:0.1,ease:"none"},34.790);
+      tl.set("#g17w3",{color:"#A6A6A6"},34.600);
+      tl.to("#g17w3",{color:"#fcbe11",duration:0.1,ease:"none"},34.950);
+      tl.set("#g18w0",{color:"#fcbe11"},35.280);
+      tl.set("#g18w1",{color:"#A6A6A6"},35.280);
+      tl.to("#g18w1",{color:"#fcbe11",duration:0.1,ease:"none"},35.430);
+      tl.set("#g18w2",{color:"#A6A6A6"},35.280);
+      tl.to("#g18w2",{color:"#fcbe11",duration:0.1,ease:"none"},35.630);
+      tl.set("#g19w0",{color:"#fcbe11"},37.800);
+      tl.set("#g19w1",{color:"#A6A6A6"},37.800);
+      tl.to("#g19w1",{color:"#fcbe11",duration:0.1,ease:"none"},38.190);
+      tl.set("#g19w2",{color:"#A6A6A6"},37.800);
+      tl.to("#g19w2",{color:"#fcbe11",duration:0.1,ease:"none"},38.430);
+      tl.set("#g19w3",{color:"#A6A6A6"},37.800);
+      tl.to("#g19w3",{color:"#fcbe11",duration:0.1,ease:"none"},38.590);
+      tl.set("#g20w0",{color:"#fcbe11"},38.920);
+      tl.set("#g20w1",{color:"#A6A6A6"},38.920);
+      tl.to("#g20w1",{color:"#fcbe11",duration:0.1,ease:"none"},40.070);
+      tl.set("#g20w2",{color:"#A6A6A6"},38.920);
+      tl.to("#g20w2",{color:"#fcbe11",duration:0.1,ease:"none"},40.390);
+      tl.set("#g21w0",{color:"#fcbe11"},41.560);
+      tl.set("#g21w1",{color:"#A6A6A6"},41.560);
+      tl.to("#g21w1",{color:"#fcbe11",duration:0.1,ease:"none"},41.750);
+      tl.set("#g21w2",{color:"#A6A6A6"},41.560);
+      tl.to("#g21w2",{color:"#fcbe11",duration:0.1,ease:"none"},42.030);
+      tl.set("#g22w0",{color:"#fcbe11"},44.360);
+      tl.set("#g22w1",{color:"#A6A6A6"},44.360);
+      tl.to("#g22w1",{color:"#fcbe11",duration:0.1,ease:"none"},45.630);
+      tl.set("#g22w2",{color:"#A6A6A6"},44.360);
+      tl.to("#g22w2",{color:"#fcbe11",duration:0.1,ease:"none"},45.790);
+      tl.set("#g22w3",{color:"#A6A6A6"},44.360);
+      tl.to("#g22w3",{color:"#fcbe11",duration:0.1,ease:"none"},46.030);
+      tl.set("#g23w0",{color:"#fcbe11"},46.200);
+      tl.set("#g23w1",{color:"#A6A6A6"},46.200);
+      tl.to("#g23w1",{color:"#fcbe11",duration:0.1,ease:"none"},46.710);
+      tl.set("#g23w2",{color:"#A6A6A6"},46.200);
+      tl.to("#g23w2",{color:"#fcbe11",duration:0.1,ease:"none"},47.110);
+      tl.set("#g23w3",{color:"#A6A6A6"},46.200);
+      tl.to("#g23w3",{color:"#fcbe11",duration:0.1,ease:"none"},47.350);
+      tl.set("#g24w0",{color:"#fcbe11"},48.280);
+      tl.set("#g24w1",{color:"#A6A6A6"},48.280);
+      tl.to("#g24w1",{color:"#fcbe11",duration:0.1,ease:"none"},49.470);
+      tl.set("#g24w2",{color:"#A6A6A6"},48.280);
+      tl.to("#g24w2",{color:"#fcbe11",duration:0.1,ease:"none"},49.950);
+      tl.set("#g24w3",{color:"#A6A6A6"},48.280);
+      tl.to("#g24w3",{color:"#fcbe11",duration:0.1,ease:"none"},50.150);
+      tl.set("#g25w0",{color:"#fcbe11"},51.960);
+      tl.set("#g25w1",{color:"#A6A6A6"},51.960);
+      tl.to("#g25w1",{color:"#fcbe11",duration:0.1,ease:"none"},52.590);
+      tl.set("#g25w2",{color:"#A6A6A6"},51.960);
+      tl.to("#g25w2",{color:"#fcbe11",duration:0.1,ease:"none"},53.910);
+      tl.set("#g25w3",{color:"#A6A6A6"},51.960);
+      tl.to("#g25w3",{color:"#fcbe11",duration:0.1,ease:"none"},54.190);
+      tl.set("#g26w0",{color:"#fcbe11"},54.400);
+      tl.set("#g26w1",{color:"#A6A6A6"},54.400);
+      tl.to("#g26w1",{color:"#fcbe11",duration:0.1,ease:"none"},54.630);
+      tl.set("#g26w2",{color:"#A6A6A6"},54.400);
+      tl.to("#g26w2",{color:"#fcbe11",duration:0.1,ease:"none"},55.070);
+      tl.set("#g26w3",{color:"#A6A6A6"},54.400);
+      tl.to("#g26w3",{color:"#fcbe11",duration:0.1,ease:"none"},55.230);
+      tl.set("#g27w0",{color:"#fcbe11"},56.760);
+      tl.set("#g27w1",{color:"#A6A6A6"},56.760);
+      tl.to("#g27w1",{color:"#fcbe11",duration:0.1,ease:"none"},56.990);
+      tl.set("#g27w2",{color:"#A6A6A6"},56.760);
+      tl.to("#g27w2",{color:"#fcbe11",duration:0.1,ease:"none"},57.110);
+      tl.set("#g27w3",{color:"#A6A6A6"},56.760);
+      tl.to("#g27w3",{color:"#fcbe11",duration:0.1,ease:"none"},57.950);
+      tl.set("#g28w0",{color:"#fcbe11"},58.400);
+      tl.set("#g28w1",{color:"#A6A6A6"},58.400);
+      tl.to("#g28w1",{color:"#fcbe11",duration:0.1,ease:"none"},58.630);
+      tl.set("#g28w2",{color:"#A6A6A6"},58.400);
+      tl.to("#g28w2",{color:"#fcbe11",duration:0.1,ease:"none"},58.990);
+      tl.set("#g28w3",{color:"#A6A6A6"},58.400);
+      tl.to("#g28w3",{color:"#fcbe11",duration:0.1,ease:"none"},59.750);
+      tl.set("#g29w0",{color:"#fcbe11"},61.040);
+      tl.set("#g29w1",{color:"#A6A6A6"},61.040);
+      tl.to("#g29w1",{color:"#fcbe11",duration:0.1,ease:"none"},61.230);
+      tl.set("#g29w2",{color:"#A6A6A6"},61.040);
+      tl.to("#g29w2",{color:"#fcbe11",duration:0.1,ease:"none"},61.430);
+      tl.set("#g30w0",{color:"#fcbe11"},61.640);
+      tl.set("#g30w1",{color:"#A6A6A6"},61.640);
+      tl.to("#g30w1",{color:"#fcbe11",duration:0.1,ease:"none"},61.790);
+      tl.set("#g30w2",{color:"#A6A6A6"},61.640);
+      tl.to("#g30w2",{color:"#fcbe11",duration:0.1,ease:"none"},62.670);
+      window.__timelines["captions-romanized"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

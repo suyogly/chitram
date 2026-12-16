@@ -1,0 +1,72 @@
+{
+ "video": "grok_bot_test.mov",
+ "judged_by": "agent review of retake_candidates.json in context (audio speech map + transcript)",
+ "remove_retakes": [
+  {
+   "words": [
+    0,
+    2
+   ],
+   "label": "false_start",
+   "reason": "false start 'To be honest' (words 0-2), abandoned; restarted as 'Well, to be honest...' (words 3-6). Last clean take kept. The loud non-speech sound at 0.13-0.28s before it is removed with the lead-in."
+  },
+  {
+   "words": [
+    56,
+    63
+   ],
+   "label": "retake",
+   "reason": "repeated line 'like I am not giving my full effort' (words 56-63, 'like' belongs to the discarded take), said again cleanly at words 64-70. Last clean take kept."
+  }
+ ],
+ "kept_repeats": [
+  {
+   "candidate": 1,
+   "words": [
+    30,
+    40
+   ],
+   "label": "intentional_repeat",
+   "reason": "'someday it's gonna blow up someday I am gonna be someone' is a rhetorical parallel, not a retake"
+  },
+  {
+   "candidate": 3,
+   "words": [
+    76,
+    80
+   ],
+   "label": "intentional_repeat",
+   "reason": "'edit gardeichu kin edit gardeichu?' is a deliberate question repeating the phrase"
+  },
+  {
+   "candidate": 4,
+   "words": [
+    91,
+    101
+   ],
+   "label": "not_a_retake",
+   "reason": "'this video' recurs in two different sentences ('...edits this video' / 'if you are editing this video'); separated by 'So, Grok'"
+  }
+ ],
+ "protected_pauses": [],
+ "flags": [
+  {
+   "time": [
+    50.67,
+    52.08
+   ],
+   "note": "1.41s pause before 'So, Grok if you are editing this video, look at me' may be a deliberate beat; shortened by default, listed for review"
+  },
+  {
+   "time": [
+    0.13,
+    0.28
+   ],
+   "note": "loud non-speech sound at the very start (before 'To'); removed with lead-in"
+  },
+  {
+   "word": 53,
+   "note": "बाचेको / bacheko uncertain (maybe पुगेको); kept, irrelevant to cuts"
+  }
+ ]
+}

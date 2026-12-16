@@ -1,0 +1,4 @@
+# Add to ~/.codex/config.toml
+[mcp_servers.chitram]
+command = "python3"
+args = ["/workspace/chitram/mcp/server.py"]

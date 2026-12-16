@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "chitram": {
+      "type": "local",
+      "command": [
+        "python3",
+        "/workspace/chitram/mcp/server.py"
+      ],
+      "enabled": true
+    }
+  }
+}

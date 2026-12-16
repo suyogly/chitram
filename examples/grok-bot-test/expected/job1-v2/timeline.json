@@ -1,0 +1,51 @@
+{
+ "mapping": [
+  {
+   "new_start": 0.0,
+   "new_end": 2.5,
+   "source_start": 2.7667,
+   "source_end": 5.2667,
+   "start_frame": 83,
+   "end_frame": 158
+  },
+  {
+   "new_start": 2.5,
+   "new_end": 26.5333,
+   "source_start": 7.5667,
+   "source_end": 31.6,
+   "start_frame": 227,
+   "end_frame": 948
+  },
+  {
+   "new_start": 26.5333,
+   "new_end": 29.0,
+   "source_start": 34.0,
+   "source_end": 36.4667,
+   "start_frame": 1020,
+   "end_frame": 1094
+  },
+  {
+   "new_start": 29.0,
+   "new_end": 34.1667,
+   "source_start": 37.8667,
+   "source_end": 43.0333,
+   "start_frame": 1136,
+   "end_frame": 1291
+  },
+  {
+   "new_start": 34.1667,
+   "new_end": 54.9667,
+   "source_start": 44.4667,
+   "source_end": 65.2667,
+   "start_frame": 1334,
+   "end_frame": 1958
+  }
+ ],
+ "joins_new_time": [
+  2.5,
+  26.533,
+  29.0,
+  34.167
+ ],
+ "note": "new_time = source_time - removed time before it; source times are video/presentation time"
+}

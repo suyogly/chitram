@@ -1,0 +1,3 @@
+# Only needed to run pipeline/original/connectors/gemini-transcribe/interactions_transcribe.py directly.
+# Without it the wrapper drives the original server.py (plain HTTP, same Interactions API request).
+google-genai

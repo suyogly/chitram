@@ -1,0 +1,13 @@
+{
+  "note": "Accepted romanized spellings. Keyed by the Devanagari word Gemini transcribed, so a different word with the same Latin letters is left alone. Add a new entry when Suyog corrects a spelling.",
+  "by_original": {
+    "किनकि": "kinaki",
+    "गर्दैछु": "gardaichhu",
+    "तर": "tar"
+  },
+  "avoid": {
+    "किनकि": ["kinki"],
+    "गर्दैछु": ["gardeichu"],
+    "तर": ["tara"]
+  }
+}

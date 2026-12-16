@@ -1,0 +1,1078 @@
+{
+ "source": "/workspace/video-editor/projects/grok-bot-test/gemini/interactions/transcribe-1/transcript_gemini-transcribe-1.json",
+ "mode": "devanagari",
+ "normalization_model": "gemini-3.5-flash-lite",
+ "word_count_in": 115,
+ "word_count_out": 115,
+ "one_to_one": true,
+ "changed": 45,
+ "retried_batches": [],
+ "issues": [],
+ "postprocess": "stripped '.' and '।' into 'word'; 'model_word' is the untouched model output; audited corrections applied to 'word' only (see 'corrections')",
+ "words": [
+  {
+   "index": 0,
+   "original": "To",
+   "input": "To",
+   "model_word": "To",
+   "word": "To",
+   "start": 0.24,
+   "end": 0.36
+  },
+  {
+   "index": 1,
+   "original": "be",
+   "input": "be",
+   "model_word": "be",
+   "word": "be",
+   "start": 0.36,
+   "end": 0.52
+  },
+  {
+   "index": 2,
+   "original": "honest",
+   "input": "honest",
+   "model_word": "honest",
+   "word": "honest",
+   "start": 0.52,
+   "end": 3.2
+  },
+  {
+   "index": 3,
+   "original": "Well,",
+   "input": "Well,",
+   "model_word": "Well,",
+   "word": "Well,",
+   "start": 3.2,
+   "end": 3.96
+  },
+  {
+   "index": 4,
+   "original": "to",
+   "input": "to",
+   "model_word": "to",
+   "word": "to",
+   "start": 3.96,
+   "end": 4.16
+  },
+  {
+   "index": 5,
+   "original": "be",
+   "input": "be",
+   "model_word": "be",
+   "word": "be",
+   "start": 4.16,
+   "end": 4.32
+  },
+  {
+   "index": 6,
+   "original": "honest",
+   "input": "honest",
+   "model_word": "honest",
+   "word": "honest",
+   "start": 4.32,
+   "end": 7.56
+  },
+  {
+   "index": 7,
+   "original": "I",
+   "input": "I",
+   "model_word": "I",
+   "word": "I",
+   "start": 7.56,
+   "end": 7.72
+  },
+  {
+   "index": 8,
+   "original": "don't",
+   "input": "don't",
+   "model_word": "don't",
+   "word": "don't",
+   "start": 7.72,
+   "end": 7.88
+  },
+  {
+   "index": 9,
+   "original": "know",
+   "input": "know",
+   "model_word": "know",
+   "word": "know",
+   "start": 7.88,
+   "end": 8.08
+  },
+  {
+   "index": 10,
+   "original": "what",
+   "input": "what",
+   "model_word": "what",
+   "word": "what",
+   "start": 8.08,
+   "end": 8.48
+  },
+  {
+   "index": 11,
+   "original": "video",
+   "input": "video",
+   "model_word": "video",
+   "word": "video",
+   "start": 8.48,
+   "end": 8.72
+  },
+  {
+   "index": 12,
+   "original": "I'm",
+   "input": "I'm",
+   "model_word": "I'm",
+   "word": "I'm",
+   "start": 8.72,
+   "end": 8.96
+  },
+  {
+   "index": 13,
+   "original": "making",
+   "input": "making",
+   "model_word": "making",
+   "word": "making",
+   "start": 8.96,
+   "end": 9.28
+  },
+  {
+   "index": 14,
+   "original": "right",
+   "input": "right",
+   "model_word": "right",
+   "word": "right",
+   "start": 9.28,
+   "end": 9.48
+  },
+  {
+   "index": 15,
+   "original": "now",
+   "input": "now",
+   "model_word": "now",
+   "word": "now",
+   "start": 9.48,
+   "end": 10.28
+  },
+  {
+   "index": 16,
+   "original": "but",
+   "input": "but",
+   "model_word": "but",
+   "word": "but",
+   "start": 10.28,
+   "end": 11.44
+  },
+  {
+   "index": 17,
+   "original": "I'm",
+   "input": "I'm",
+   "model_word": "I'm",
+   "word": "I'm",
+   "start": 11.44,
+   "end": 11.72
+  },
+  {
+   "index": 18,
+   "original": "damn",
+   "input": "damn",
+   "model_word": "damn",
+   "word": "damn",
+   "start": 11.72,
+   "end": 11.96
+  },
+  {
+   "index": 19,
+   "original": "sure",
+   "input": "sure",
+   "model_word": "sure",
+   "word": "sure",
+   "start": 11.96,
+   "end": 12.16
+  },
+  {
+   "index": 20,
+   "original": "about",
+   "input": "about",
+   "model_word": "about",
+   "word": "about",
+   "start": 12.16,
+   "end": 12.44
+  },
+  {
+   "index": 21,
+   "original": "this",
+   "input": "this",
+   "model_word": "this",
+   "word": "this",
+   "start": 12.44,
+   "end": 13.16
+  },
+  {
+   "index": 22,
+   "original": "कि",
+   "input": "कि",
+   "model_word": "कि",
+   "word": "कि",
+   "start": 13.16,
+   "end": 14.92
+  },
+  {
+   "index": 23,
+   "original": "मैले",
+   "input": "मैले",
+   "model_word": "मैले",
+   "word": "मैले",
+   "start": 14.92,
+   "end": 15.32
+  },
+  {
+   "index": 24,
+   "original": "जस्तो",
+   "input": "जस्तो",
+   "model_word": "जस्तो",
+   "word": "जस्तो",
+   "start": 15.32,
+   "end": 15.6
+  },
+  {
+   "index": 25,
+   "original": "भिडियो",
+   "input": "भिडियो",
+   "model_word": "भिडियो",
+   "word": "video",
+   "start": 15.6,
+   "end": 15.84
+  },
+  {
+   "index": 26,
+   "original": "बनाउन",
+   "input": "बनाउन",
+   "model_word": "बनाउन",
+   "word": "बनाउन",
+   "start": 15.84,
+   "end": 16.12
+  },
+  {
+   "index": 27,
+   "original": "खोजिरहेको",
+   "input": "खोजिरहेको",
+   "model_word": "खोजिरहेको",
+   "word": "खोजिरहेको",
+   "start": 16.12,
+   "end": 16.56
+  },
+  {
+   "index": 28,
+   "original": "छु",
+   "input": "छु",
+   "model_word": "छु",
+   "word": "छु",
+   "start": 16.56,
+   "end": 16.72
+  },
+  {
+   "index": 29,
+   "original": "अहिले",
+   "input": "अहिले",
+   "model_word": "अहिले",
+   "word": "अहिले",
+   "start": 16.72,
+   "end": 16.9
+  },
+  {
+   "index": 30,
+   "original": "समडे",
+   "input": "समडे",
+   "model_word": "someday",
+   "word": "someday",
+   "start": 18.8,
+   "end": 19.16
+  },
+  {
+   "index": 31,
+   "original": "इट्स",
+   "input": "इट्स",
+   "model_word": "it's",
+   "word": "it's",
+   "start": 19.16,
+   "end": 19.4
+  },
+  {
+   "index": 32,
+   "original": "गना",
+   "input": "गना",
+   "model_word": "gonna",
+   "word": "gonna",
+   "start": 19.4,
+   "end": 19.64
+  },
+  {
+   "index": 33,
+   "original": "ब्लु",
+   "input": "ब्लु",
+   "model_word": "blow",
+   "word": "blow",
+   "start": 19.64,
+   "end": 19.96
+  },
+  {
+   "index": 34,
+   "original": "अप",
+   "input": "अप",
+   "model_word": "up",
+   "word": "up",
+   "start": 19.96,
+   "end": 20.92
+  },
+  {
+   "index": 35,
+   "original": "समडे",
+   "input": "समडे",
+   "model_word": "someday",
+   "word": "someday",
+   "start": 20.92,
+   "end": 21.44
+  },
+  {
+   "index": 36,
+   "original": "आइ",
+   "input": "आइ",
+   "model_word": "I",
+   "word": "I",
+   "start": 21.44,
+   "end": 21.56
+  },
+  {
+   "index": 37,
+   "original": "एम",
+   "input": "एम",
+   "model_word": "am",
+   "word": "am",
+   "start": 21.56,
+   "end": 21.68
+  },
+  {
+   "index": 38,
+   "original": "गना",
+   "input": "गना",
+   "model_word": "gonna",
+   "word": "gonna",
+   "start": 21.68,
+   "end": 21.92
+  },
+  {
+   "index": 39,
+   "original": "बि",
+   "input": "बि",
+   "model_word": "be",
+   "word": "be",
+   "start": 21.92,
+   "end": 22.04
+  },
+  {
+   "index": 40,
+   "original": "समवन",
+   "input": "समवन",
+   "model_word": "someone",
+   "word": "someone",
+   "start": 22.04,
+   "end": 23.16
+  },
+  {
+   "index": 41,
+   "original": "है",
+   "input": "है",
+   "model_word": "है",
+   "word": "है",
+   "start": 23.16,
+   "end": 23.84
+  },
+  {
+   "index": 42,
+   "original": "किनकि",
+   "input": "किनकि",
+   "model_word": "किनकि",
+   "word": "किनकि",
+   "start": 23.84,
+   "end": 25.56
+  },
+  {
+   "index": 43,
+   "original": "आइ",
+   "input": "आइ",
+   "model_word": "I",
+   "word": "I",
+   "start": 25.56,
+   "end": 25.72
+  },
+  {
+   "index": 44,
+   "original": "थिंक",
+   "input": "थिंक",
+   "model_word": "think",
+   "word": "think",
+   "start": 25.72,
+   "end": 25.96
+  },
+  {
+   "index": 45,
+   "original": "आइ",
+   "input": "आइ",
+   "model_word": "I",
+   "word": "I",
+   "start": 25.96,
+   "end": 26.08
+  },
+  {
+   "index": 46,
+   "original": "ह्याभ",
+   "input": "ह्याभ",
+   "model_word": "have",
+   "word": "have",
+   "start": 26.08,
+   "end": 26.36
+  },
+  {
+   "index": 47,
+   "original": "पोटेन्सियल",
+   "input": "पोटेन्सियल",
+   "model_word": "potential",
+   "word": "potential",
+   "start": 26.36,
+   "end": 27.48
+  },
+  {
+   "index": 48,
+   "original": "तर",
+   "input": "तर",
+   "model_word": "तर",
+   "word": "तर",
+   "start": 27.48,
+   "end": 27.8
+  },
+  {
+   "index": 49,
+   "original": "म",
+   "input": "म",
+   "model_word": "म",
+   "word": "म",
+   "start": 27.8,
+   "end": 27.96
+  },
+  {
+   "index": 50,
+   "original": "त्यो",
+   "input": "त्यो",
+   "model_word": "त्यो",
+   "word": "त्यो",
+   "start": 27.96,
+   "end": 28.12
+  },
+  {
+   "index": 51,
+   "original": "पोटेन्सियल",
+   "input": "पोटेन्सियल",
+   "model_word": "potential",
+   "word": "potential",
+   "start": 28.12,
+   "end": 28.68
+  },
+  {
+   "index": 52,
+   "original": "सम्म",
+   "input": "सम्म",
+   "model_word": "सम्म",
+   "word": "सम्म",
+   "start": 28.68,
+   "end": 29.92
+  },
+  {
+   "index": 53,
+   "original": "बाचेको",
+   "input": "बाचेको",
+   "model_word": "बाचेको",
+   "word": "बाचेको",
+   "start": 29.92,
+   "end": 30.4
+  },
+  {
+   "index": 54,
+   "original": "छैन",
+   "input": "छैन",
+   "model_word": "छैन",
+   "word": "छैन",
+   "start": 30.4,
+   "end": 30.64
+  },
+  {
+   "index": 55,
+   "original": "अहिलेसम्म",
+   "input": "अहिलेसम्म",
+   "model_word": "अहिलेसम्म",
+   "word": "अहिलेसम्म",
+   "start": 30.64,
+   "end": 31.56
+  },
+  {
+   "index": 56,
+   "original": "लाइक",
+   "input": "लाइक",
+   "model_word": "like",
+   "word": "like",
+   "start": 31.56,
+   "end": 32.52
+  },
+  {
+   "index": 57,
+   "original": "आइ",
+   "input": "आइ",
+   "model_word": "I",
+   "word": "I",
+   "start": 32.52,
+   "end": 32.64
+  },
+  {
+   "index": 58,
+   "original": "एम",
+   "input": "एम",
+   "model_word": "am",
+   "word": "am",
+   "start": 32.64,
+   "end": 32.76
+  },
+  {
+   "index": 59,
+   "original": "नट",
+   "input": "नट",
+   "model_word": "not",
+   "word": "not",
+   "start": 32.76,
+   "end": 32.92
+  },
+  {
+   "index": 60,
+   "original": "गिभिङ",
+   "input": "गिभिङ",
+   "model_word": "giving",
+   "word": "giving",
+   "start": 32.92,
+   "end": 33.16
+  },
+  {
+   "index": 61,
+   "original": "माइ",
+   "input": "माइ",
+   "model_word": "my",
+   "word": "my",
+   "start": 33.16,
+   "end": 33.28
+  },
+  {
+   "index": 62,
+   "original": "फुल",
+   "input": "फुल",
+   "model_word": "full",
+   "word": "full",
+   "start": 33.28,
+   "end": 33.52
+  },
+  {
+   "index": 63,
+   "original": "इफोर्ड",
+   "input": "इफोर्ड",
+   "model_word": "effort",
+   "word": "effort",
+   "start": 33.52,
+   "end": 33.72
+  },
+  {
+   "index": 64,
+   "original": "आइ",
+   "input": "आइ",
+   "model_word": "I",
+   "word": "I",
+   "start": 34.64,
+   "end": 34.68
+  },
+  {
+   "index": 65,
+   "original": "एम",
+   "input": "एम",
+   "model_word": "am",
+   "word": "am",
+   "start": 34.68,
+   "end": 34.84
+  },
+  {
+   "index": 66,
+   "original": "नट",
+   "input": "नट",
+   "model_word": "not",
+   "word": "not",
+   "start": 34.84,
+   "end": 35.0
+  },
+  {
+   "index": 67,
+   "original": "गिभिङ",
+   "input": "गिभिङ",
+   "model_word": "giving",
+   "word": "giving",
+   "start": 35.0,
+   "end": 35.32
+  },
+  {
+   "index": 68,
+   "original": "माइ",
+   "input": "माइ",
+   "model_word": "my",
+   "word": "my",
+   "start": 35.32,
+   "end": 35.48
+  },
+  {
+   "index": 69,
+   "original": "फुल",
+   "input": "फुल",
+   "model_word": "full",
+   "word": "full",
+   "start": 35.48,
+   "end": 35.68
+  },
+  {
+   "index": 70,
+   "original": "इफोर्ड",
+   "input": "इफोर्ड",
+   "model_word": "effort",
+   "word": "effort",
+   "start": 35.68,
+   "end": 37.84
+  },
+  {
+   "index": 71,
+   "original": "अनि",
+   "input": "अनि",
+   "model_word": "अनि",
+   "word": "अनि",
+   "start": 37.84,
+   "end": 38.24
+  },
+  {
+   "index": 72,
+   "original": "मैले",
+   "input": "मैले",
+   "model_word": "मैले",
+   "word": "मैले",
+   "start": 38.24,
+   "end": 38.48
+  },
+  {
+   "index": 73,
+   "original": "यो",
+   "input": "यो",
+   "model_word": "यो",
+   "word": "यो",
+   "start": 38.48,
+   "end": 38.64
+  },
+  {
+   "index": 74,
+   "original": "भिडियो",
+   "input": "भिडियो",
+   "model_word": "भिडियो",
+   "word": "video",
+   "start": 38.64,
+   "end": 38.96
+  },
+  {
+   "index": 75,
+   "original": "अहिले",
+   "input": "अहिले",
+   "model_word": "अहिले",
+   "word": "अहिले",
+   "start": 38.96,
+   "end": 40.12
+  },
+  {
+   "index": 76,
+   "original": "एडिट",
+   "input": "एडिट",
+   "model_word": "edit",
+   "word": "edit",
+   "start": 40.12,
+   "end": 40.44
+  },
+  {
+   "index": 77,
+   "original": "गर्दैछु",
+   "input": "गर्दैछु",
+   "model_word": "गर्दैछु",
+   "word": "गर्दैछु",
+   "start": 40.44,
+   "end": 41.6
+  },
+  {
+   "index": 78,
+   "original": "किन",
+   "input": "किन",
+   "model_word": "किन",
+   "word": "किन",
+   "start": 41.6,
+   "end": 41.8
+  },
+  {
+   "index": 79,
+   "original": "एडिट",
+   "input": "एडिट",
+   "model_word": "edit",
+   "word": "edit",
+   "start": 41.8,
+   "end": 42.08
+  },
+  {
+   "index": 80,
+   "original": "गर्दैछु?",
+   "input": "गर्दैछु?",
+   "model_word": "गर्दैछु?",
+   "word": "गर्दैछु?",
+   "start": 42.08,
+   "end": 44.4
+  },
+  {
+   "index": 81,
+   "original": "किनकि",
+   "input": "किनकि",
+   "model_word": "किनकि",
+   "word": "किनकि",
+   "start": 44.4,
+   "end": 45.68
+  },
+  {
+   "index": 82,
+   "original": "आइ",
+   "input": "आइ",
+   "model_word": "I",
+   "word": "I",
+   "start": 45.68,
+   "end": 45.84
+  },
+  {
+   "index": 83,
+   "original": "वान्ट",
+   "input": "वान्ट",
+   "model_word": "want",
+   "word": "want",
+   "start": 45.84,
+   "end": 46.08
+  },
+  {
+   "index": 84,
+   "original": "टु",
+   "input": "टु",
+   "model_word": "to",
+   "word": "to",
+   "start": 46.08,
+   "end": 46.24
+  },
+  {
+   "index": 85,
+   "original": "नो",
+   "input": "नो",
+   "model_word": "know",
+   "word": "know",
+   "start": 46.24,
+   "end": 46.76
+  },
+  {
+   "index": 86,
+   "original": "हाउ",
+   "input": "हाउ",
+   "model_word": "how",
+   "word": "how",
+   "start": 46.76,
+   "end": 47.16
+  },
+  {
+   "index": 87,
+   "original": "गुड",
+   "input": "गुड",
+   "model_word": "good",
+   "word": "good",
+   "start": 47.16,
+   "end": 47.4
+  },
+  {
+   "index": 88,
+   "original": "ग्रक",
+   "input": "ग्रक",
+   "model_word": "Grok",
+   "word": "Grok",
+   "start": 47.4,
+   "end": 48.32
+  },
+  {
+   "index": 89,
+   "original": "बट",
+   "input": "बट",
+   "model_word": "but",
+   "word": "bot",
+   "start": 48.32,
+   "end": 49.52
+  },
+  {
+   "index": 90,
+   "original": "एडिट्स",
+   "input": "एडिट्स",
+   "model_word": "edits",
+   "word": "edits",
+   "start": 49.52,
+   "end": 50.0
+  },
+  {
+   "index": 91,
+   "original": "दिस",
+   "input": "दिस",
+   "model_word": "this",
+   "word": "this",
+   "start": 50.0,
+   "end": 50.2
+  },
+  {
+   "index": 92,
+   "original": "भिडियो।",
+   "input": "भिडियो।",
+   "model_word": "video.",
+   "word": "video",
+   "start": 50.2,
+   "end": 50.4
+  },
+  {
+   "index": 93,
+   "original": "So,",
+   "input": "So,",
+   "model_word": "So,",
+   "word": "So,",
+   "start": 52.0,
+   "end": 52.64
+  },
+  {
+   "index": 94,
+   "original": "Grok",
+   "input": "Grok",
+   "model_word": "Grok",
+   "word": "Grok",
+   "start": 52.64,
+   "end": 53.96
+  },
+  {
+   "index": 95,
+   "original": "if",
+   "input": "if",
+   "model_word": "if",
+   "word": "if",
+   "start": 53.96,
+   "end": 54.24
+  },
+  {
+   "index": 96,
+   "original": "you",
+   "input": "you",
+   "model_word": "you",
+   "word": "you",
+   "start": 54.24,
+   "end": 54.44
+  },
+  {
+   "index": 97,
+   "original": "are",
+   "input": "are",
+   "model_word": "are",
+   "word": "are",
+   "start": 54.44,
+   "end": 54.68
+  },
+  {
+   "index": 98,
+   "original": "editing",
+   "input": "editing",
+   "model_word": "editing",
+   "word": "editing",
+   "start": 54.68,
+   "end": 55.12
+  },
+  {
+   "index": 99,
+   "original": "this",
+   "input": "this",
+   "model_word": "this",
+   "word": "this",
+   "start": 55.12,
+   "end": 55.28
+  },
+  {
+   "index": 100,
+   "original": "video",
+   "input": "video",
+   "model_word": "video",
+   "word": "video",
+   "start": 55.28,
+   "end": 56.8
+  },
+  {
+   "index": 101,
+   "original": "look",
+   "input": "look",
+   "model_word": "look",
+   "word": "look",
+   "start": 56.8,
+   "end": 57.04
+  },
+  {
+   "index": 102,
+   "original": "at",
+   "input": "at",
+   "model_word": "at",
+   "word": "at",
+   "start": 57.04,
+   "end": 57.16
+  },
+  {
+   "index": 103,
+   "original": "me",
+   "input": "me",
+   "model_word": "me",
+   "word": "me",
+   "start": 57.16,
+   "end": 58.0
+  },
+  {
+   "index": 104,
+   "original": "this",
+   "input": "this",
+   "model_word": "this",
+   "word": "this",
+   "start": 58.0,
+   "end": 58.44
+  },
+  {
+   "index": 105,
+   "original": "is",
+   "input": "is",
+   "model_word": "is",
+   "word": "is",
+   "start": 58.44,
+   "end": 58.68
+  },
+  {
+   "index": 106,
+   "original": "your",
+   "input": "your",
+   "model_word": "your",
+   "word": "your",
+   "start": 58.68,
+   "end": 59.04
+  },
+  {
+   "index": 107,
+   "original": "original",
+   "input": "original",
+   "model_word": "original",
+   "word": "original",
+   "start": 59.04,
+   "end": 59.8
+  },
+  {
+   "index": 108,
+   "original": "boss.",
+   "input": "boss.",
+   "model_word": "boss.",
+   "word": "boss",
+   "start": 59.8,
+   "end": 61.08
+  },
+  {
+   "index": 109,
+   "original": "So,",
+   "input": "So,",
+   "model_word": "So,",
+   "word": "So,",
+   "start": 61.08,
+   "end": 61.28
+  },
+  {
+   "index": 110,
+   "original": "make",
+   "input": "make",
+   "model_word": "make",
+   "word": "make",
+   "start": 61.28,
+   "end": 61.48
+  },
+  {
+   "index": 111,
+   "original": "sure",
+   "input": "sure",
+   "model_word": "sure",
+   "word": "sure",
+   "start": 61.48,
+   "end": 61.68
+  },
+  {
+   "index": 112,
+   "original": "you",
+   "input": "you",
+   "model_word": "you",
+   "word": "you",
+   "start": 61.68,
+   "end": 61.84
+  },
+  {
+   "index": 113,
+   "original": "edit",
+   "input": "edit",
+   "model_word": "edit",
+   "word": "edit",
+   "start": 61.84,
+   "end": 62.72
+  },
+  {
+   "index": 114,
+   "original": "fantastically.",
+   "input": "fantastically.",
+   "model_word": "fantastically.",
+   "word": "fantastically",
+   "start": 62.72,
+   "end": 63.4
+  }
+ ],
+ "corrections": [
+  {
+   "index": 25,
+   "start": 15.6,
+   "original": "भिडियो",
+   "model_word": "भिडियो",
+   "before": "भिडियो",
+   "after": "video",
+   "reason": "English word भिडियो left in Devanagari; earlier approved captions write it as video"
+  },
+  {
+   "index": 74,
+   "start": 38.64,
+   "original": "भिडियो",
+   "model_word": "भिडियो",
+   "before": "भिडियो",
+   "after": "video",
+   "reason": "English word भिडियो left in Devanagari; earlier approved captions write it as video"
+  },
+  {
+   "index": 89,
+   "start": 48.32,
+   "original": "बट",
+   "model_word": "but",
+   "before": "but",
+   "after": "bot",
+   "reason": "'ग्रक बट' = 'Grok bot' written as 'Grok but'"
+  }
+ ]
+}
