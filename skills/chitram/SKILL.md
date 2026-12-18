@@ -141,7 +141,7 @@ work/                                      aligned copy, 16k wavs
 - Writes `captions-romanized/` and `captions-devanagari/` with `index.html`, `groups.json`, `caption_remap.json`, and the cut copied to `assets/media/source.mp4`.
 
 ### Step 9: render captions
-- MCP `chitram_render_captions {job}`. Runs `npx --yes hyperframes@0.9.99 render . -o renders/<name>_captions_<version>.mp4 -f 30` in each project (quality default "looks", CRF 16).
+- MCP `chitram_render_captions {job}`. Runs `npx --yes hyperframes@0.10.46 render . -o renders/<name>_captions_<version>.mp4 -f 30` in each project (quality default "looks", CRF 16).
 - Output is 55.000 s for the approved clip (one extra frame and ~43 ms silent audio at the end, same as approved).
 
 ### Step 10: verify and hand over

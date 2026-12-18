@@ -2,15 +2,16 @@
 
 Local stdio server, standard library only, newline-delimited JSON-RPC.
 
-Start: `python3 /workspace/chitram/mcp/server.py`
+The configs below use paths relative to the repo, so a clone works without `/workspace/chitram`.
+Start Codex, and any client that does not set the working directory, from the repo root.
 
-- Claude Code: copy `.mcp.json` (repo root) or `mcp/claude-code.mcp.json`, or run
-  `claude mcp add chitram -- python3 /workspace/chitram/mcp/server.py`
-- OpenCode: merge `mcp/opencode.json` into `opencode.json`.
-- Codex: add `mcp/codex.config.toml` to `~/.codex/config.toml`.
-- Grok Bot / any MCP client: stdio command `python3 /workspace/chitram/mcp/server.py`.
+Start from the repo root: `python3 mcp/server.py`
 
-Replace `/workspace/chitram` with the checkout path on another machine.
+- Claude Code: the repo root `.mcp.json` uses `${CLAUDE_PROJECT_DIR:-.}/mcp/server.py`. `mcp/claude-code.mcp.json` is the same config.
+- OpenCode: merge `mcp/opencode.json` into `opencode.json`. It starts `python3 mcp/server.py` with `cwd` set to the workspace.
+- Codex: copy `mcp/codex.config.toml` to `.codex/config.toml` in the repo. Codex loads that project file only for a trusted project. Start Codex from the repo root so `mcp/server.py` resolves.
+- Grok Bot / any MCP client: from the repo root, stdio command `python3 mcp/server.py`.
+
 `GEMINI_API_KEY` must be in the server's environment for transcribe/normalize. Never put the key in these files.
 The server tells clients to read the skill in its `initialize` instructions; the skill is also resource `chitram://skill`, prompt `chitram`, and tool `chitram_get_skill`.
 The skill files are also installed for agents at `.agents/skills/chitram/` and `.claude/skills/chitram/`.

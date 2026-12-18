@@ -39,7 +39,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT, "decisions": {"description": "Optional decisions object or path (otherwise job decisions.json)."}, "render": {"type": "boolean", "default": True}, "transcript": {"type": "string"}, "romanized": {"type": "string"}, "devanagari": {"type": "string"}}, "required": ["job"]}},
     {"name": "chitram_build_captions", "description": "Step 4: remap captions onto the cut timeline (drop removed retake words, clip word ends to speech, rebalance groups) and write HyperFrames projects captions-romanized/ and captions-devanagari/ with the locked style.",
      "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT, "romanized": {"type": "string"}, "devanagari": {"type": "string"}, "cut_video": {"type": "string"}}, "required": ["job"]}},
-    {"name": "chitram_render_captions", "description": "Step 5: render both caption projects with HyperFrames 0.9.99 to renders/<name>_captions_<version>.mp4 and report audio stream and loudness.",
+    {"name": "chitram_render_captions", "description": "Step 5: render both caption projects with HyperFrames 0.10.46 to renders/<name>_captions_<version>.mp4 and report audio stream and loudness.",
      "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT, "versions": {"type": "array", "items": {"type": "string", "enum": ["romanized", "devanagari"]}}}, "required": ["job"]}},
     {"name": "chitram_verify", "description": "Step 6: check source untouched, audio streams present and audible, removed retake words absent from captions, no '.' or '।', and return the pause log.",
      "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT}, "required": ["job"]}},

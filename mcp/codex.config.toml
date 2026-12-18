@@ -1,4 +1,6 @@
-# Add to ~/.codex/config.toml
+# Project config: save as .codex/config.toml in the repo, or copy into ~/.codex/config.toml.
+# The path is relative to the folder Codex starts in. Start Codex from the repo root.
+# If that folder is not the repo, use the full path to mcp/server.py on this machine.
 [mcp_servers.chitram]
 command = "python3"
-args = ["/workspace/chitram/mcp/server.py"]
+args = ["mcp/server.py"]

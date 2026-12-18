@@ -21,7 +21,7 @@ LEGACY_PROJECT = "grok-bot-test"
 # build_captions_cut.py reads "<job>/grok_bot_test_cut.mp4".
 LEGACY_CUT_NAME = "grok_bot_test_cut.mp4"
 
-HYPERFRAMES_VERSION = "0.9.99"
+HYPERFRAMES_VERSION = "0.10.46"
 
 
 def jobs_root():

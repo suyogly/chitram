@@ -34,7 +34,7 @@ data/jobs/                job folders (git-ignored)
   `/workspace/video-editor/venvs/whisperx/bin/python`, then `.venv-cut/`, then the current Python.
   Override with `CHITRAM_CUT_PYTHON`. Install with `uv venv .venv-cut && uv pip install -p .venv-cut -r requirements-cut.txt`.
 - `ffmpeg` / `ffprobe`.
-- Node + `npx` for HyperFrames 0.9.99 (`npx --yes hyperframes@0.9.99`), override with `CHITRAM_HYPERFRAMES`.
+- Node + `npx` for HyperFrames 0.10.46 (`npx --yes hyperframes@0.10.46`), override with `CHITRAM_HYPERFRAMES`.
 - `GEMINI_API_KEY` in the environment for transcription and normalization. Optional: google-genai SDK
   (`requirements-gemini.txt`) for the original `interactions_transcribe.py`; otherwise the original `server.py` is driven over stdio.
 - Linux user namespaces (`unshare -Urm`) for running the caption builder unchanged; a logged fallback exists.

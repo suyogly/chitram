@@ -5,8 +5,9 @@
       "type": "local",
       "command": [
         "python3",
-        "/workspace/chitram/mcp/server.py"
+        "mcp/server.py"
       ],
+      "cwd": ".",
       "enabled": true
     }
   }
