@@ -171,6 +171,43 @@ class VerticalCropDecision(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_profile_turn_does_not_follow_left_curtain(self):
+        """While the speaker turns, a lone left detection must not drag crop x to 0."""
+        tmp = tempfile.mkdtemp(prefix="chitram-profile-")
+        try:
+            src = ffmpeg_video(os.path.join(tmp, "land.mp4"), (1280, 720), duration=11.0)
+
+            def detector(t, w, h):
+                # Real cut: face stays near cx 620, then from ~8.2s to 9.8s the
+                # speaker turns and the tracker reports one face on the left curtain.
+                if 8.2 <= t <= 9.8:
+                    return [{"x": 95, "y": 140, "w": 150, "h": 150, "cx": 170.0, "cy": 215.0}]
+                return [{"x": 545, "y": 150, "w": 150, "h": 150, "cx": 620.0, "cy": 225.0}]
+
+            track = vertical.track_faces(src, detector=detector)
+            self.assertIsNone(track["fallback"])
+            by_t = {p["t"]: p for p in track["path"]}
+
+            def at(t):
+                # samples are every 0.2 s
+                key = min(by_t, key=lambda x: abs(x - t))
+                return by_t[key]
+
+            mid = at(5.0)
+            self.assertGreater(mid["x"], 300)
+            for t in (8.2, 9.0, 9.6, 9.8, 10.0):
+                p = at(t)
+                self.assertGreater(p["x"], 300, "t=%s crop x=%s cx=%s" % (t, p["x"], p["cx"]))
+                self.assertGreater(p["cx"], 500, "t=%s held cx=%s" % (t, p["cx"]))
+            # the left curtain must not become the tracked face during the turn
+            turned = [s for s in track["samples"] if 8.2 <= s["t"] <= 9.8]
+            self.assertTrue(turned)
+            for s in turned:
+                if s["face"]:
+                    self.assertGreater(s["face"]["cx"], 500)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_opencv_without_cascade_falls_back_instead_of_raising(self):
         tmp = tempfile.mkdtemp(prefix="chitram-cv5-")
         try:

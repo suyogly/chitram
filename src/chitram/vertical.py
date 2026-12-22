@@ -11,6 +11,11 @@ from . import aspect
 
 SAMPLE_EVERY_S = 0.20
 SMOOTH = 0.35  # exponential smoothing of the tracked centre
+# A talking head does not jump across the frame in one 0.2 s sample.
+MAX_JUMP_FRAC = 0.18
+# A profile turn on the approved cut lasts about 1.6 s. Hold through that.
+# Accept a far detection only if it stays put for about 2.4 s.
+RELOCATE_SAMPLES = 12
 
 
 # Talking-head footage: prefer the stricter alt2 cascade, then fall back.
@@ -88,8 +93,13 @@ def _merge_faces(faces):
     return merged
 
 
-def detect_faces_bgr(frame, cascade=None):
-    """Return list of {x, y, w, h, cx, cy} in pixel coordinates."""
+def detect_faces_bgr(frame, cascade=None, allow_fallback=True):
+    """Return list of {x, y, w, h, cx, cy} in pixel coordinates.
+
+    alt2 is tried first. Weaker cascades run only when `allow_fallback` is
+    true. After a trusted track exists, a profile turn can make alt2 miss;
+    falling through then often returns the left curtain instead of a miss.
+    """
     cv2 = _cv2()
     status = haar_status(cv2)
     if not status["available"]:
@@ -99,9 +109,8 @@ def detect_faces_bgr(frame, cascade=None):
         boxes = cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(40, 40))
         return _boxes_to_faces(boxes)
     faces = []
-    # Prefer alt2: on the approved talking-head cut it finds the real face and
-    # skips the left curtain false positive that default reports as larger.
-    for name in HAAR_CASCADES:
+    names = HAAR_CASCADES if allow_fallback else HAAR_CASCADES[:1]
+    for name in names:
         detector = _cascade(cv2, name)
         if detector is None:
             continue
@@ -120,15 +129,29 @@ def largest_face(faces):
     return max(faces, key=lambda f: f["w"] * f["h"])
 
 
+def jump_limit(width):
+    return MAX_JUMP_FRAC * float(width)
+
+
+def is_far_from_track(cx, prev_cx, width):
+    return prev_cx is not None and abs(float(cx) - float(prev_cx)) > jump_limit(width)
+
+
 def choose_face(faces, width, height, prev_cx=None):
     """Pick the speaker, not the largest box.
 
     A false detection on the background can be slightly larger than the real
     face. Prefer a plausible talking-head box near the previous track and the
-    horizontal centre.
+    horizontal centre. A lone detection far from the last trusted face is
+    treated as a miss so the crop can hold.
     """
     if not faces:
         return None
+    if prev_cx is not None:
+        near = [f for f in faces if not is_far_from_track(f["cx"], prev_cx, width)]
+        if not near:
+            return None
+        faces = near
     if len(faces) == 1:
         return faces[0]
 
@@ -190,6 +213,8 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
     t = 0.0
     faces_found = 0
     prev_cx = None
+    pending_cx = None
+    pending_count = 0
     try:
         while t <= duration + 1e-6:
             frame = None
@@ -199,10 +224,31 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
                 if not ok:
                     t += sample_every_s
                     continue
-                faces = detect_faces_bgr(frame)
+                # After a trusted face, do not fall back to weaker cascades:
+                # a profile turn makes alt2 miss, and default then finds the curtain.
+                faces = detect_faces_bgr(frame, allow_fallback=(prev_cx is None))
             else:
                 faces = detector(t, width, height) or []
             face = choose_face(faces, width, height, prev_cx=prev_cx)
+            if face is None and prev_cx is not None and faces:
+                # A far jump may be a real relocation if it persists.
+                far = choose_face(faces, width, height, prev_cx=None)
+                if far is not None and is_far_from_track(far["cx"], prev_cx, width):
+                    if pending_cx is not None and abs(far["cx"] - pending_cx) <= jump_limit(width):
+                        pending_count += 1
+                    else:
+                        pending_cx = far["cx"]
+                        pending_count = 1
+                    if pending_count >= RELOCATE_SAMPLES:
+                        face = far
+                        pending_cx = None
+                        pending_count = 0
+                else:
+                    pending_cx = None
+                    pending_count = 0
+            elif face is not None:
+                pending_cx = None
+                pending_count = 0
             rec = {"t": round(t, 3), "faces": faces, "face": face}
             samples.append(rec)
             if face:
