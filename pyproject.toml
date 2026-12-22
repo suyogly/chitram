@@ -8,6 +8,7 @@ dependencies = []   # wrappers use the standard library; the cut step needs nump
 [project.scripts]
 chitram = "chitram.cli:main"
 chitram-mcp = "chitram.cli:mcp_main"
+chitram-ui = "chitram.webapp:serve"
 
 [build-system]
 requires = ["setuptools>=61"]

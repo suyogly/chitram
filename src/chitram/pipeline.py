@@ -54,7 +54,11 @@ def load_state(d):
 
 def save_state(d, st):
     st["updated_at"] = _now()
-    json.dump(st, open(_state_path(d), "w"), indent=1, ensure_ascii=False)
+    path = _state_path(d)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(st, f, indent=1, ensure_ascii=False)
+    os.replace(tmp, path)
 
 
 def _run(cmd, cwd=None, env=None, timeout=None):

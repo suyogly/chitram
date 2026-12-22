@@ -21,6 +21,8 @@ def main(argv=None):
     p = sub.add_parser("set-decisions"); p.add_argument("job"); p.add_argument("decisions"); p.add_argument("--tenant", default="local")
     p = sub.add_parser("apply-corrections"); p.add_argument("job"); p.add_argument("corrections"); p.add_argument("--tenant", default="local")
     p = sub.add_parser("probe-audio"); p.add_argument("path")
+    p = sub.add_parser("serve"); p.add_argument("--host", default="127.0.0.1"); p.add_argument("--port", type=int, default=8765)
+    p = sub.add_parser("seed-demo"); p.add_argument("--tenant", default="local")
     sub.add_parser("mcp")
     a = ap.parse_args(argv)
     t = getattr(a, "tenant", "local")
@@ -39,6 +41,13 @@ def main(argv=None):
         elif a.cmd == "render-captions": out = pipeline.render_captions(a.job, t)
         elif a.cmd == "verify": out = pipeline.verify(a.job, t)
         elif a.cmd == "probe-audio": out = pipeline.probe_audio(a.path)
+        elif a.cmd == "serve":
+            from .webapp import serve
+            serve(a.host, a.port)
+            return 0
+        elif a.cmd == "seed-demo":
+            from . import editor
+            out = editor.seed_demo(t)
         elif a.cmd == "mcp":
             import os, runpy
             from . import config

@@ -72,6 +72,24 @@ CHITRAM_TEST_SOURCE=/workspace/video-editor/projects/grok-bot-test/input/grok_bo
 
 Without `CHITRAM_TEST_SOURCE` the media steps are skipped (the source video is not in the repo).
 
+## Web UI
+
+The editor UI is static files in `web/`, served by the Python backend:
+
+```
+export PYTHONPATH=src
+python3 -m chitram seed-demo          # optional: load the grok-bot-test fixture projects
+python3 -m chitram serve --host 127.0.0.1 --port 8765
+```
+
+Open http://127.0.0.1:8765. Drop an MP4 or MOV to create a job. Processing uses the same pipeline as the CLI
+(`GEMINI_API_KEY` required for a new video). The demo seed builds projects from the approved fixtures and the
+design still, so the editor can be opened without re-running Gemini.
+
+The UI covers Projects, the caption editor (Style / Cuts / Format), timeline editing, and Export
+(burned-in MP4 or SRT). Approved defaults stay: 25 px captions, spoken `#fcbe11`, unspoken `#A6A6A6`,
+3–4 words, locked fonts, pause cut only above 1.5 s with 0.5 s air, romanized `kinaki` / `gardaichhu` / `tar`.
+
 ## Later: hosted multi-tenant
 
 The wrappers are the application layer. A hosted version would add an API (HTTP) and auth in front of the same
