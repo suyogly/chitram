@@ -186,6 +186,8 @@ class VerticalCropDecision(unittest.TestCase):
 
             track = vertical.track_faces(src, detector=detector)
             self.assertIsNone(track["fallback"])
+            self.assertTrue(track["locked"])
+            self.assertEqual(len(set(p["x"] for p in track["path"])), 1)
             by_t = {p["t"]: p for p in track["path"]}
 
             def at(t):
@@ -231,6 +233,29 @@ class VerticalCropDecision(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_locked_crop_position_does_not_change_over_time(self):
+        tmp = tempfile.mkdtemp(prefix="chitram-locked-")
+        try:
+            src = ffmpeg_video(os.path.join(tmp, "land.mp4"), (1280, 720), duration=2.0)
+
+            def detector(t, w, h):
+                # Face drifts a little; a following crop would change x.
+                cx = 610.0 + (12.0 if int(round(t * 5)) % 2 == 0 else -12.0)
+                return [{"x": cx - 70, "y": 150, "w": 140, "h": 140, "cx": cx, "cy": 220.0}]
+
+            track = vertical.track_faces(src, detector=detector)
+            self.assertTrue(track["locked"])
+            self.assertIsNone(track["fallback"])
+            xs = [p["x"] for p in track["path"]]
+            self.assertTrue(xs)
+            self.assertEqual(len(set(xs)), 1, xs)
+            self.assertEqual(track["crop_x"], xs[0])
+            # median face cx is near 610; crop x should sit near that centre
+            expected = vertical._clamp_x(track["median_face_cx"], 1280, track["crop_w"])
+            self.assertEqual(track["crop_x"], expected)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_injected_face_moves_crop(self):
         tmp = tempfile.mkdtemp(prefix="chitram-face2-")
         try:
@@ -264,6 +289,8 @@ class VerticalCropDecision(unittest.TestCase):
             self.assertTrue(out["audio"]["has_audio"])
             rec = json.load(open(os.path.join(pipeline.job_dir("vert-job"), "vertical_crop.json")))
             self.assertEqual(rec["fallback"], "centered")
+            self.assertTrue(rec["locked"])
+            self.assertIsNotNone(rec["crop_x"])
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
