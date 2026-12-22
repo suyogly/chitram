@@ -62,7 +62,21 @@ python3 -m chitram apply-cut myjob
 python3 -m chitram build-captions myjob
 python3 -m chitram render-captions myjob
 python3 -m chitram verify myjob
+python3 -m chitram probe-aspect /path/video.mov
+python3 -m chitram make-vertical myjob
+python3 -m chitram timeline myjob
+python3 -m chitram edit-timeline myjob edits.json
+python3 -m chitram edit-caption-text myjob romanized "kinaki" --group 11 --word 0
+python3 -m chitram set-caption-position myjob 0.5 0.75
+python3 -m chitram set-caption-style myjob style.json
+python3 -m chitram editor myjob
 ```
+
+Face tracking for a 9:16 crop uses OpenCV when installed (`pip install -r requirements-edit.txt`). Without it, a requested vertical crop is centred and the fallback is recorded.
+
+## Editing
+
+The automatic cut is the starting timeline. After `apply-cut`, keep-range boundaries can be changed, a removed section restored, or a section removed. Caption times follow the edited cut. Caption text can be corrected per version. Captions can be dragged on the local editor preview. Style, typography, and in/hold/out transitions can apply to the whole video or to selected captions. The approved look remains the default.
 
 ## Test
 

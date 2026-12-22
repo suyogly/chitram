@@ -209,8 +209,11 @@ work/                                      aligned copy, 16k wavs
 - **Corrections input**: `index` must equal the word's own `index`; otherwise the tool refuses.
 - **Re-running a step** overwrites that step's outputs in the same job. Create a new job if an earlier result must be kept.
 - **Caption builder path**: if user namespaces are unavailable, the wrapper uses a temporary copy with only the legacy path prefix replaced and logs it (`mode` in the result). Check `mode` if caption output looks wrong.
-- **Vertical video**: the locked layout is for 1280x720 landscape. Ask Suyog before captioning vertical video.
+- **Vertical video**: `create_job` records aspect ratio. Vertical stays vertical. Landscape stays landscape unless `chitram_make_vertical` is called. That crop is 9:16 with the face tracked and kept centred. If no face is found, the crop is centred and `vertical_crop.json` records the fallback. Caption position scales from the approved lower-centre placement.
 - **Other languages**: the normalization prompts are for Nepali-English code-switching.
+- **Editable timeline**: the automatic pause/retake cut is the starting point. `chitram_edit_timeline` can change keep-range boundaries, restore a removed section, or remove a section. Captions are rebuilt so timing follows the edited cut. The automatic cut is kept in `cut_list.automatic.json`.
+- **Caption text, position, style**: `chitram_edit_caption_text` edits one version. `chitram_set_caption_position` stores a dragged position (fractions of the frame). `chitram_set_caption_style` sets typography, colours, and transitions for the whole video or selected groups. The approved look stays the default. Custom font upload is not supported. Letter transitions split Devanagari grapheme clusters. No particle burst.
+- **Local editor**: `python3 -m chitram editor JOB` serves a small page for timeline, caption text, drag position, and style.
 
 ---
 
@@ -231,6 +234,12 @@ work/                                      aligned copy, 16k wavs
 | `chitram_build_captions` | step 8 |
 | `chitram_render_captions` | step 9 |
 | `chitram_verify`, `chitram_probe_audio` | step 10 |
+| `chitram_probe_aspect` | detect aspect ratio and orientation |
+| `chitram_make_vertical` | crop landscape to 9:16 with face tracking |
+| `chitram_get_timeline`, `chitram_edit_timeline` | read or manually edit keep ranges |
+| `chitram_edit_caption_text` | edit caption text for one version |
+| `chitram_set_caption_position` | store dragged caption position |
+| `chitram_set_caption_style` | typography, colours, transitions |
 
 The skill is also available as MCP resource `chitram://skill` and MCP prompt `chitram`.
 
@@ -241,3 +250,4 @@ The skill is also available as MCP resource `chitram://skill` and MCP prompt `ch
 ## 7. Learned rules (add dated rules from Suyog's corrections)
 - (2026-12-16) Cut a pause only if longer than 1.5 s; keep 0.5 s air (0.40 s after + 0.10 s before). Approved by Suyog.
 - (2026-12-16) Captions must be remapped to the cut timeline and must not show removed retake words.
+- (2026-12-22) Timeline is editable after the automatic cut. Caption text, dragged position, per-caption style, typography, and in/hold/out transitions can be changed. Approved look and pause rule stay the default.

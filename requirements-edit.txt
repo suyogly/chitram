@@ -1,0 +1,3 @@
+# Optional packages for vertical face tracking. The wrappers stay importable without them:
+# if OpenCV is missing, a requested 9:16 crop falls back to a centered crop and records that.
+opencv-python-headless>=4.8,<5
