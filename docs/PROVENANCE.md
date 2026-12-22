@@ -30,7 +30,7 @@ Reference only (not used by the pipeline): `pipeline/reference/normalize_v2.py` 
 - `src/chitram/pipeline.py`: job folders (tenant/job), runs the original scripts as subprocesses, corrections writer, audio probe, verify, aspect probe, vertical crop.
 - `src/chitram/legacy.py`: runs the caption builder unchanged (see below).
 - `src/chitram/cli.py`, `mcp/server.py`: CLI and MCP front ends.
-- `src/chitram/aspect.py`, `vertical.py`: aspect detection and face-tracked 9:16 crop.
+- `src/chitram/aspect.py`, `vertical.py`: aspect detection and locked 9:16 crop from the median trusted face position.
 - `src/chitram/timeline.py`: manual keep-range edits, recut, caption retiming.
 - `src/chitram/captions_edit.py`, `style.py`, `graphemes.py`: caption text, position, typography, transitions.
 - `src/chitram/editor.py`: smallest local editor for timeline, caption text, and drag.

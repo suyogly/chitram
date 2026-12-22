@@ -1,7 +1,9 @@
-"""Face-tracked 9:16 crop for landscape (or square) talking-head video.
+"""Locked 9:16 crop for landscape (or square) talking-head video.
 
-The face is kept near the horizontal centre of the crop. If no face is found,
-the crop is centred and that fallback is recorded.
+The face is found, one horizontal crop position is chosen for the whole clip
+(the median of the trusted face positions), and that position is held for the
+entire video. If no face is found, the crop is centred and that fallback is
+recorded.
 """
 import json
 import os
@@ -10,7 +12,6 @@ import subprocess
 from . import aspect
 
 SAMPLE_EVERY_S = 0.20
-SMOOTH = 0.35  # exponential smoothing of the tracked centre
 # A talking head does not jump across the frame in one 0.2 s sample.
 MAX_JUMP_FRAC = 0.18
 # A profile turn on the approved cut lasts about 1.6 s. Hold through that.
@@ -189,15 +190,19 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
         if not status["available"]:
             crop_w, crop_h = aspect.crop_window_size(width, height)
             cx = width / 2.0
+            locked_x = _clamp_x(cx, width, crop_w)
             return {
                 "detector": "unavailable",
                 "faces_found": 0,
                 "samples": [],
-                "path": [{"t": 0.0, "cx": cx, "x": _clamp_x(cx, width, crop_w)}],
+                "path": [{"t": 0.0, "cx": cx, "x": locked_x}],
                 "width": width,
                 "height": height,
                 "crop_w": crop_w,
                 "crop_h": crop_h,
+                "crop_x": locked_x,
+                "locked": True,
+                "median_face_cx": cx,
                 "fps": fps,
                 "duration": duration,
                 "fallback": "centered",
@@ -260,16 +265,19 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
             cap.release()
 
     crop_w, crop_h = aspect.crop_window_size(width, height)
-    path_xy = _smooth_centres(samples, width, crop_w)
     fallback = None
     reason = None
-    if faces_found == 0:
+    trusted = [s["face"]["cx"] for s in samples if s.get("face")]
+    if not trusted:
         fallback = "centered"
         reason = "no face found; using a centered 9:16 crop"
-        cx = width / 2.0
-        path_xy = [{"t": s["t"], "cx": cx, "x": _clamp_x(cx, width, crop_w)} for s in samples] or [
-            {"t": 0.0, "cx": cx, "x": _clamp_x(cx, width, crop_w)}
-        ]
+        median_cx = width / 2.0
+    else:
+        median_cx = _median(trusted)
+    locked_x = _clamp_x(median_cx, width, crop_w)
+    path_xy = [{"t": s["t"], "cx": round(median_cx, 2), "x": locked_x} for s in samples] or [
+        {"t": 0.0, "cx": round(median_cx, 2), "x": locked_x}
+    ]
     return {
         "detector": detector_name,
         "faces_found": faces_found,
@@ -279,11 +287,23 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
         "height": height,
         "crop_w": crop_w,
         "crop_h": crop_h,
+        "crop_x": locked_x,
+        "locked": True,
+        "median_face_cx": round(median_cx, 2),
         "fps": fps,
         "duration": duration,
         "fallback": fallback,
         "fallback_reason": reason,
     }
+
+
+def _median(values):
+    ordered = sorted(float(v) for v in values)
+    n = len(ordered)
+    mid = n // 2
+    if n % 2:
+        return ordered[mid]
+    return 0.5 * (ordered[mid - 1] + ordered[mid])
 
 
 def _clamp_x(cx, width, crop_w):
@@ -295,33 +315,8 @@ def _clamp_x(cx, width, crop_w):
     return int(round(x))
 
 
-def _smooth_centres(samples, width, crop_w):
-    path = []
-    prev = None
-    last_cx = width / 2.0
-    for s in samples:
-        if s["face"]:
-            last_cx = s["face"]["cx"]
-        cx = last_cx if prev is None else (SMOOTH * last_cx + (1 - SMOOTH) * prev)
-        prev = cx
-        path.append({"t": s["t"], "cx": round(cx, 2), "x": _clamp_x(cx, width, crop_w)})
-    return path
-
-
-def _x_at(path, t, default_x):
-    if not path:
-        return default_x
-    chosen = path[0]["x"]
-    for p in path:
-        if p["t"] <= t + 1e-6:
-            chosen = p["x"]
-        else:
-            break
-    return chosen
-
-
 def render_crop(src, dst, track, out_w=None, out_h=None):
-    """Write a 9:16 crop of `src` to `dst`, following the tracked x path, keeping audio."""
+    """Write a locked 9:16 crop of `src` to `dst`, keeping audio. The crop x does not move."""
     probe = aspect.probe_video(src)
     crop_w = track["crop_w"]
     crop_h = track["crop_h"]
@@ -329,20 +324,13 @@ def render_crop(src, dst, track, out_w=None, out_h=None):
         out_w, out_h = aspect.output_size_9_16(crop_w, crop_h)
     fps = probe["fps"] or 30.0
     default_x = aspect.even((probe["width"] - crop_w) / 2.0)
-    # Build a piecewise-constant crop x via sendcmd so ffmpeg follows the face.
-    cmd_path = dst + ".crop.cmd"
-    lines = []
-    last_x = None
-    for p in track.get("path") or [{"t": 0.0, "x": default_x}]:
-        x = int(p["x"])
-        if x != last_x:
-            lines.append("%.3f crop x %d;" % (p["t"], x))
-            last_x = x
-    if not lines:
-        lines.append("0.0 crop x %d;" % default_x)
-    open(cmd_path, "w").write("\n".join(lines) + "\n")
+    locked_x = track.get("crop_x")
+    if locked_x is None:
+        path = track.get("path") or []
+        locked_x = path[0]["x"] if path else default_x
+    locked_x = int(locked_x)
     y = max(0, (probe["height"] - crop_h) // 2)
-    vf = "sendcmd=f=%s,crop=%d:%d:%d:%d,scale=%d:%d" % (cmd_path, crop_w, crop_h, default_x, y, out_w, out_h)
+    vf = "crop=%d:%d:%d:%d,scale=%d:%d" % (crop_w, crop_h, locked_x, y, out_w, out_h)
     cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src,
            "-vf", vf, "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
            "-r", "%g" % fps]
@@ -353,23 +341,9 @@ def render_crop(src, dst, track, out_w=None, out_h=None):
         cmd += ["-an"]
     cmd += ["-movflags", "+faststart", dst]
     p = subprocess.run(cmd, capture_output=True, text=True)
-    try:
-        os.remove(cmd_path)
-    except OSError:
-        pass
     if p.returncode != 0:
-        # sendcmd can fail on some ffmpeg builds; fall back to a static crop at the median x.
-        xs = [pt["x"] for pt in (track.get("path") or [])] or [default_x]
-        xs_sorted = sorted(xs)
-        static_x = xs_sorted[len(xs_sorted) // 2]
-        vf = "crop=%d:%d:%d:%d,scale=%d:%d" % (crop_w, crop_h, static_x, y, out_w, out_h)
-        cmd[cmd.index("-vf") + 1] = vf
-        p = subprocess.run(cmd, capture_output=True, text=True)
-        if p.returncode != 0:
-            raise aspect.AspectError("vertical crop failed\n%s\n%s" % (p.stdout[-2000:], p.stderr[-2000:]))
-        track = dict(track, render_mode="static_median_x", static_x=static_x)
-    else:
-        track = dict(track, render_mode="sendcmd_tracked_x")
+        raise aspect.AspectError("vertical crop failed\n%s\n%s" % (p.stdout[-2000:], p.stderr[-2000:]))
+    track = dict(track, render_mode="locked_static_x", crop_x=locked_x, locked=True)
     return {"path": dst, "width": out_w, "height": out_h, "track": track}
 
 

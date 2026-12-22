@@ -600,7 +600,12 @@ def make_vertical(job, tenant="local", detector=None):
         "faces_found": track.get("faces_found"),
         "detector": track.get("detector"),
         "crop": {"w": track.get("crop_w"), "h": track.get("crop_h"),
-                 "out_w": rendered["width"], "out_h": rendered["height"]},
+                 "x": rendered["track"].get("crop_x", track.get("crop_x")),
+                 "out_w": rendered["width"], "out_h": rendered["height"],
+                 "locked": True},
+        "locked": True,
+        "crop_x": rendered["track"].get("crop_x", track.get("crop_x")),
+        "median_face_cx": track.get("median_face_cx"),
         "output": dst,
         "render_mode": rendered["track"].get("render_mode"),
         "path": track.get("path"),
@@ -620,6 +625,7 @@ def make_vertical(job, tenant="local", detector=None):
     from . import captions_edit
     if any(os.path.isdir(os.path.join(d, "captions-" + v)) for v in VERSIONS):
         record["captions"] = captions_edit.apply_caption_overrides(d)
-    _record(d, "make_vertical", {"output": dst, "fallback": record["fallback"], "faces_found": record["faces_found"]})
+    _record(d, "make_vertical", {"output": dst, "fallback": record["fallback"], "faces_found": record["faces_found"],
+                                "locked": True, "crop_x": record["crop_x"]})
     record["audio"] = probe_audio(dst)
     return record
