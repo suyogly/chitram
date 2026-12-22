@@ -55,6 +55,7 @@ button { cursor: pointer; }
 }
 .nav-btn span:last-child { font-size: 11px; line-height: 11px; }
 .nav-btn.active { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+a.nav-btn { text-decoration: none; }
 .profile {
   width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line);
   background: var(--cream); padding: 1px; overflow: hidden; margin-top: 4px;

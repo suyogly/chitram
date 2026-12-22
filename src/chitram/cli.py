@@ -81,12 +81,20 @@ def main(argv=None):
             editor.serve_forever(a.job, t, a.host, a.port)
             return 0
         elif a.cmd == "serve":
-            from .webapp import serve
+            import os, sys
+            api_root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "apps", "api")
+            if api_root not in sys.path:
+                sys.path.insert(0, api_root)
+            from chitram_api.main import serve
             serve(a.host, a.port)
             return 0
         elif a.cmd == "seed-demo":
-            from . import webui
-            out = webui.seed_demo(t)
+            import os, sys
+            api_root = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "apps", "api")
+            if api_root not in sys.path:
+                sys.path.insert(0, api_root)
+            from chitram_api.services import seed
+            out = seed.seed_demo(t)
         elif a.cmd == "mcp":
             import os, runpy
             from . import config

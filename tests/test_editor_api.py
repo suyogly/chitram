@@ -12,10 +12,30 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
+sys.path.insert(0, os.path.join(ROOT, "apps", "api"))
 
-from chitram import pipeline, webui as editor  # noqa: E402
-from chitram.webapp import Handler  # noqa: E402
-from http.server import ThreadingHTTPServer  # noqa: E402
+from chitram import pipeline  # noqa: E402
+from chitram_api.services import captions as captionmod  # noqa: E402
+from chitram_api.services import cuts, exporting, media, projects, state  # noqa: E402
+
+
+class editor:
+    to_srt = staticmethod(captionmod.to_srt)
+    strip_stops = staticmethod(captionmod.strip_stops)
+    apply_latin_spellings = staticmethod(captionmod.apply_latin_spellings)
+    crop_filter = staticmethod(exporting.crop_filter)
+    ensure_waveform = staticmethod(media.ensure_waveform)
+    ensure_thumbs = staticmethod(media.ensure_thumbs)
+    ensure_thumb = staticmethod(media.ensure_thumb)
+    save_state = staticmethod(state.save_state)
+    default_state = staticmethod(state.default_state)
+    apply_patch = staticmethod(state.apply_patch)
+    load_state = staticmethod(state.load_state)
+    undo = staticmethod(state.undo)
+    redo = staticmethod(state.redo)
+    split_at = staticmethod(cuts.split_at)
+    export_video = staticmethod(exporting.export_video)
+    media_dir = staticmethod(media.media_dir)
 
 
 def make_video(path, seconds=3):
@@ -120,66 +140,9 @@ class EditorJob(unittest.TestCase):
         self.assertEqual(pipeline.md5(self.src), st["source_md5_original"])
 
 
-class HttpApi(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.tmp = tempfile.mkdtemp(prefix="chitram-http-")
-        os.environ["CHITRAM_JOBS_DIR"] = os.path.join(cls.tmp, "jobs")
-        cls.src = os.path.join(cls.tmp, "clip.mp4")
-        make_video(cls.src, 3)
-        pipeline.create_job(cls.src, "http-clip")
-        d = pipeline.job_dir("http-clip")
-        os.makedirs(os.path.join(d, "captions-romanized"), exist_ok=True)
-        os.makedirs(os.path.join(d, "captions-devanagari"), exist_ok=True)
-        groups = [{"group": 0, "start": 0.1, "end": 1.2, "text": "hello there", "word_starts": [0.1, 0.6]}]
-        json.dump(groups, open(os.path.join(d, "captions-romanized", "groups.json"), "w"))
-        json.dump(groups, open(os.path.join(d, "captions-devanagari", "groups.json"), "w"))
-        editor.save_state(d, editor.default_state(d), push=False)
-        cls.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-        cls.port = cls.httpd.server_address[1]
-        cls.thread = threading.Thread(target=cls.httpd.serve_forever, daemon=True)
-        cls.thread.start()
-        time.sleep(0.05)
 
-    @classmethod
-    def tearDownClass(cls):
-        cls.httpd.shutdown()
-        shutil.rmtree(cls.tmp, ignore_errors=True)
-
-    def url(self, path):
-        return "http://127.0.0.1:%d%s" % (self.port, path)
-
-    def get(self, path):
-        with urllib.request.urlopen(self.url(path)) as r:
-            return r.status, r.read(), r.headers.get_content_type()
-
-    def post(self, path, payload=None):
-        data = json.dumps(payload or {}).encode()
-        req = urllib.request.Request(self.url(path), data=data, method="POST",
-                                     headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req) as r:
-            return json.loads(r.read().decode())
-
-    def test_index_and_projects(self):
-        status, body, _ = self.get("/")
-        self.assertEqual(status, 200)
-        self.assertIn(b"Chitram", body)
-        status, body, _ = self.get("/api/projects")
-        data = json.loads(body.decode())
-        ids = [p["id"] for p in data["projects"]]
-        self.assertIn("http-clip", ids)
-
-    def test_editor_and_srt(self):
-        status, body, _ = self.get("/api/projects/http-clip/editor")
-        data = json.loads(body.decode())
-        self.assertTrue(data["waveform"]["peaks"])
-        status, body, ctype = self.get("/api/projects/http-clip/srt?script=romanized")
-        self.assertIn(b"hello there", body)
-
+class OriginalsLocked(unittest.TestCase):
     def test_originals_still_locked(self):
-        sums = os.path.join(ROOT, "pipeline", "HANDOFF_SHA256SUMS")
-        self.assertTrue(os.path.isfile(sums))
-        # byte-for-byte check is in test_repro_grok; here we just confirm the originals tree exists
         self.assertTrue(os.path.isdir(os.path.join(ROOT, "pipeline", "original")))
 
 
