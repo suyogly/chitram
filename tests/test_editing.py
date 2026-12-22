@@ -135,6 +135,65 @@ class VerticalCropDecision(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_left_false_face_is_not_chosen_over_center_speaker(self):
+        """Largest-box selection would follow the left curtain; the speaker is centred."""
+        tmp = tempfile.mkdtemp(prefix="chitram-false-face-")
+        try:
+            src = ffmpeg_video(os.path.join(tmp, "land.mp4"), (1280, 720), duration=1.0)
+
+            def detector(t, w, h):
+                # Matches the approved-cut failure: a larger false box on the left
+                # (cx under 350) plus the real face near x 560-660.
+                return [
+                    {"x": 40, "y": 90, "w": 190, "h": 190, "cx": 135.0, "cy": 185.0},
+                    {"x": 545, "y": 150, "w": 150, "h": 150, "cx": 620.0, "cy": 225.0},
+                ]
+
+            # Current buggy rule would pick the left box.
+            faces = detector(0, 1280, 720)
+            largest = vertical.largest_face(faces)
+            self.assertLess(largest["cx"], 350)
+
+            chosen = vertical.choose_face(faces, 1280, 720)
+            self.assertGreater(chosen["cx"], 560)
+            self.assertLess(chosen["cx"], 660)
+
+            track = vertical.track_faces(src, detector=detector)
+            self.assertIsNone(track["fallback"])
+            cxs = [s["face"]["cx"] for s in track["samples"] if s["face"]]
+            self.assertTrue(cxs)
+            self.assertTrue(all(560 <= cx <= 660 for cx in cxs), cxs)
+            xs = sorted(p["x"] for p in track["path"])
+            median_x = xs[len(xs) // 2]
+            self.assertGreater(median_x, 0)
+            # 9:16 crop of 1280x720 is 404px wide; centre crop x is about 438.
+            self.assertGreater(median_x, 300)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+    def test_opencv_without_cascade_falls_back_instead_of_raising(self):
+        tmp = tempfile.mkdtemp(prefix="chitram-cv5-")
+        try:
+            src = ffmpeg_video(os.path.join(tmp, "land.mp4"), (1280, 720), duration=0.6)
+
+            class FakeCv2:
+                __version__ = "5.1.0"
+
+            real = vertical._cv2
+            vertical._cv2 = lambda: FakeCv2()
+            try:
+                status = vertical.haar_status()
+                self.assertFalse(status["available"])
+                self.assertIn("CascadeClassifier", status["reason"])
+                track = vertical.track_faces(src)
+            finally:
+                vertical._cv2 = real
+            self.assertEqual(track["fallback"], "centered")
+            self.assertIn("CascadeClassifier", track["fallback_reason"])
+            self.assertEqual(track["faces_found"], 0)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_injected_face_moves_crop(self):
         tmp = tempfile.mkdtemp(prefix="chitram-face2-")
         try:

@@ -13,6 +13,15 @@ SAMPLE_EVERY_S = 0.20
 SMOOTH = 0.35  # exponential smoothing of the tracked centre
 
 
+# Talking-head footage: prefer the stricter alt2 cascade, then fall back.
+# frontalface_default often adds a larger false box on curtains/backgrounds.
+HAAR_CASCADES = (
+    "haarcascade_frontalface_alt2.xml",
+    "haarcascade_frontalface_alt.xml",
+    "haarcascade_frontalface_default.xml",
+)
+
+
 def _cv2():
     try:
         import cv2  # noqa: F401
@@ -21,27 +30,123 @@ def _cv2():
         return None
 
 
-def detect_faces_bgr(frame, cascade=None):
-    """Return list of {x, y, w, h, cx, cy} in pixel coordinates."""
-    cv2 = _cv2()
+def haar_status(cv2=None):
+    """Whether Haar face detection can run. OpenCV 5 dropped CascadeClassifier."""
+    cv2 = _cv2() if cv2 is None else cv2
     if cv2 is None:
-        return []
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    if cascade is None:
-        path = os.path.join(cv2.data.haarcascades, "haarcascade_frontalface_default.xml")
-        cascade = cv2.CascadeClassifier(path)
-    faces = cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(40, 40))
+        return {"available": False, "reason": "OpenCV is not installed, so faces cannot be detected"}
+    if not hasattr(cv2, "CascadeClassifier"):
+        return {"available": False, "reason": "OpenCV has no CascadeClassifier, so faces cannot be detected",
+                "version": getattr(cv2, "__version__", None)}
+    data = getattr(cv2, "data", None)
+    haar_dir = getattr(data, "haarcascades", None) if data is not None else None
+    if not haar_dir:
+        return {"available": False, "reason": "OpenCV Haar cascade data is missing",
+                "version": getattr(cv2, "__version__", None)}
+    found = [name for name in HAAR_CASCADES if os.path.isfile(os.path.join(haar_dir, name))]
+    if not found:
+        return {"available": False, "reason": "OpenCV Haar cascade files are missing",
+                "version": getattr(cv2, "__version__", None)}
+    return {"available": True, "version": getattr(cv2, "__version__", None), "cascades": found}
+
+
+def _cascade(cv2, name):
+    path = os.path.join(cv2.data.haarcascades, name)
+    if not os.path.isfile(path):
+        return None
+    cascade = cv2.CascadeClassifier(path)
+    if cascade.empty():
+        return None
+    return cascade
+
+
+def _boxes_to_faces(boxes):
     out = []
-    for (x, y, w, h) in faces:
+    for (x, y, w, h) in boxes:
         out.append({"x": int(x), "y": int(y), "w": int(w), "h": int(h),
                     "cx": float(x) + w / 2.0, "cy": float(y) + h / 2.0})
     return out
 
 
+def _iou(a, b):
+    ax2, ay2 = a["x"] + a["w"], a["y"] + a["h"]
+    bx2, by2 = b["x"] + b["w"], b["y"] + b["h"]
+    ix1, iy1 = max(a["x"], b["x"]), max(a["y"], b["y"])
+    ix2, iy2 = min(ax2, bx2), min(ay2, by2)
+    iw, ih = max(0, ix2 - ix1), max(0, iy2 - iy1)
+    inter = iw * ih
+    union = a["w"] * a["h"] + b["w"] * b["h"] - inter
+    return inter / union if union else 0.0
+
+
+def _merge_faces(faces):
+    merged = []
+    for face in faces:
+        if any(_iou(face, kept) >= 0.35 for kept in merged):
+            continue
+        merged.append(face)
+    return merged
+
+
+def detect_faces_bgr(frame, cascade=None):
+    """Return list of {x, y, w, h, cx, cy} in pixel coordinates."""
+    cv2 = _cv2()
+    status = haar_status(cv2)
+    if not status["available"]:
+        return []
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    if cascade is not None:
+        boxes = cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(40, 40))
+        return _boxes_to_faces(boxes)
+    faces = []
+    # Prefer alt2: on the approved talking-head cut it finds the real face and
+    # skips the left curtain false positive that default reports as larger.
+    for name in HAAR_CASCADES:
+        detector = _cascade(cv2, name)
+        if detector is None:
+            continue
+        boxes = detector.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(40, 40))
+        found = _boxes_to_faces(boxes)
+        if found:
+            faces = found
+            break
+    return faces
+
+
 def largest_face(faces):
+    """Kept for callers that still want the biggest box. Tracking uses choose_face."""
     if not faces:
         return None
     return max(faces, key=lambda f: f["w"] * f["h"])
+
+
+def choose_face(faces, width, height, prev_cx=None):
+    """Pick the speaker, not the largest box.
+
+    A false detection on the background can be slightly larger than the real
+    face. Prefer a plausible talking-head box near the previous track and the
+    horizontal centre.
+    """
+    if not faces:
+        return None
+    if len(faces) == 1:
+        return faces[0]
+
+    def score(face):
+        cx = face["cx"]
+        cy = face["cy"]
+        w = max(face["w"], 1)
+        # Typical seated talking-head face is a modest fraction of frame width.
+        size_term = 1.0 if 0.06 * width <= w <= 0.42 * width else 0.35
+        center_term = 1.0 - min(1.0, abs(cx - width / 2.0) / (width / 2.0))
+        # Faces sit in the upper half of a talking-head frame.
+        height_term = 1.0 if cy <= height * 0.72 else 0.4
+        track_term = 0.0
+        if prev_cx is not None:
+            track_term = 1.0 - min(1.0, abs(cx - prev_cx) / (width / 2.0))
+        return (2.2 * track_term) + (1.6 * center_term) + (0.8 * size_term) + (0.4 * height_term)
+
+    return max(faces, key=score)
 
 
 def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
@@ -54,19 +159,27 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
     duration = probe["duration"] or 0.0
     fps = probe["fps"] or 30.0
     samples = []
-    detector_name = "injected" if detector is not None else "opencv_haar"
+    detector_name = "injected" if detector is not None else "opencv_haar_alt2"
     cv2 = None if detector is not None else _cv2()
-    if detector is None and cv2 is None:
-        return {
-            "detector": "unavailable",
-            "faces_found": 0,
-            "samples": [],
-            "path": [],
-            "width": width,
-            "height": height,
-            "fallback": "centered",
-            "fallback_reason": "OpenCV is not installed, so faces cannot be detected",
-        }
+    if detector is None:
+        status = haar_status(cv2)
+        if not status["available"]:
+            crop_w, crop_h = aspect.crop_window_size(width, height)
+            cx = width / 2.0
+            return {
+                "detector": "unavailable",
+                "faces_found": 0,
+                "samples": [],
+                "path": [{"t": 0.0, "cx": cx, "x": _clamp_x(cx, width, crop_w)}],
+                "width": width,
+                "height": height,
+                "crop_w": crop_w,
+                "crop_h": crop_h,
+                "fps": fps,
+                "duration": duration,
+                "fallback": "centered",
+                "fallback_reason": status["reason"],
+            }
 
     cap = None
     if detector is None:
@@ -76,6 +189,7 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
 
     t = 0.0
     faces_found = 0
+    prev_cx = None
     try:
         while t <= duration + 1e-6:
             frame = None
@@ -88,11 +202,12 @@ def track_faces(path, detector=None, sample_every_s=SAMPLE_EVERY_S):
                 faces = detect_faces_bgr(frame)
             else:
                 faces = detector(t, width, height) or []
-            face = largest_face(faces)
+            face = choose_face(faces, width, height, prev_cx=prev_cx)
             rec = {"t": round(t, 3), "faces": faces, "face": face}
             samples.append(rec)
             if face:
                 faces_found += 1
+                prev_cx = face["cx"]
             t += sample_every_s
     finally:
         if cap is not None:

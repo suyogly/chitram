@@ -538,9 +538,8 @@ def doctor():
 
 def _opencv_status():
     try:
-        import cv2
-        haar = os.path.join(cv2.data.haarcascades, "haarcascade_frontalface_default.xml")
-        return {"available": True, "version": cv2.__version__, "haar": os.path.isfile(haar)}
+        from . import vertical
+        return vertical.haar_status()
     except Exception as e:
         return {"available": False, "reason": str(e)}
 

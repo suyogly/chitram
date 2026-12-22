@@ -72,7 +72,7 @@ python3 -m chitram set-caption-style myjob style.json
 python3 -m chitram editor myjob
 ```
 
-Face tracking for a 9:16 crop uses OpenCV when installed (`pip install -r requirements-edit.txt`). Without it, a requested vertical crop is centred and the fallback is recorded.
+Face tracking for a 9:16 crop uses OpenCV Haar cascades when installed (`pip install -r requirements-edit.txt`). The tracker prefers `haarcascade_frontalface_alt2.xml` and chooses the talking-head face rather than the largest box, so a false background detection does not pull the crop off the speaker. If OpenCV is missing, or the installed OpenCV has no `CascadeClassifier` (OpenCV 5), a requested vertical crop is centred and the fallback is recorded.
 
 ## Editing
 
