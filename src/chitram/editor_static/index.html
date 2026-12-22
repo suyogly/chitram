@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Chitram editor</title>
+  <style>
+    body { font-family: sans-serif; margin: 16px; background: #f4efe6; color: #222; }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    .row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+    .preview-wrap { position: relative; background: #000; }
+    video { display: block; max-width: 640px; width: 100%; }
+    #caption-drag { position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%);
+                    color: #fcbe11; font-size: 18px; cursor: grab; user-select: none;
+                    text-shadow: 0 0 2px #000; padding: 4px 8px; }
+    section { background: #fff; padding: 12px; min-width: 280px; flex: 1; }
+    label { display: block; margin: 6px 0; }
+    input, select, textarea, button { font: inherit; }
+    textarea { width: 100%; min-height: 48px; }
+    .keep { display: flex; gap: 6px; margin: 4px 0; align-items: center; }
+    .muted { color: #666; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>Chitram editor</h1>
+  <p class="muted">Small local editor for timeline cuts, caption text, drag position, and style. Approved look is the default.</p>
+  <div class="row">
+    <div>
+      <div class="preview-wrap" id="wrap">
+        <video id="vid" controls src="/preview.mp4"></video>
+        <div id="caption-drag">caption</div>
+      </div>
+      <p class="muted" id="pos-label">position: default lower centre</p>
+    </div>
+    <section>
+      <h2>Timeline</h2>
+      <div id="keeps"></div>
+      <label>Restore source start <input id="restore-a" type="number" step="0.01" /></label>
+      <label>Restore source end <input id="restore-b" type="number" step="0.01" /></label>
+      <button id="restore">Restore section</button>
+      <label>Remove source start <input id="remove-a" type="number" step="0.01" /></label>
+      <label>Remove source end <input id="remove-b" type="number" step="0.01" /></label>
+      <button id="remove">Remove section</button>
+      <button id="save-keeps">Save cut boundaries</button>
+    </section>
+    <section>
+      <h2>Captions</h2>
+      <label>Version
+        <select id="version"><option>romanized</option><option>devanagari</option></select>
+      </label>
+      <div id="groups"></div>
+    </section>
+    <section>
+      <h2>Style</h2>
+      <label>Size px <input id="size" type="number" value="25" /></label>
+      <label>Spoken colour <input id="spoken" value="#fcbe11" /></label>
+      <label>Unspoken colour <input id="unspoken" value="#A6A6A6" /></label>
+      <label>Latin font
+        <select id="font">
+          <option>Inter</option>
+          <option>Cormorant Garamond</option>
+          <option>Noto Sans Devanagari</option>
+        </select>
+      </label>
+      <label>Letter spacing <input id="spacing" value="-0.03em" /></label>
+      <label>Transition
+        <select id="preset">
+          <option value="karaoke">karaoke (default)</option>
+          <option value="fade">fade in/hold/out</option>
+          <option value="slide_up">slide up</option>
+          <option value="slide_down">slide down</option>
+          <option value="scale">scale</option>
+        </select>
+      </label>
+      <label>Transition unit
+        <select id="unit"><option>line</option><option selected>word</option><option>letter</option></select>
+      </label>
+      <label>Apply to group (blank = whole video) <input id="style-group" /></label>
+      <button id="save-style">Save style</button>
+      <button id="make-vertical">Make vertical 9:16</button>
+    </section>
+  </div>
+  <script>
+    const drag = document.getElementById("caption-drag");
+    const wrap = document.getElementById("wrap");
+    let state = null;
+
+    async function api(path, body) {
+      const opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+      const res = await fetch(path, opt);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || res.statusText);
+      return data;
+    }
+
+    function render() {
+      const keeps = (state.timeline.current_keep_ranges || []);
+      document.getElementById("keeps").innerHTML = keeps.map((k, i) =>
+        `<div class="keep">#${i}
+          <input data-i="${i}" data-edge="start" value="${k.source_start}" />
+          <input data-i="${i}" data-edge="end" value="${k.source_end}" />
+        </div>`).join("");
+      const version = document.getElementById("version").value;
+      const groups = (state.groups[version] || []);
+      document.getElementById("groups").innerHTML = groups.map(g =>
+        `<label>Group ${g.group}<textarea data-g="${g.group}">${g.text}</textarea>
+         <button data-save="${g.group}">Save text</button></label>`).join("");
+      const pos = state.style.global.position || {};
+      if (pos.mode === "dragged") {
+        drag.style.left = (pos.x * 100) + "%";
+        drag.style.top = (pos.y * 100) + "%";
+        document.getElementById("pos-label").textContent = "position: " + pos.x.toFixed(3) + ", " + pos.y.toFixed(3);
+      }
+      const g0 = groups[0];
+      drag.textContent = g0 ? g0.text : "caption";
+    }
+
+    async function refresh() {
+      state = await api("/api/state");
+      render();
+    }
+
+    document.getElementById("version").onchange = render;
+    document.getElementById("save-keeps").onclick = async () => {
+      const inputs = [...document.querySelectorAll("#keeps input")];
+      const keeps = (state.timeline.current_keep_ranges || []).map((k, i) => ({
+        source_start: parseFloat(inputs.find(x => x.dataset.i == i && x.dataset.edge == "start").value),
+        source_end: parseFloat(inputs.find(x => x.dataset.i == i && x.dataset.edge == "end").value),
+      }));
+      await api("/api/timeline", { keep_ranges: keeps });
+      await refresh();
+    };
+    document.getElementById("restore").onclick = async () => {
+      await api("/api/timeline", { ops: [{ op: "restore", source_start: +restore_a.value, source_end: +restore_b.value }] });
+      await refresh();
+    };
+    document.getElementById("remove").onclick = async () => {
+      await api("/api/timeline", { ops: [{ op: "remove", source_start: +remove_a.value, source_end: +remove_b.value }] });
+      await refresh();
+    };
+    document.getElementById("groups").onclick = async (ev) => {
+      const g = ev.target.getAttribute("data-save");
+      if (g == null) return;
+      const text = document.querySelector(`textarea[data-g="${g}"]`).value;
+      await api("/api/caption-text", { version: document.getElementById("version").value, group: +g, text });
+      await refresh();
+    };
+    document.getElementById("save-style").onclick = async () => {
+      const group = document.getElementById("style-group").value.trim();
+      const patch = {
+        size_px: +document.getElementById("size").value,
+        color_spoken: document.getElementById("spoken").value,
+        color_unspoken: document.getElementById("unspoken").value,
+        font_latin: document.getElementById("font").value,
+        letter_spacing_latin: document.getElementById("spacing").value,
+        animation: document.getElementById("preset").value,
+        transition: { preset: document.getElementById("preset").value, unit: document.getElementById("unit").value,
+                      effect: document.getElementById("preset").value === "karaoke" ? "fade" : document.getElementById("preset").value }
+      };
+      const body = { patch };
+      if (group !== "") body.groups = [ +group ];
+      await api("/api/style", body);
+      await refresh();
+    };
+    document.getElementById("make-vertical").onclick = async () => {
+      await api("/api/make-vertical", {});
+      document.getElementById("vid").src = "/preview.mp4?t=" + Date.now();
+      await refresh();
+    };
+
+    let dragging = false;
+    drag.addEventListener("pointerdown", (e) => { dragging = true; drag.setPointerCapture(e.pointerId); });
+    drag.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const r = wrap.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      drag.style.left = (x * 100) + "%";
+      drag.style.top = (y * 100) + "%";
+    });
+    drag.addEventListener("pointerup", async (e) => {
+      dragging = false;
+      const r = wrap.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+      await api("/api/caption-position", { x, y });
+      await refresh();
+    });
+
+    refresh().catch(err => { document.body.insertAdjacentHTML("beforeend", "<p>" + err + "</p>"); });
+  </script>
+</body>
+</html>

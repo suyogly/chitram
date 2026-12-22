@@ -45,6 +45,20 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT}, "required": ["job"]}},
     {"name": "chitram_probe_audio", "description": "Check that a video file has an audio stream and measure mean/peak volume, plus container atom layout (edit lists, faststart).",
      "inputSchema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}},
+    {"name": "chitram_probe_aspect", "description": "Detect a video's aspect ratio and orientation. Vertical stays vertical. Landscape stays landscape unless make_vertical is requested later.",
+     "inputSchema": {"type": "object", "properties": {"job": JOB, "source": {"type": "string"}, "tenant": TENANT}}},
+    {"name": "chitram_make_vertical", "description": "Crop a landscape or square job to vertical 9:16 with the face tracked and kept centred. If no face is found, use a centred crop and record the fallback. Vertical sources stay vertical.",
+     "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT}, "required": ["job"]}},
+    {"name": "chitram_get_timeline", "description": "Return the automatic keep ranges and any manual timeline edits.",
+     "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT}, "required": ["job"]}},
+    {"name": "chitram_edit_timeline", "description": "Manually change the cut: change keep-range boundaries, restore a removed section, or remove a section. Recuts the video and rebuilds captions so timing follows the edited cut. ops = [{op: change_boundary|restore|remove, ...}] or keep_ranges.",
+     "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT, "ops": {"type": "array"}, "keep_ranges": {"type": "array"}, "recut": {"type": "boolean", "default": True}, "rebuild_captions": {"type": "boolean", "default": True}}, "required": ["job"]}},
+    {"name": "chitram_edit_caption_text", "description": "Edit caption text for one version (romanized or devanagari). Edits survive into that version and into the rendered captions.",
+     "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT, "version": {"type": "string", "enum": ["romanized", "devanagari"]}, "text": {"type": "string"}, "group": {"type": "integer"}, "token_index": {"type": "integer"}, "word": {"type": "integer"}}, "required": ["job", "version", "text"]}},
+    {"name": "chitram_set_caption_position", "description": "Store caption position as fractions of frame width and height (from dragging on the preview). Default remains lower-centre over the chest.",
+     "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT, "x": {"type": "number"}, "y": {"type": "number"}, "group": {"type": "integer"}}, "required": ["job", "x", "y"]}},
+    {"name": "chitram_set_caption_style", "description": "Set caption typography, colours, position, or transition for the whole video or selected groups. Approved look is the default. Custom font upload is not supported. No particle burst.",
+     "inputSchema": {"type": "object", "properties": {"job": JOB, "tenant": TENANT, "patch": {"type": "object"}, "groups": {"type": "array", "items": {"type": "integer"}}}, "required": ["job", "patch"]}},
 ]
 
 HANDLERS = {
@@ -63,6 +77,13 @@ HANDLERS = {
     "chitram_render_captions": lambda a: pipeline.render_captions(a["job"], a.get("tenant", "local"), a.get("versions")),
     "chitram_verify": lambda a: pipeline.verify(a["job"], a.get("tenant", "local")),
     "chitram_probe_audio": lambda a: pipeline.probe_audio(a["path"]),
+    "chitram_probe_aspect": lambda a: pipeline.probe_aspect(a.get("job"), a.get("source"), a.get("tenant", "local")),
+    "chitram_make_vertical": lambda a: pipeline.make_vertical(a["job"], a.get("tenant", "local")),
+    "chitram_get_timeline": lambda a: __import__("chitram.timeline", fromlist=["get_timeline"]).get_timeline(a["job"], a.get("tenant", "local")),
+    "chitram_edit_timeline": lambda a: __import__("chitram.timeline", fromlist=["edit_timeline"]).edit_timeline(a["job"], a.get("ops"), a.get("keep_ranges"), a.get("tenant", "local"), a.get("recut", True), a.get("rebuild_captions", True)),
+    "chitram_edit_caption_text": lambda a: __import__("chitram.captions_edit", fromlist=["edit_caption_text"]).edit_caption_text(a["job"], a["version"], a["text"], a.get("tenant", "local"), a.get("group"), a.get("token_index"), a.get("word")),
+    "chitram_set_caption_position": lambda a: __import__("chitram.captions_edit", fromlist=["set_caption_position"]).set_caption_position(a["job"], a["x"], a["y"], a.get("tenant", "local"), a.get("group")),
+    "chitram_set_caption_style": lambda a: __import__("chitram.captions_edit", fromlist=["set_caption_style"]).set_caption_style(a["job"], a["patch"], a.get("tenant", "local"), a.get("groups")),
 }
 
 INSTRUCTIONS = ("Chitram: automatic cuts + Nepali/English captions. Before calling tools, read the skill: "

@@ -13,7 +13,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-from chitram import editor, pipeline  # noqa: E402
+from chitram import pipeline, webui as editor  # noqa: E402
 from chitram.webapp import Handler  # noqa: E402
 from http.server import ThreadingHTTPServer  # noqa: E402
 

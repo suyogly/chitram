@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 
-from . import config, legacy
+from . import aspect, config, legacy
 
 VERSIONS = ("romanized", "devanagari")
 
@@ -90,11 +90,20 @@ def create_job(source, job_id=None, tenant="local"):
     os.makedirs(os.path.join(d, "input"))
     dst = os.path.join(d, "input", os.path.basename(source))
     shutil.copy2(source, dst)  # work on a copy; the caller's file is never modified
+    try:
+        probed = aspect.probe_video(dst)
+    except aspect.AspectError as e:
+        raise ChitramError(str(e))
+    decision = aspect.decide_output(probed, make_vertical=False)
     st = {"job_id": jid, "tenant": tenant, "created_at": _now(), "source_original": source,
           "source": dst, "source_md5": md5(dst), "source_md5_original": md5(source),
+          "working_source": dst,
+          "aspect": probed, "output_decision": decision,
           "steps": {}, "pipeline": "chitram-v2 (pause >1.5s -> keep 0.5s air; retakes keep last clean take)"}
     save_state(d, st)
-    return {"job_dir": d, "job_id": jid, "tenant": tenant, "source_copy": dst, "source_md5": st["source_md5"]}
+    json.dump({"aspect": probed, "decision": decision}, open(os.path.join(d, "aspect.json"), "w"), indent=1)
+    return {"job_dir": d, "job_id": jid, "tenant": tenant, "source_copy": dst, "source_md5": st["source_md5"],
+            "aspect": probed, "output_decision": decision}
 
 
 def _record(d, step, info):
@@ -336,7 +345,7 @@ def _transcript(d, transcript=None):
 # ------------------------------------------------------------------ 3. cut
 def _cut_cmd(d, transcript, romanized, devanagari, decisions=None, render=True, name=None):
     st = load_state(d)
-    cmd = [config.cut_python(), config.CUT_SCRIPT, "--source", st["source"], "--transcript", transcript,
+    cmd = [config.cut_python(), config.CUT_SCRIPT, "--source", st.get("working_source") or st["source"], "--transcript", transcript,
            "--romanized", romanized, "--devanagari", devanagari, "--out", d]
     if decisions:
         cmd += ["--decisions", decisions]
@@ -400,6 +409,8 @@ def apply_cut(job, tenant="local", decisions=None, render=True, transcript=None,
             "log": res["stdout"][-2000:]}
     if info["cut_video"]:
         info["audio"] = probe_audio(cut)
+    from . import timeline as timeline_mod
+    timeline_mod.snapshot_automatic_cut(d)
     _record(d, "apply_cut", {k: info[k] for k in ("cut_video", "kept_duration_expected", "source_copy_unchanged")})
     return info
 
@@ -435,6 +446,9 @@ def build_captions(job, tenant="local", romanized=None, devanagari=None, cut_vid
         out["projects"][v] = {"dir": p, "groups": len(groups), "dropped_token_indices": remap["dropped_token_indices"],
                               "notes": remap["notes"], "has_full_stop": "." in text, "has_purnabiram": "\u0964" in text,
                               "media": os.path.join(p, "assets", "media", "source.mp4")}
+    from . import captions_edit
+    if captions_edit.needs_overrides(d):
+        out["overrides"] = captions_edit.apply_caption_overrides(d)
     _record(d, "build_captions", {"mode": res["mode"]})
     return out
 
@@ -522,4 +536,100 @@ def doctor():
         "legacy_mount_point_exists": os.path.isdir(config.LEGACY_VE_ROOT),
         "hyperframes": " ".join(config.hyperframes_cmd()),
         "node": ver(["node", "--version"]),
+        "opencv_face_tracking": _opencv_status(),
     }
+
+
+def _opencv_status():
+    try:
+        from . import vertical
+        return vertical.haar_status()
+    except Exception as e:
+        return {"available": False, "reason": str(e)}
+
+
+def probe_aspect(job=None, source=None, tenant="local"):
+    if source:
+        try:
+            probed = aspect.probe_video(source)
+        except aspect.AspectError as e:
+            raise ChitramError(str(e))
+        return {"aspect": probed, "decision": aspect.decide_output(probed, make_vertical=False)}
+    d = job_dir(job, tenant)
+    st = load_state(d)
+    probed = st.get("aspect") or aspect.probe_video(st["source"])
+    return {"aspect": probed, "decision": st.get("output_decision") or aspect.decide_output(probed, False),
+            "vertical": st.get("vertical")}
+
+
+def make_vertical(job, tenant="local", detector=None):
+    """Crop a landscape (or square) job to 9:16 with the face kept centred.
+
+    Vertical sources are left vertical. If no face is found, the crop is centred
+    and the fallback is recorded in vertical_crop.json.
+    """
+    from . import vertical
+    d = job_dir(job, tenant)
+    st = load_state(d)
+    src = st.get("working_source") or st["source"]
+    cut = cut_output(d)
+    picture = cut if os.path.isfile(cut) else src
+    try:
+        probed = aspect.probe_video(picture)
+    except aspect.AspectError as e:
+        raise ChitramError(str(e))
+    decision = aspect.decide_output(probed, make_vertical=True)
+    if decision["action"] != "crop_9_16":
+        record = {"applied": False, "probe": probed, "decision": decision,
+                  "reason": decision["reason"]}
+        st["vertical"] = record
+        save_state(d, st)
+        json.dump(record, open(os.path.join(d, "vertical_crop.json"), "w"), indent=1)
+        return record
+    try:
+        track = vertical.track_faces(picture, detector=detector)
+    except aspect.AspectError as e:
+        raise ChitramError(str(e))
+    dst = os.path.join(d, "vertical_9_16.mp4")
+    try:
+        rendered = vertical.render_crop(picture, dst, track)
+    except aspect.AspectError as e:
+        raise ChitramError(str(e))
+    record = {
+        "applied": True,
+        "probe": probed,
+        "decision": decision,
+        "fallback": track.get("fallback"),
+        "fallback_reason": track.get("fallback_reason"),
+        "faces_found": track.get("faces_found"),
+        "detector": track.get("detector"),
+        "crop": {"w": track.get("crop_w"), "h": track.get("crop_h"),
+                 "x": rendered["track"].get("crop_x", track.get("crop_x")),
+                 "out_w": rendered["width"], "out_h": rendered["height"],
+                 "locked": True},
+        "locked": True,
+        "crop_x": rendered["track"].get("crop_x", track.get("crop_x")),
+        "median_face_cx": track.get("median_face_cx"),
+        "output": dst,
+        "render_mode": rendered["track"].get("render_mode"),
+        "path": track.get("path"),
+    }
+    json.dump(record, open(os.path.join(d, "vertical_crop.json"), "w"), indent=1, ensure_ascii=False)
+    if os.path.isfile(cut):
+        shutil.copy2(dst, cut)
+        for v in VERSIONS:
+            media = os.path.join(d, "captions-" + v, "assets", "media", "source.mp4")
+            if os.path.isfile(media):
+                shutil.copy2(dst, media)
+    else:
+        st["working_source"] = dst
+    st["vertical"] = record
+    st["aspect_output"] = aspect.probe_video(dst)
+    save_state(d, st)
+    from . import captions_edit
+    if any(os.path.isdir(os.path.join(d, "captions-" + v)) for v in VERSIONS):
+        record["captions"] = captions_edit.apply_caption_overrides(d)
+    _record(d, "make_vertical", {"output": dst, "fallback": record["fallback"], "faces_found": record["faces_found"],
+                                "locked": True, "crop_x": record["crop_x"]})
+    record["audio"] = probe_audio(dst)
+    return record

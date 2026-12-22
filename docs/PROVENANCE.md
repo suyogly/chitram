@@ -27,11 +27,15 @@ Reference only (not used by the pipeline): `pipeline/reference/normalize_v2.py` 
 ## New code (wrappers only)
 
 - `src/chitram/config.py`: paths, finds the cut Python, HyperFrames command.
-- `src/chitram/pipeline.py`: job folders (tenant/job), runs the original scripts as subprocesses, corrections writer, audio probe, verify.
+- `src/chitram/pipeline.py`: job folders (tenant/job), runs the original scripts as subprocesses, corrections writer, audio probe, verify, aspect probe, vertical crop.
 - `src/chitram/legacy.py`: runs the caption builder unchanged (see below).
 - `src/chitram/cli.py`, `mcp/server.py`: CLI and MCP front ends.
+- `src/chitram/aspect.py`, `vertical.py`: aspect detection and locked 9:16 crop from the median trusted face position.
+- `src/chitram/timeline.py`: manual keep-range edits, recut, caption retiming.
+- `src/chitram/captions_edit.py`, `style.py`, `graphemes.py`: caption text, position, typography, transitions.
+- `src/chitram/editor.py`: smallest local editor for timeline, caption text, and drag.
 
-No processing logic was rewritten.
+The original cut and caption scripts are still unchanged. Editing features run after those scripts, and the default path with no edits leaves the approved caption HTML as the builder wrote it.
 
 ## Unavoidable path handling (no original file changed)
 

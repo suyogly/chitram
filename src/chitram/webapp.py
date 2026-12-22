@@ -10,7 +10,7 @@ import traceback
 import urllib.parse
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
-from . import config, editor, pipeline
+from . import config, pipeline, webui as editor
 
 WEB_ROOT = os.path.join(config.REPO_ROOT, "web")
 TENANT = os.environ.get("CHITRAM_TENANT", "local")
