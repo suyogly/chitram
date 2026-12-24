@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit",
+    "build": "npm run check:api && tsc --noEmit && vite build",
+    "typecheck": "npm run check:api && tsc --noEmit",
     "test": "vitest run",
-    "preview": "vite preview --host 127.0.0.1 --port 4173"
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "gen:api": "python3 ../../scripts/generate_api_types.py",
+    "check:api": "python3 ../../scripts/generate_api_types.py --check"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.171.0",

@@ -22,7 +22,7 @@ DEFAULT_STYLE = {
     "words_per_caption": "3-4",
     "position": "bottom-center",
     "caption_x": 0.5,
-    "caption_y": 0.62,
+    "caption_y": 0.75,
 }
 
 DEFAULT_FORMAT = {

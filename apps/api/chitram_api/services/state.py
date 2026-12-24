@@ -6,9 +6,29 @@ from chitram import captions_edit, pipeline
 
 from .captions import load_groups
 from .defaults import DEFAULT_FORMAT, DEFAULT_PACING, DEFAULT_STYLE, HISTORY_LIMIT, VERSIONS
-from .jsonio import _now, _read_json, _write_json, editor_path
+from .jsonio import _now, _read_json, _write_json, editor_path, job_lock
+from .locks import locked_job
 from .media import preview_video, probe_video
 from .projects import job_progress
+
+class _SkipPersist(Exception):
+    pass
+
+
+def _style_position(style):
+    """Map the editor caption position to the pipeline style position.
+
+    The editor's default (0.5, 0.62 is the centre of the lower-chest caption in the
+    preview) keeps the approved lower-center placement; only a moved caption is
+    stored as a dragged position.
+    """
+    x = float(style.get("caption_x") if style.get("caption_x") is not None else 0.5)
+    y = float(style.get("caption_y") if style.get("caption_y") is not None else 0.75)
+    # 0.75 is the new default; 0.62 was the old default written by earlier versions
+    if abs(x - 0.5) < 1e-6 and (abs(y - 0.75) < 1e-6 or abs(y - 0.62) < 1e-6) and (style.get("position") or "bottom-center") == "bottom-center":
+        return {"mode": "lower_center", "x": 0.5, "y": 0.75, "top_px_720": 540}
+    return {"mode": "dragged", "x": x, "y": y}
+
 
 def default_state(d):
     st = pipeline.load_state(d)
@@ -17,13 +37,17 @@ def default_state(d):
     duration = probe.get("duration") or 0
     captions = {v: load_groups(d, v) for v in VERSIONS}
     clips = [{"id": "c0", "start": 0.0, "end": duration or 0.0}]
+    fmt = copy.deepcopy(DEFAULT_FORMAT)
+    # keep the source aspect unless the user picks another one (landscape stays landscape)
+    if probe.get("source_aspect") in ("16:9", "4:5", "9:16"):
+        fmt["aspect"] = probe["source_aspect"]
     return {
         "job_id": st["job_id"],
         "name": st["job_id"],
         "script": "romanized",
         "style": copy.deepcopy(DEFAULT_STYLE),
         "caption_overrides": {},
-        "format": copy.deepcopy(DEFAULT_FORMAT),
+        "format": fmt,
         "pacing": copy.deepcopy(DEFAULT_PACING),
         "captions": captions,
         "clips": clips,
@@ -38,12 +62,18 @@ def default_state(d):
     }
 
 
+def _clean_caption(c):
+    c = dict(c)
+    return {k: v for k, v in c.items() if v is not None or k in ("text",)}
+
+
 def snapshot(state):
     keep = ("script", "style", "caption_overrides", "format", "pacing", "captions",
             "clips", "splits", "hidden_cuts", "selected_cut")
     return {k: copy.deepcopy(state.get(k)) for k in keep}
 
 
+@locked_job
 def load_state(job, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     path = editor_path(d)
@@ -77,43 +107,65 @@ def save_state(d, state, push=True, previous=None):
     return state
 
 
+@locked_job
 def apply_patch(job, patch, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     prev = load_state(job, tenant)
     state = copy.deepcopy(prev)
     for k, v in (patch or {}).items():
-        if k in ("history", "future", "status"):
+        if k in ("history", "future", "status") or v is None and k != "selected_cut":
             continue
-        state[k] = v
-    # Persist caption text/style/position through the existing editing layer.
+        if k in ("style", "format", "pacing") and isinstance(v, dict):
+            # merge partial updates so a partial style never drops the other fields
+            merged = dict(state.get(k) or {})
+            merged.update({kk: vv for kk, vv in v.items() if vv is not None})
+            state[k] = merged
+        elif k == "captions" and isinstance(v, dict):
+            caps = dict(state.get("captions") or {})
+            for version, items in v.items():
+                caps[version] = [_clean_caption(c) for c in items]
+            state[k] = caps
+        else:
+            state[k] = v
+    # Persist caption text/style/position through the existing editing layer,
+    # but only when this patch actually changed style or caption text. Any other
+    # edit (switching script, format, playhead...) must leave the approved
+    # caption project untouched.
+    patch = patch or {}
+    style_changed = "style" in patch and (state.get("style") or {}) != (prev.get("style") or {})
     try:
-        style = state.get("style") or {}
-        captions_edit.set_caption_style(job, {
-            "size_px": style.get("size_px") or 25,
-            "color_spoken": style.get("spoken_color") or "#fcbe11",
-            "color_unspoken": style.get("supporting_color") or "#A6A6A6",
-            "letter_spacing_latin": "%sem" % (style.get("spacing_em") if style.get("spacing_em") is not None else -0.03),
-            "animation": style.get("preset") or "karaoke",
-            "transition": {
-                "preset": "karaoke" if (style.get("preset") or "karaoke") == "karaoke" else "fade",
-                "unit": style.get("transition_unit") or "word",
-            },
-            "position": {"mode": "dragged", "x": style.get("caption_x") or 0.5, "y": style.get("caption_y") or 0.62},
-        }, tenant=tenant)
-        version = state.get("script") or "romanized"
-        old_caps = ((prev.get("captions") or {}).get(version) or [])
-        new_caps = ((state.get("captions") or {}).get(version) or [])
-        old_by_id = {c.get("id"): c for c in old_caps}
-        for cap in new_caps:
-            before = old_by_id.get(cap.get("id"))
-            if before and before.get("text") != cap.get("text") and cap.get("group") is not None:
-                captions_edit.edit_caption_text(job, version, cap.get("text") or "", tenant, group=cap.get("group"))
+      if not style_changed and "captions" not in patch:
+        raise _SkipPersist()
+      style = state.get("style") or {}
+      if style_changed:
+          captions_edit.set_caption_style(job, {
+              "size_px": style.get("size_px") or 25,
+              "color_spoken": style.get("spoken_color") or "#fcbe11",
+              "color_unspoken": style.get("supporting_color") or "#A6A6A6",
+              "letter_spacing_latin": "%sem" % (style.get("spacing_em") if style.get("spacing_em") is not None else -0.03),
+              "animation": style.get("preset") or "karaoke",
+              "transition": {
+                  "preset": "karaoke" if (style.get("preset") or "karaoke") == "karaoke" else "fade",
+                  "unit": style.get("transition_unit") or "word",
+              },
+              "position": _style_position(style),
+              "caption_width": float(style.get("caption_width") or 0),
+          }, tenant=tenant)
+      version = state.get("script") or "romanized"
+      old_caps = ((prev.get("captions") or {}).get(version) or [])
+      new_caps = ((state.get("captions") or {}).get(version) or [])
+      old_by_id = {c.get("id"): c for c in old_caps}
+      for cap in new_caps:
+          before = old_by_id.get(cap.get("id"))
+          if before and before.get("text") != cap.get("text") and cap.get("group") is not None:
+              captions_edit.edit_caption_text(job, version, cap.get("text") or "", tenant, group=cap.get("group"))
     except Exception:
         pass
     save_state(d, state, push=True, previous=prev)
     return load_state(job, tenant)
 
 
+@locked_job
 def undo(job, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     state = load_state(job, tenant)
@@ -131,6 +183,7 @@ def undo(job, tenant="local"):
     return load_state(job, tenant)
 
 
+@locked_job
 def redo(job, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     state = load_state(job, tenant)

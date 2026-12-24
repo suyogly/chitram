@@ -36,7 +36,15 @@ def main(argv=None):
     p = sub.add_parser("serve"); p.add_argument("--host", default="127.0.0.1"); p.add_argument("--port", type=int, default=8765)
     p = sub.add_parser("seed-demo"); p.add_argument("--tenant", default="local")
     sub.add_parser("mcp")
+    from . import launcher
+    launcher.add_parsers(sub)
     a = ap.parse_args(argv)
+    if a.cmd == "start":
+        return launcher.start(a)
+    if a.cmd == "worker":
+        return launcher.worker(a)
+    if a.cmd == "stop":
+        return launcher.stop(a)
     t = getattr(a, "tenant", "local")
     try:
         if a.cmd == "doctor": out = pipeline.doctor()

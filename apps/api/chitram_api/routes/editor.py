@@ -1,58 +1,67 @@
-from fastapi import APIRouter
+from typing import Annotated
 
-from chitram_api.schemas import CaptionCreate, EditorPatch, PacingPatch, SplitRequest
+from fastapi import APIRouter, Depends, Path
+
+from chitram_api.schemas import CaptionCreate, EditorPatch, EditorPayload, EditorState, PacingPatch, SplitRequest
 from chitram_api.services import cuts, payload, state
-from chitram_api.settings import TENANT
+from chitram_api.tenancy import check_job_id, resolve_tenant
 
 router = APIRouter(tags=["editor"])
 
-
-@router.get("/api/projects/{job_id}/editor")
-def get_editor(job_id: str):
-    return payload.editor_payload(job_id, TENANT)
+Tenant = Annotated[str, Depends(resolve_tenant)]
+JobId = Annotated[str, Path()]
 
 
-@router.put("/api/projects/{job_id}/editor")
-@router.post("/api/projects/{job_id}/editor")
-def patch_editor(job_id: str, body: EditorPatch):
-    return state.apply_patch(job_id, body.model_dump(exclude_unset=True), TENANT)
+def _job(job_id):
+    return check_job_id(job_id)
 
 
-@router.post("/api/projects/{job_id}/undo")
-def undo(job_id: str):
-    return state.undo(job_id, TENANT)
+@router.get("/api/projects/{job_id}/editor", response_model=EditorPayload)
+def get_editor(job_id: JobId, tenant: Tenant):
+    return payload.editor_payload(_job(job_id), tenant)
 
 
-@router.post("/api/projects/{job_id}/redo")
-def redo(job_id: str):
-    return state.redo(job_id, TENANT)
+@router.put("/api/projects/{job_id}/editor", response_model=EditorState)
+@router.post("/api/projects/{job_id}/editor", response_model=EditorState)
+def patch_editor(job_id: JobId, body: EditorPatch, tenant: Tenant):
+    return state.apply_patch(_job(job_id), body.model_dump(exclude_unset=True), tenant)
 
 
-@router.post("/api/projects/{job_id}/split")
-def split(job_id: str, body: SplitRequest):
-    return cuts.split_at(job_id, body.t, TENANT)
+@router.post("/api/projects/{job_id}/undo", response_model=EditorState)
+def undo(job_id: JobId, tenant: Tenant):
+    return state.undo(_job(job_id), tenant)
 
 
-@router.post("/api/projects/{job_id}/delete")
-def delete_selected(job_id: str):
-    return cuts.delete_selected(job_id, TENANT)
+@router.post("/api/projects/{job_id}/redo", response_model=EditorState)
+def redo(job_id: JobId, tenant: Tenant):
+    return state.redo(_job(job_id), tenant)
 
 
-@router.post("/api/projects/{job_id}/captions")
-def add_caption(job_id: str, body: CaptionCreate):
-    return cuts.add_caption(job_id, body.text, body.start, body.end, TENANT)
+@router.post("/api/projects/{job_id}/split", response_model=EditorState)
+def split(job_id: JobId, body: SplitRequest, tenant: Tenant):
+    return cuts.split_at(_job(job_id), body.t, tenant)
 
 
-@router.post("/api/projects/{job_id}/pacing")
-def pacing(job_id: str, body: PacingPatch):
-    return cuts.apply_pacing(job_id, body.model_dump(exclude_none=True), TENANT)
+@router.post("/api/projects/{job_id}/delete", response_model=EditorState)
+def delete_selected(job_id: JobId, tenant: Tenant):
+    return cuts.delete_selected(_job(job_id), tenant)
 
 
-@router.post("/api/projects/{job_id}/cuts/{cut_id}/restore")
-def restore_cut(job_id: str, cut_id: int):
-    return cuts.restore_cut(job_id, cut_id, TENANT)
+@router.post("/api/projects/{job_id}/captions", response_model=EditorState)
+def add_caption(job_id: JobId, body: CaptionCreate, tenant: Tenant):
+    return cuts.add_caption(_job(job_id), body.text, body.start, body.end, tenant)
 
 
-@router.post("/api/projects/{job_id}/cuts/{cut_id}/keep")
-def keep_cut(job_id: str, cut_id: int):
-    return cuts.keep_cut(job_id, cut_id, TENANT)
+@router.post("/api/projects/{job_id}/pacing", response_model=EditorState)
+def pacing(job_id: JobId, body: PacingPatch, tenant: Tenant):
+    return cuts.apply_pacing(_job(job_id), body.model_dump(exclude_none=True), tenant)
+
+
+@router.post("/api/projects/{job_id}/cuts/{cut_id}/restore", response_model=EditorState)
+def restore_cut(job_id: JobId, cut_id: int, tenant: Tenant):
+    return cuts.restore_cut(_job(job_id), cut_id, tenant)
+
+
+@router.post("/api/projects/{job_id}/cuts/{cut_id}/keep", response_model=EditorState)
+def keep_cut(job_id: JobId, cut_id: int, tenant: Tenant):
+    return cuts.keep_cut(_job(job_id), cut_id, tenant)

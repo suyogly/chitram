@@ -1,5 +1,6 @@
 """Project cards and job progress for the projects screen."""
 import os
+import re
 import time
 
 from chitram import pipeline
@@ -16,13 +17,37 @@ def job_progress(d):
     stage = "ready" if ready else (st.get("processing") or "uploaded")
     if err:
         stage = "error"
-    return {
+    out = {
         "stage": stage,
         "ready": ready,
         "error": err,
         "steps": list(steps.keys()),
-        "processing": bool(st.get("processing")),
+        "processing": bool(st.get("processing")) and st.get("processing") != "error",
     }
+    # Queue status, when the job went through the durable queue.
+    try:
+        from chitram_api.queue import get_queue
+        tenant = st.get("tenant") or "local"
+        q = get_queue()
+        job = q.latest_for(tenant, st["job_id"], "process")
+    except Exception:
+        job = None
+    if job:
+        out["queue"] = {
+            "id": job["id"],
+            "status": job["status"],
+            "attempts": job["attempts"],
+            "position": q.position(job["id"]) if job["status"] == "queued" else None,
+        }
+        if job["status"] in ("queued", "running") and not ready:
+            out["processing"] = True
+            if stage in ("uploaded", "queued") or not st.get("processing"):
+                out["stage"] = "queued" if job["status"] == "queued" else (st.get("processing") or "running")
+        if job["status"] == "failed" and not ready:
+            out["stage"] = "error"
+            out["error"] = out["error"] or "processing failed"
+            out["processing"] = False
+    return out
 
 
 def relative_edited(ts):
@@ -43,6 +68,19 @@ def relative_edited(ts):
     if delta < 172800:
         return "Yesterday"
     return "%d days ago" % int(delta // 86400)
+
+
+JOB_ID_PREFIX = re.compile(r"^\d{8}-\d{6}-(?:[0-9a-f]{12}-)?")
+
+
+def readable_name(st, ed):
+    """Project name shown in the UI. Older uploads stored the generated job id
+    (20261222-130104-928847983781-grok_bot_test) as the name; show the file name part."""
+    name = ed.get("name") or ""
+    if name and name != st["job_id"]:
+        return name
+    base = JOB_ID_PREFIX.sub("", st["job_id"])
+    return base or st["job_id"]
 
 
 def project_card(job, tenant="local"):
@@ -66,7 +104,7 @@ def project_card(job, tenant="local"):
     thumb = os.path.join(media_dir(d), "thumb.jpg")
     return {
         "id": st["job_id"],
-        "name": ed.get("name") or st["job_id"],
+        "name": readable_name(st, ed),
         "duration": probe.get("duration") or 0,
         "aspect": aspect,
         "script": script,

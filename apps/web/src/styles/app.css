@@ -188,7 +188,7 @@ a.nav-btn { text-decoration: none; }
   background: rgba(28,26,23,0.75); color: #fff; border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: 500;
 }
 .caption-layer {
-  position: absolute; left: 8%; right: 8%; transform: translate(-50%, -50%);
+  position: absolute; width: max-content; max-width: 96%; transform: translate(-50%, -50%);
   display: flex; flex-direction: column; align-items: center; cursor: grab; user-select: none;
 }
 .caption-line { display: flex; gap: 0.3em; align-items: baseline; white-space: nowrap; }
@@ -196,9 +196,11 @@ a.nav-btn { text-decoration: none; }
   color: var(--unspoken); font-family: Inter, sans-serif; font-weight: 450; letter-spacing: -0.03em;
   -webkit-text-stroke: 0.35px rgba(0,0,0,0.55); paint-order: stroke fill; font-size: 25px; line-height: 1.2;
 }
-.caption-word.spoken { color: var(--spoken); font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 350; letter-spacing: -0.055em; font-size: 1.2em; }
+.caption-word.spoken { color: var(--spoken); }
+.caption-word.emph { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 350; letter-spacing: -0.055em; font-size: 1.2em; }
+.caption-word.emph.deva { font-family: "Noto Sans Devanagari", sans-serif; font-style: normal; }
 .caption-word.deva { font-family: "Noto Sans Devanagari", sans-serif; font-weight: 350; letter-spacing: -0.065em; font-size: 0.95em; }
-.drag-hint { margin-top: 4px; color: #fff; font-size: 12px; font-weight: 500; opacity: 0; display: flex; gap: 4px; align-items: center; }
+.drag-hint { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; margin-top: 4px; color: #fff; font-size: 12px; font-weight: 500; opacity: 0; display: flex; gap: 4px; align-items: center; }
 .caption-layer:hover .drag-hint, .caption-layer.dragging .drag-hint { opacity: 1; }
 .playbar { display: flex; align-items: center; gap: 16px; }
 .playbar .time { font-size: 12px; font-weight: 500; }
@@ -322,3 +324,74 @@ canvas.wave { width: 100%; height: 100%; display: block; }
 .menu button:hover { background: var(--panel); }
 .app-shell.dim .nav, .app-shell.dim .workspace { opacity: 0.45; pointer-events: none; }
 .app-shell.dim .overlay { pointer-events: auto; opacity: 1; }
+
+/* Layout fit: grid and flex children may shrink below their content size, so a wide
+   16:9 preview can no longer push the inspector past the right edge of the window. */
+html, body { overflow: hidden; }
+.app-shell { width: 100vw; height: 100vh; max-width: none; border-radius: 0; border: 0; }
+.editor { grid-template-columns: minmax(220px, 310px) minmax(0, 1fr) minmax(260px, 340px); }
+.editor > * { min-width: 0; }
+.stage { min-height: 0; width: 100%; overflow: hidden; }
+.frame, .frame.r45, .frame.r169 { max-width: 100%; max-height: 100%; flex: 0 1 auto; }
+.frame { aspect-ratio: 329 / 585; height: min(585px, 100%); width: auto; }
+.frame.r45 { aspect-ratio: 4 / 5; height: min(450px, 100%); width: auto; }
+.frame.r169 { aspect-ratio: 16 / 9; width: min(640px, 100%); height: auto; }
+.timeline { flex: 0 0 auto; }
+.inspector, .panel { min-width: 0; }
+.insp-body { min-width: 0; }
+@media (max-width: 1180px) {
+  .editor { grid-template-columns: minmax(180px, 250px) minmax(0, 1fr) minmax(230px, 290px); gap: 10px; }
+}
+@media (max-height: 860px) {
+  .timeline { height: 180px; }
+}
+
+/* Timeline caption chips: match the design (taller chips, 13px text, even gaps). */
+.lane.caps .track { height: 44px; }
+.clip-cap {
+  top: 2px; height: 40px; padding: 0 12px; display: flex; align-items: center;
+  font-size: 13px; font-weight: 500; border-radius: 10px; box-sizing: border-box;
+}
+.clip-cap.on { top: 2px; height: 40px; padding: 0 12px; }
+
+/* Failed processing: clear message and retry, above the editor. */
+.failure-banner { margin: 8px; padding: 12px 16px; border-radius: 10px; background: #fbe9e6; border: 1px solid #c8452f; color: #5a1d12; font-size: 14px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.failure-banner strong { color: #a32d1a; }
+
+/* Preview caption size follows the export: 25 px on a 1280/1080 px wide frame. */
+.caption-layer .caption-word { font-size: var(--cap-size, 25px); }
+.caption-line { transform-origin: center center; }
+
+/* Timeline: whole-clip view, click/drag seeking, zoom. */
+.lanes { cursor: pointer; touch-action: none; }
+.ruler .ticks { position: relative; display: block; cursor: pointer; height: 16px; }
+.ruler .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ruler .ticks span:first-child { transform: none; }
+.playhead { pointer-events: none; }
+.thumbstrip .thumbs { height: 100%; }
+.zoom { display: flex; align-items: center; gap: 2px; margin-right: 6px; }
+.zoom .zoom-val { min-width: 28px; text-align: center; font-size: 12px; color: var(--muted); font-weight: 500; }
+.zoom .tbtn:disabled { opacity: 0.35; cursor: default; }
+.clip-cap { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; cursor: pointer; }
+
+/* Caption on the preview: drag to move, corner handles to resize. */
+.caption-layer { touch-action: none; }
+.caption-layer.dragging { cursor: grabbing; }
+.caption-layer .caption-line { flex-wrap: nowrap; }
+.cap-handle {
+  position: absolute; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--gold, #d9a21b); box-sizing: border-box;
+  opacity: 0; transition: opacity 0.12s; z-index: 3;
+}
+.caption-layer:hover .cap-handle, .caption-layer.dragging .cap-handle { opacity: 1; }
+.cap-handle.nw { left: -7px; top: -7px; cursor: nwse-resize; }
+.cap-handle.ne { right: -7px; top: -7px; cursor: nesw-resize; }
+.cap-handle.sw { left: -7px; bottom: -7px; cursor: nesw-resize; }
+.cap-handle.se { right: -7px; bottom: -7px; cursor: nwse-resize; }
+.snap-guide { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(252,190,17,0.9); pointer-events: none; z-index: 4; }
+.caption-layer.fixed-width .caption-line { flex-wrap: wrap; white-space: normal; justify-content: center; row-gap: 0.1em; }
+.caption-layer.fixed-width .drag-hint { white-space: nowrap; }
+
+/* Empty caption track on a project that has no captions yet. */
+.caps-empty { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 12px; font-weight: 500; pointer-events: none; }
+.clip-cap { padding-left: 8px; padding-right: 8px; }

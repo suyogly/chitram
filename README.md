@@ -93,6 +93,21 @@ Without `CHITRAM_TEST_SOURCE` the media steps are skipped (the source video is n
 
 The monorepo keeps the pipeline, API, and web app separate. The React app talks only to the FastAPI API.
 
+One command starts everything: the API, the job worker processes, and the web app.
+
+```
+chitram start                 # API + workers + built web app at http://127.0.0.1:8765
+chitram start --dev           # same, with the Vite dev server (/api proxy) instead of the built app
+chitram start --workers 2 --port 8765
+```
+
+The frontend is built automatically when it is missing or out of date (`--rebuild` forces it,
+`--no-build` skips it). Uploads are queued in a durable queue and processed by the worker
+processes, not by the API, so more workers can be added with `--workers`. A worker that dies is
+restarted. Ctrl+C stops the API, the workers, and the dev server together.
+
+The older separate commands still work:
+
 ```
 make install
 make seed

@@ -1,3 +1,4 @@
+import { mediaUrl } from "../api/tenant";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api/client";
@@ -68,7 +69,7 @@ export function ProjectsPage() {
       <div className="projects-head">
         <div>
           <h2>Recent videos</h2>
-          <p>{ready} captioned clip{ready === 1 ? "" : "s"} · Romanized and Devanagari</p>
+          <p>{projects.length} project{projects.length === 1 ? "" : "s"} · {ready} ready · Romanized and Devanagari</p>
         </div>
         <div className="filters">
           {[["all", "All"], ["9:16", "9:16 Reels"], ["16:9", "16:9"]].map(([id, label]) => (
@@ -80,7 +81,7 @@ export function ProjectsPage() {
         {visible.map((p, i) => (
           <article key={p.id} className={`card ${i === 0 ? "selected" : ""}`} onClick={() => navigate({ to: "/projects/$jobId", params: { jobId: p.id }, search: { tab: "style", export: false } })}>
             <div className="thumb-wrap">
-              <img src={`/api/projects/${encodeURIComponent(p.id)}/media/thumb`} alt="" />
+              <img src={mediaUrl(`/api/projects/${encodeURIComponent(p.id)}/media/thumb`)} alt="" />
               <div className="dur">{fmtDur(p.duration)}</div>
               <div className="thumb-caption">
                 {(p.preview_caption || "").split(" ").filter(Boolean).map((w) => (

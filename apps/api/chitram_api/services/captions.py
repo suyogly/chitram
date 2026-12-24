@@ -5,8 +5,15 @@ import math
 import os
 import re
 
-from .defaults import EMPH, SPELLING_LATIN, VERSIONS
+from .defaults import SPELLING_LATIN, VERSIONS
 from .jsonio import _read_json
+
+# Same emphasis list as pipeline/original/captions/build_captions.py (not imported:
+# importing it would write into pipeline/original).
+_BRANDS = {"mastercard", "visa", "unionpay", "paypal", "cybersource", "nic", "youtube", "facebook", "instagram"}
+_DEV_BRANDS = {"मास्टरकार्ड", "भिसा", "एनआईसी", "युनियन", "पेपल", "साइबरसोर्स"}
+_KEY_LATIN = {"pahilo", "patak", "gateway", "e-commerce"}
+_KEY_DEV = {"पहिलो", "पटक", "गेटवे"}
 
 def apply_latin_spellings(text):
     if not isinstance(text, str):
@@ -94,7 +101,7 @@ def _ass_color(hex_color):
     return "&H00%s%s%s" % (b.upper(), g.upper(), r.upper())
 
 
-def to_ass(groups, style, width, height):
+def to_ass(groups, style, width, height, version=None):
     spoken = _ass_color(style.get("spoken_color") or "#FCBE11")
     supporting = _ass_color(style.get("supporting_color") or "#A6A6A6")
     size = int(style.get("size_px") or 25)
@@ -127,13 +134,39 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         s = t % 60
         return "%d:%02d:%05.2f" % (h, m, s)
 
+    def is_deva(w):
+        return any("\u0900" <= ch <= "\u097f" for ch in w)
+
+    def is_emph(w, version):
+        t = w.strip(",?!;:\"'").lower()
+        if t in _BRANDS or t in _KEY_LATIN:
+            return True
+        if version == "devanagari" and (w.strip(",?!") in _DEV_BRANDS or w.strip(",?!") in _KEY_DEV):
+            return True
+        return False
+
+    version = version or style.get("script") or ("devanagari" if any(
+        is_deva(w) for g in groups for w in (g.get("words") or (g.get("text") or "").split())) else "romanized")
+
+    def word_tags(w):
+        """Font and slant for one word, matching the approved caption look:
+        Inter for Latin, Noto Sans Devanagari for Devanagari, and Cormorant
+        Garamond italic only for highlight words in the romanized version."""
+        emph = is_emph(w, version)
+        if is_deva(w):
+            return "\\fnNoto Sans Devanagari\\i0"
+        if version == "romanized" and emph:
+            return "\\fnCormorant Garamond\\i1"
+        return "\\fnInter\\i0"
+
     events = []
     preset = style.get("preset") or "karaoke"
     for g in groups:
         words = g.get("words") or (g.get("text") or "").split()
         starts = list(g.get("word_starts") or [])
         if preset == "plain":
-            text = "{\\c%s}%s" % (supporting, strip_stops(g.get("text") or ""))
+            text = " ".join("{\\c%s%s}%s" % (supporting, word_tags(strip_stops(w)), strip_stops(w))
+                            for w in (g.get("text") or "").split())
         elif preset == "word":
             # highlight only the active word by emitting one event per word
             for i, w in enumerate(words):
@@ -141,10 +174,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 we = starts[i + 1] if i + 1 < len(starts) else g["end"]
                 chunk = []
                 for j, ww in enumerate(words):
-                    if j == i:
-                        chunk.append("{\\c%s\\i1}%s{\\i0}" % (spoken, ww))
-                    else:
-                        chunk.append("{\\c%s}%s" % (supporting, ww))
+                    colour = spoken if j == i else supporting
+                    chunk.append("{\\c%s%s}%s" % (colour, word_tags(ww), ww))
                 events.append("Dialogue: 0,%s,%s,Default,,0,0,0,,%s" % (ts(ws), ts(we), " ".join(chunk)))
             continue
         else:
@@ -153,11 +184,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 ws = starts[i] if i < len(starts) else g["start"]
                 we = starts[i + 1] if i + 1 < len(starts) else g["end"]
                 dur_cs = max(1, int(round((we - ws) * 100)))
-                italic = "\\i1" if w.lower().strip(",?!") in EMPH or True else ""
-                # karaoke: unspoken secondary, spoken primary; emphasize with italic
-                parts.append("{\\k%d\\c%s\\2c%s\\i1}%s{\\i0}" % (dur_cs, spoken, supporting, w))
-            text = "".join(parts) if parts else strip_stops(g.get("text") or "")
+                # karaoke: unspoken secondary, spoken primary; words separated by a space
+                parts.append("{\\k%d\\c%s\\2c%s%s}%s" % (dur_cs, spoken, supporting, word_tags(w), w))
+            text = " ".join(parts) if parts else strip_stops(g.get("text") or "")
         events.append("Dialogue: 0,%s,%s,Default,,0,0,0,,%s" % (ts(g["start"]), ts(g["end"]), text))
     return header + "\n".join(events) + "\n"
-
-

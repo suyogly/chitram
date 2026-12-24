@@ -5,6 +5,17 @@ description = "Chitram: automatic cuts and Nepali/English karaoke captions (loca
 requires-python = ">=3.10"
 dependencies = []   # wrappers use the standard library; the cut step needs numpy + faster-whisper in its own Python
 
+[project.optional-dependencies]
+# the web app: FastAPI API, job workers and chitram start
+web = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "python-multipart>=0.0.12",
+    "pydantic>=2.9",
+    "httpx>=0.27",
+]
+edit = ["opencv-python-headless>=4.8,<5"]
+
 [project.scripts]
 chitram = "chitram.cli:main"
 chitram-mcp = "chitram.cli:mcp_main"

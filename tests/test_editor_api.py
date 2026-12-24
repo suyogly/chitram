@@ -128,11 +128,24 @@ class EditorJob(unittest.TestCase):
         body = open(srt["path"], encoding="utf-8").read()
         self.assertIn("kinaki I want to", body)
         self.assertNotIn("।", body)
+        # new projects keep the source aspect: this 1280x720 clip defaults to 16:9,
+        # exported at the 16:9 output size 1920x1080
+        self.assertEqual(editor.load_state("ui-clip")["format"]["aspect"], "16:9")
         mp4 = editor.export_video("ui-clip", {"captions": "burned", "script": "romanized"})
         self.assertTrue(os.path.isfile(mp4["path"]))
-        self.assertEqual(mp4["width"], 1080)
-        self.assertEqual(mp4["height"], 1920)
+        self.assertEqual(mp4["aspect"], "16:9")
+        self.assertEqual((mp4["width"], mp4["height"]), (1920, 1080))
         self.assertTrue(mp4["audio"]["has_audio"])
+        # choosing 9:16 still crops to the vertical 1080x1920 output
+        editor.apply_patch("ui-clip", {"format": {"aspect": "9:16"}})
+        try:
+            vertical = editor.export_video("ui-clip", {"captions": "burned", "script": "romanized"})
+            self.assertTrue(os.path.isfile(vertical["path"]))
+            self.assertEqual(vertical["aspect"], "9:16")
+            self.assertEqual((vertical["width"], vertical["height"]), (1080, 1920))
+            self.assertTrue(vertical["audio"]["has_audio"])
+        finally:
+            editor.apply_patch("ui-clip", {"format": {"aspect": "16:9"}})
 
     def test_source_copy_untouched(self):
         st = pipeline.load_state(self.d)

@@ -8,6 +8,7 @@ from chitram import pipeline, timeline
 from .captions import load_groups, strip_stops
 from .defaults import DEFAULT_PACING, VERSIONS
 from .jsonio import _read_json, _write_json
+from .locks import locked_job
 from .media import preview_video, probe_video
 from .state import load_state, save_state
 
@@ -42,6 +43,7 @@ def cuts_for_job(d, state=None):
             "keep_ranges": edl.get("keep_ranges") or [], "pause_log": edl.get("pause_log") or []}
 
 
+@locked_job
 def split_at(job, t, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     prev = load_state(job, tenant)
@@ -67,6 +69,7 @@ def split_at(job, t, tenant="local"):
     return load_state(job, tenant)
 
 
+@locked_job
 def delete_selected(job, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     prev = load_state(job, tenant)
@@ -92,6 +95,7 @@ def delete_selected(job, tenant="local"):
     return load_state(job, tenant)
 
 
+@locked_job
 def restore_cut(job, cut_id, tenant="local"):
     """Restore a removed range by dropping it from decisions and re-applying the cut when possible."""
     d = pipeline.job_dir(job, tenant)
@@ -121,6 +125,7 @@ def restore_cut(job, cut_id, tenant="local"):
     return load_state(job, tenant)
 
 
+@locked_job
 def keep_cut(job, cut_id, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     prev = load_state(job, tenant)
@@ -166,6 +171,7 @@ def _rebuild_cut(d, state):
         state["rebuild_error"] = str(e)
 
 
+@locked_job
 def apply_pacing(job, pacing, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     prev = load_state(job, tenant)
@@ -176,6 +182,7 @@ def apply_pacing(job, pacing, tenant="local"):
     return load_state(job, tenant)
 
 
+@locked_job
 def add_caption(job, text, start, end, tenant="local"):
     d = pipeline.job_dir(job, tenant)
     prev = load_state(job, tenant)

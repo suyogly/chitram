@@ -25,6 +25,7 @@ DEFAULT_STYLE = {
     "color_text": "#ffffff",
     "stroke": "0.35px rgba(0,0,0,0.55)",
     "position": {"mode": "lower_center", "x": 0.5, "y": 0.75, "top_px_720": 540},
+    "caption_width": 0,
     "animation": "karaoke",
     "transition": {
         "preset": "karaoke",

@@ -14,10 +14,10 @@ from .state import default_state, save_state
 
 def _ffmpeg_still_video(image, dest, duration, landscape=True):
     os.makedirs(os.path.dirname(dest), exist_ok=True)
+    # The design still is a portrait room shot; keep the whole room visible, as on
+    # the design cards, instead of cropping into a close-up of the face.
     if landscape:
-        vf = "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,zoompan=z='min(zoom+0.0004,1.04)':d=1:s=1280x720:fps=30"
-        # zoompan with looped image is fiddly; use a simple scale/crop plus slight motion via crop
-        vf = "scale=1400:788:force_original_aspect_ratio=increase,crop=1280:720:(in_w-1280)/2+8*sin(n/40):(in_h-720)/2"
+        vf = "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720"
     else:
         vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
     # speech-like audio: amplitude-modulated tone
@@ -29,6 +29,7 @@ def _ffmpeg_still_video(image, dest, duration, landscape=True):
         "[1]volume='0.15+0.12*sin(2*PI*t*2.2)':eval=frame[a1];"
         "[2]volume='0.08+0.08*sin(2*PI*t*3.1)':eval=frame[a2];"
         "[a1][a2]amix=inputs=2:duration=first,afade=t=in:st=0:d=0.05[a]",
+        "-map", "0:v", "-map", "[a]",
         "-vf", vf, "-t", "%.3f" % duration, "-r", "30",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-shortest", dest,
@@ -39,7 +40,7 @@ def _ffmpeg_still_video(image, dest, duration, landscape=True):
         subprocess.run(
             ["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", image,
              "-f", "lavfi", "-i", "sine=frequency=220:sample_rate=48000",
-             "-vf", "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720",
+             "-vf", vf,
              "-t", "%.3f" % duration, "-c:v", "libx264", "-pix_fmt", "yuv420p",
              "-c:a", "aac", dest],
             check=True, capture_output=True,
@@ -88,7 +89,7 @@ def _copy_fixture_outputs(d, duration_hint=54.967):
 
 def seed_demo(tenant="local"):
     """Create demo projects from the approved grok-bot-test fixtures and the design still."""
-    image = os.path.join(config.REPO_ROOT, "web", "assets", "creator.jpg")
+    image = os.path.join(config.REPO_ROOT, "apps", "web", "public", "assets", "creator.jpg")
     if not os.path.isfile(image):
         raise pipeline.ChitramError("design still missing: " + image)
     specs = [
@@ -106,7 +107,7 @@ def seed_demo(tenant="local"):
             created.append(project_card(jid, tenant))
             continue
         src = os.path.join(work, jid + ".mp4")
-        _ffmpeg_still_video(image, src, spec["duration"], landscape=True)
+        _ffmpeg_still_video(image, src, spec["duration"], landscape=False)
         pipeline.create_job(src, jid, tenant)
         d = pipeline.job_dir(jid, tenant)
         _copy_fixture_outputs(d, spec["duration"])
