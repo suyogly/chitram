@@ -1,6 +1,10 @@
 // Generated from the FastAPI OpenAPI document by scripts/generate_api_types.py.
 // Do not edit by hand. Regenerate with: npm run gen:api (in apps/web).
 
+export interface Body_upload_external_audio_api_projects__job_id__external_audio_post {
+  file: string;
+}
+
 export interface Body_upload_project_api_projects_post {
   file: string;
 }
@@ -129,6 +133,7 @@ export interface EditorPatch {
   hidden_cuts?: number[] | null;
   selected_cut?: number | null;
   playhead?: number | null;
+  timeline?: Record<string, unknown> | null;
 }
 
 export interface EditorPayload {

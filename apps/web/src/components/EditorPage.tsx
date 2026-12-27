@@ -12,6 +12,7 @@ import { Timeline } from "./editor/Timeline";
 import { mapCuts, toggle } from "./editor/helpers";
 import { isHighlight } from "./editor/highlight";
 import { fmtClock, fmtTime, fmtTotal, stripStops } from "../lib/format";
+import { Button, Choice, StepProgress, Tip } from "./ui";
 
 export function EditorPage() {
   const { jobId } = useParams({ from: "/projects/$jobId" });
@@ -186,6 +187,19 @@ export function EditorPage() {
     return () => window.clearInterval(id);
   }, [payload?.status?.stage, payload?.status?.ready, jobId]);
 
+  useEffect(() => {
+    // A 16:9 project never scans for the face, so its face stays pending and
+    // must not be polled. Only a ready 9:16 / 4:5 project waits for the locked
+    // centre: the server computes it in the background and reports
+    // face.pending until it is done, so keep reloading until it arrives (the
+    // preview would otherwise stay centred).
+    if (!payload?.status?.ready || !payload?.face?.pending) return;
+    const faceAspect = payload?.state?.format?.aspect || "9:16";
+    if (faceAspect !== "9:16" && faceAspect !== "4:5") return;
+    const id = window.setInterval(() => { reload().catch(() => undefined); }, 2500);
+    return () => window.clearInterval(id);
+  }, [payload?.status?.ready, payload?.face?.pending, payload?.state?.format?.aspect, jobId]);
+
   const captions = useMemo(() => {
     if (!payload) return [];
     return payload.state.captions[payload.state.script] || [];
@@ -287,7 +301,7 @@ export function EditorPage() {
     return () => ro.disconnect();
   }, [style, captions, time, aspectNow, tab, selectedCaption]);
 
-  if (!payload || !style) return <div className="status-banner">{toast || "Loading editor…"}</div>;
+  if (!payload || !style) return <div className="status-banner" role="status">{toast || "Loading editor…"}</div>;
 
   const aspect = payload.state.format.aspect || "9:16";
   const frameClass = aspect === "4:5" ? "r45" : aspect === "16:9" ? "r169" : "";
@@ -310,22 +324,29 @@ export function EditorPage() {
           <h1>Chitram</h1><span className="slash">/</span><span className="crumb">{payload.project.name}</span>
         </div>
         <div className="script-switch">
-          <button type="button" className={payload.state.script === "romanized" ? "on" : ""} onClick={() => save({ script: "romanized" })}>Romanized</button>
-          <button type="button" className={payload.state.script === "devanagari" ? "on" : ""} onClick={() => save({ script: "devanagari" })}>Devanagari + English</button>
+          <Choice
+            className="script-switch-group"
+            ariaLabel="Caption script"
+            value={payload.state.script === "devanagari" ? "devanagari" : "romanized"}
+            onChange={(v) => save({ script: v })}
+            options={[{ value: "romanized", label: "Romanized" }, { value: "devanagari", label: "Devanagari + English" }]}
+          />
         </div>
         <div className="top-right">
-          <button className="pill" type="button" onClick={() => setTab("format")}><span className="ms sm">crop_portrait</span> {aspect}</button>
-          <button className="primary" type="button" onClick={() => navigate({ to: "/projects/$jobId", params: { jobId }, search: { tab, export: true } })}>Export</button>
+          <Tip label="Change aspect ratio">
+            <Button className="pill" onClick={() => setTab("format")}><span className="ms sm">crop_portrait</span> {aspect}</Button>
+          </Tip>
+          <Button className="primary" onClick={() => navigate({ to: "/projects/$jobId", params: { jobId }, search: { tab, export: true } })}>Export</Button>
         </div>
       </header>
-      {toast ? <div className="status-banner">{toast}</div> : null}
+      {toast ? <div className="status-banner" role="status">{toast}</div> : null}
       {payload.status?.stage === "error" ? (
         <div className="failure-banner" role="alert">
           <div>
             <strong>Processing failed.</strong>{" "}
             <span>{payload.status.error || "The video could not be processed."}</span>
           </div>
-          <button className="primary" type="button" disabled={retrying} onClick={async () => {
+          <Button className="primary" disabled={retrying} onClick={async () => {
             setRetrying(true);
             try {
               await api.process(jobId);
@@ -342,10 +363,10 @@ export function EditorPage() {
             } finally {
               setRetrying(false);
             }
-          }}>{retrying ? "Retrying…" : "Retry processing"}</button>
+          }}>{retrying ? "Retrying…" : "Retry processing"}</Button>
         </div>
       ) : payload.status && !payload.status.ready ? (
-        <div className="status-banner">Processing this video… ({payload.status.stage})</div>
+        <StepProgress label={`Processing this video… (${payload.status.stage})`} />
       ) : null}
       <div className="editor">
         <CaptionPanel
@@ -444,9 +465,11 @@ export function EditorPage() {
             </div>
           </div>
           <div className="playbar">
-            <button className="icon-sq" type="button" style={{ width: 36, height: 36 }} onClick={() => toggle(videoRef.current)}><span className="ms">play_arrow</span></button>
+            <Tip label="Play or pause">
+              <Button className="icon-sq" aria-label="Play or pause" style={{ width: 36, height: 36 }} onClick={() => toggle(videoRef.current)}><span className="ms">play_arrow</span></Button>
+            </Tip>
             <div className="time">{fmtClock(time)} / {fmtTotal(payload.probe.duration)}</div>
-            <button className="fit-btn" type="button"><span className="ms sm">fit_screen</span> Fit</button>
+            <Button className="fit-btn"><span className="ms sm">fit_screen</span> Fit</Button>
           </div>
         </section>
         <Inspector
@@ -479,6 +502,8 @@ export function EditorPage() {
         onDelete={async () => { await api.remove(jobId); await reload(); }}
         onSeek={(t) => { if (videoRef.current) videoRef.current.currentTime = t; }}
         onSelectCaption={setSelectedCaption}
+        onReload={reload}
+        onToast={setToast}
       />
       {search.export ? (
         <ExportDialog

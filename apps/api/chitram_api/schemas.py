@@ -87,6 +87,9 @@ class EditorPatch(Strict):
     hidden_cuts: Optional[list[int]] = Field(default=None, max_length=10000)
     selected_cut: Optional[int] = Field(default=None, ge=0)
     playhead: Optional[Seconds] = None
+    # Timeline extras kept by the editor: markers, in/out points, loop, snapping,
+    # track view options and the external audio clip placement. Stored as-is.
+    timeline: Optional[dict[str, Any]] = None
 
 
 class SplitRequest(Strict):

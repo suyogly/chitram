@@ -69,7 +69,7 @@ def _clean_caption(c):
 
 def snapshot(state):
     keep = ("script", "style", "caption_overrides", "format", "pacing", "captions",
-            "clips", "splits", "hidden_cuts", "selected_cut")
+            "clips", "splits", "hidden_cuts", "selected_cut", "timeline")
     return {k: copy.deepcopy(state.get(k)) for k in keep}
 
 

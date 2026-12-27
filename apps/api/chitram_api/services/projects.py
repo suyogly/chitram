@@ -15,6 +15,14 @@ def job_progress(d):
     ready = os.path.isfile(os.path.join(d, "captions-romanized", "groups.json"))
     err = st.get("error")
     stage = "ready" if ready else (st.get("processing") or "uploaded")
+    # While a run is in progress, report the step that is actually running.
+    # On a retry the previous captions-romanized/groups.json is still there,
+    # and captions are written before the run ends, so the file alone would
+    # report "ready" while a later step is still working.
+    active = st.get("processing")
+    if active and active not in ("ready", "error") and not err:
+        ready = False
+        stage = active
     if err:
         stage = "error"
     out = {

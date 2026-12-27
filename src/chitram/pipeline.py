@@ -446,7 +446,14 @@ def build_captions(job, tenant="local", romanized=None, devanagari=None, cut_vid
         out["projects"][v] = {"dir": p, "groups": len(groups), "dropped_token_indices": remap["dropped_token_indices"],
                               "notes": remap["notes"], "has_full_stop": "." in text, "has_purnabiram": "\u0964" in text,
                               "media": os.path.join(p, "assets", "media", "source.mp4")}
-    from . import captions_edit
+    from . import captions_edit, phrase_spellings
+    rp = os.path.join(d, "captions-romanized", "groups.json")
+    if os.path.isfile(rp):
+        groups = json.load(open(rp, encoding="utf-8"))
+        fixed, n = phrase_spellings.apply_phrase_spellings(d, groups)
+        if n:
+            json.dump(fixed, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        out["phrase_spelling_joins"] = n
     if captions_edit.needs_overrides(d):
         out["overrides"] = captions_edit.apply_caption_overrides(d)
     _record(d, "build_captions", {"mode": res["mode"]})

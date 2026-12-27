@@ -39,6 +39,9 @@ def strip_stops(text):
 def load_groups(d, version):
     path = os.path.join(d, "captions-" + version, "groups.json")
     groups = _read_json(path, []) or []
+    if version == "romanized" and groups:
+        from chitram import phrase_spellings
+        groups, _ = phrase_spellings.apply_phrase_spellings(d, groups)
     out = []
     for i, g in enumerate(groups):
         words = [strip_stops(apply_latin_spellings(w) if version == "romanized" else w)

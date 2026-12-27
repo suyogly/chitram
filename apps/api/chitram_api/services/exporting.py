@@ -41,6 +41,19 @@ def crop_filter(probe, fmt, face=None):
 
 
 def export_video(job, options=None, tenant="local"):
+    result = _export_video(job, options, tenant)
+    # External audio is mixed in only when the user added some and it is not muted.
+    # Without it the exported file is exactly what _export_video produced.
+    if result.get("kind") == "mp4":
+        from . import external_audio
+        d = pipeline.job_dir(job, tenant)
+        if external_audio.mix_external_audio(d, load_state(job, tenant), result.get("path")):
+            result["external_audio"] = True
+            result["audio"] = pipeline.probe_audio(result["path"])
+    return result
+
+
+def _export_video(job, options=None, tenant="local"):
     options = options or {}
     d = pipeline.job_dir(job, tenant)
     state = load_state(job, tenant)
@@ -49,9 +62,18 @@ def export_video(job, options=None, tenant="local"):
     src = preview_video(d)
     if not os.path.isfile(src):
         raise pipeline.ChitramError("preview video not found")
+    # Captions moved or trimmed on the timeline: carry those times into the
+    # caption project before rendering. Does nothing when no timing was edited.
+    from . import external_audio
+    for v in ("romanized", "devanagari"):
+        external_audio.sync_caption_timing(d, state, v)
     probe = probe_video(src)
     fmt = state.get("format") or DEFAULT_FORMAT
-    face = detect_face_center(d) if fmt.get("keep_face_centered") else None
+    # The face centre only matters for a 9:16 or 4:5 crop. A 16:9 export and an
+    # SRT export do not scan for the face.
+    fmt_aspect_now = fmt.get("aspect") or "9:16"
+    need_face = bool(fmt.get("keep_face_centered")) and mode != "srt" and fmt_aspect_now in ("9:16", "4:5")
+    face = detect_face_center(d) if need_face else None
     vf, tw, th = crop_filter(probe, fmt, face)
     groups = groups_for_export(state, version)
     out_dir = os.path.join(d, "exports")

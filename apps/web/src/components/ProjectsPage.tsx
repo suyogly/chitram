@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "../api/client";
 import type { ProjectCard } from "../api/types";
 import { fmtDur } from "../lib/format";
+import { Button, Choice, Input } from "./ui";
 
 export function ProjectsPage() {
   const navigate = useNavigate();
@@ -58,24 +59,26 @@ export function ProjectsPage() {
         <div className="top-right">
           <label className="search">
             <span className="ms sm">search</span>
-            <input placeholder="Search videos" value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Input placeholder="Search videos" aria-label="Search videos" value={search} onChange={(e) => setSearch(e.target.value)} />
           </label>
-          <button className="primary" type="button" onClick={() => fileRef.current?.click()}>
+          <Button className="primary" onClick={() => fileRef.current?.click()}>
             <span className="ms sm" style={{ color: "#faf7f2" }}>add</span> New video
-          </button>
+          </Button>
         </div>
       </header>
-      {toast ? <div className="status-banner">{toast}</div> : null}
+      {toast ? <div className="status-banner" role="status">{toast}</div> : null}
       <div className="projects-head">
         <div>
           <h2>Recent videos</h2>
           <p>{projects.length} project{projects.length === 1 ? "" : "s"} · {ready} ready · Romanized and Devanagari</p>
         </div>
-        <div className="filters">
-          {[["all", "All"], ["9:16", "9:16 Reels"], ["16:9", "16:9"]].map(([id, label]) => (
-            <button key={id} type="button" className={filter === id ? "on" : ""} onClick={() => setFilter(id)}>{label}</button>
-          ))}
-        </div>
+        <Choice
+          className="filters"
+          ariaLabel="Filter projects"
+          value={filter}
+          onChange={setFilter}
+          options={[{ value: "all", label: "All" }, { value: "9:16", label: "9:16 Reels" }, { value: "16:9", label: "16:9" }]}
+        />
       </div>
       <section className="grid">
         {visible.map((p, i) => (
@@ -98,9 +101,8 @@ export function ProjectsPage() {
             </div>
           </article>
         ))}
-        <button
+        <Button
           className={`drop ${drag ? "drag" : ""}`}
-          type="button"
           onClick={() => fileRef.current?.click()}
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
           onDragLeave={() => setDrag(false)}
@@ -113,7 +115,7 @@ export function ProjectsPage() {
           <div className="up"><span className="ms">upload</span></div>
           <strong>Drop a video</strong>
           <span>MP4 or MOV · Auto-caption</span>
-        </button>
+        </Button>
       </section>
       <input ref={fileRef} type="file" accept="video/mp4,video/quicktime,.mp4,.mov" hidden onChange={(e) => {
         const file = e.target.files?.[0];

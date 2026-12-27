@@ -22,7 +22,12 @@ def editor_payload(job, tenant="local"):
     # Never scan the clip inside the request: use the cache, otherwise answer
     # with the centred fallback and compute the real centre in the background.
     face = detect_face_center(d, compute=False)
-    if face.get("pending") and status.get("ready"):
+    # 16:9 does not crop to the face, so opening a ready 16:9 project must not
+    # start the scan. The scan starts only once the project is 9:16 or 4:5
+    # (switching aspect saves and then reloads this payload). A vertical export
+    # computes it too.
+    aspect = (state.get("format") or {}).get("aspect") or "9:16"
+    if face.get("pending") and status.get("ready") and aspect in ("9:16", "4:5"):
         warm_face_center_in_background(d)
     return {
         "project": project_card(job, tenant),

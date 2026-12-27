@@ -61,6 +61,13 @@ export const api = {
   keepCut: (job: string, cutId: number) =>
     fetch(`${API}/api/projects/${encodeURIComponent(job)}/cuts/${cutId}/keep`, { method: "POST", headers: tenantHeaders() }).then((r) => parse<EditorState>(r)),
   process: (job: string) => fetch(`${API}/api/projects/${encodeURIComponent(job)}/process`, { method: "POST", headers: tenantHeaders() }).then((r) => parse<{ started: boolean; job: string }>(r)),
+  uploadExternalAudio: (job: string, file: File) => {
+    const body = new FormData();
+    body.append("file", file, file.name);
+    return fetch(`${API}/api/projects/${encodeURIComponent(job)}/external-audio`, { method: "POST", body, headers: tenantHeaders() }).then((r) => parse<EditorState>(r));
+  },
+  removeExternalAudio: (job: string) =>
+    fetch(`${API}/api/projects/${encodeURIComponent(job)}/external-audio`, { method: "DELETE", headers: tenantHeaders() }).then((r) => parse<EditorState>(r)),
   exportJob: (job: string, captions: "burned" | "srt", script: string) =>
     fetch(`${API}/api/projects/${encodeURIComponent(job)}/export`, {
       method: "POST",

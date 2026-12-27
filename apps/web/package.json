@@ -13,7 +13,9 @@
     "check:api": "python3 ../../scripts/generate_api_types.py --check"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@tanstack/react-router": "^1.171.0",
+    "@techsquidtv/canvas-timeline": "0.9.0",
     "gsap": "^3.15.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

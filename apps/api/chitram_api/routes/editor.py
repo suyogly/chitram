@@ -1,9 +1,15 @@
+import os
 from typing import Annotated
+
+from fastapi import File, UploadFile
+
+from chitram import pipeline
+from starlette.concurrency import run_in_threadpool
 
 from fastapi import APIRouter, Depends, Path
 
 from chitram_api.schemas import CaptionCreate, EditorPatch, EditorPayload, EditorState, PacingPatch, SplitRequest
-from chitram_api.services import cuts, payload, state
+from chitram_api.services import cuts, external_audio, payload, state
 from chitram_api.tenancy import check_job_id, resolve_tenant
 
 router = APIRouter(tags=["editor"])
@@ -65,3 +71,19 @@ def restore_cut(job_id: JobId, cut_id: int, tenant: Tenant):
 @router.post("/api/projects/{job_id}/cuts/{cut_id}/keep", response_model=EditorState)
 def keep_cut(job_id: JobId, cut_id: int, tenant: Tenant):
     return cuts.keep_cut(_job(job_id), cut_id, tenant)
+
+
+@router.post("/api/projects/{job_id}/external-audio", response_model=EditorState)
+async def upload_external_audio(job_id: JobId, tenant: Tenant, file: UploadFile = File(...)):
+    job = _job(job_id)
+    data = await file.read(200 * 1024 * 1024 + 1)
+    if len(data) > 200 * 1024 * 1024:
+        raise pipeline.ChitramError("audio file is larger than 200 MB")
+    if not data:
+        raise pipeline.ChitramError("uploaded audio file is empty")
+    return await run_in_threadpool(external_audio.save_external_audio, job, file.filename or "audio", data, tenant)
+
+
+@router.delete("/api/projects/{job_id}/external-audio", response_model=EditorState)
+def delete_external_audio(job_id: JobId, tenant: Tenant):
+    return external_audio.remove_external_audio(_job(job_id), tenant)

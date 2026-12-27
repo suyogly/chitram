@@ -9,7 +9,7 @@ from starlette.concurrency import run_in_threadpool
 from chitram import pipeline
 from chitram_api.media_response import ranged_file
 from chitram_api.schemas import ExportRequest, ExportResult
-from chitram_api.services import captions, exporting, media, state
+from chitram_api.services import captions, exporting, external_audio, media, state
 from chitram_api.tenancy import check_job_id, resolve_tenant
 
 router = APIRouter(tags=["media"])
@@ -75,3 +75,24 @@ def download_export(job_id: str, name: str, request: Request, tenant: Tenant):
     path = os.path.join(d, "exports", os.path.basename(name))
     mime = "video/mp4" if path.endswith(".mp4") else "application/x-subrip"
     return ranged_file(path, mime, request, download_name=os.path.basename(name))
+
+
+_AUDIO_MIME = {".mp3": "audio/mpeg", ".wav": "audio/wav", ".m4a": "audio/mp4", ".mp4": "audio/mp4",
+               ".aac": "audio/aac", ".ogg": "audio/ogg", ".oga": "audio/ogg", ".opus": "audio/ogg",
+               ".flac": "audio/flac", ".webm": "audio/webm"}
+
+
+@router.get("/api/t/{tenant}/projects/{job_id}/media/external-audio", include_in_schema=False)
+@router.get("/api/projects/{job_id}/media/external-audio")
+def external_audio_file(job_id: str, request: Request, tenant: Tenant):
+    job_id = check_job_id(job_id)
+    d = pipeline.job_dir(job_id, tenant)
+    st = state.load_state(job_id, tenant)
+    path = external_audio.audio_path(d, st)
+    if not path:
+        # after undo/redo the state may point at no clip while the file is still stored
+        folder = external_audio.audio_dir(d)
+        names = sorted(n for n in os.listdir(folder) if n.startswith("audio.")) if os.path.isdir(folder) else []
+        path = os.path.join(folder, names[0]) if names else ""
+    ext = os.path.splitext(path)[1].lower()
+    return ranged_file(path, _AUDIO_MIME.get(ext, "application/octet-stream"), request)
