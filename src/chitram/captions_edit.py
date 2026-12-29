@@ -313,7 +313,7 @@ def rebuild_html(src_html, groups, style_doc, frame, version):
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="captions-%s" data-start="0" data-duration="%s" data-width="%d" data-height="%d">
+    <div id="root" data-composition-id="captions-%s" data-start="0" data-duration="%s" data-width="%d" data-height="%d" data-cap-width="%s">
       <video id="src" class="clip" src="assets/media/source.mp4" data-start="0" data-duration="%s" data-track-index="0" data-has-audio="true" playsinline></video>
       <div id="captions" data-track-kind="captions">
       %s
@@ -325,10 +325,52 @@ def rebuild_html(src_html, groups, style_doc, frame, version):
       window.__timelines = window.__timelines || {};
       window.__timelines["captions-%s"] = tl;
       tl.seek(0);
+      // Moved captions stay inside the frame: shift a dragged caption back in
+      // if its box would cross an edge (same as the editor preview).
+      (function () {
+        var root = document.getElementById("root");
+        var W = parseFloat(root.getAttribute("data-width")) || root.clientWidth;
+        var H = parseFloat(root.getAttribute("data-height")) || root.clientHeight;
+        var mx = W * 0.02, my = H * 0.01;
+        // The editor preview draws size_px as CSS pixels on its preview frame
+        // (640 px wide for 16:9, 360 for 4:5, 329 for 9:16). Moved or resized
+        // captions are scaled by output width / preview width so they wrap and
+        // look the same as the preview. Unmoved captions keep the approved size.
+        var previewW = W > H ? 640 : (Math.abs(W / H - 0.8) < 0.03 ? 360 : 329);
+        var fscale = W / previewW;
+        var widthSet = root.getAttribute("data-cap-width") === "1";
+        var groups = document.querySelectorAll(".grp");
+        for (var k = 0; k < groups.length; k++) {
+          var gg = groups[k];
+          var moved = (gg.style.transform || "").indexOf("translate(-50%%") >= 0;
+          if (!moved && !widthSet) continue;
+          // The font size lives on .caption-copy, so scale that element (scaling
+          // the group itself left the text at its unscaled size).
+          var cp = gg.querySelector(".caption-copy") || gg;
+          var fs = parseFloat(getComputedStyle(cp).fontSize);
+          if (fs > 0) cp.style.fontSize = (fs * fscale).toFixed(2) + "px";
+          if (!widthSet) {
+            var ln = gg.querySelector(".caption-line");
+            if (ln && ln.scrollWidth > W * 0.96) ln.style.transform = "scale(" + (W * 0.96 / ln.scrollWidth).toFixed(4) + ")";
+          }
+        }
+        for (var i = 0; i < groups.length; i++) {
+          var g = groups[i];
+          var isMoved = (g.style.transform || "").indexOf("translate(-50%%") >= 0;
+          if (!isMoved && !widthSet) continue;
+          var w = g.offsetWidth, h = g.offsetHeight;
+          var left = parseFloat(g.style.left), top = parseFloat(g.style.top);
+          if (isNaN(left) || isNaN(top)) continue;
+          var nl = w >= W - 2 * mx ? W / 2 : Math.min(Math.max(left, mx + w / 2), W - mx - w / 2);
+          var nt = h >= H - 2 * my ? H / 2 : Math.min(Math.max(top, my + h / 2), H - my - h / 2);
+          g.style.left = nl.toFixed(1) + "px";
+          g.style.top = nt.toFixed(1) + "px";
+        }
+      })();
     </script>
   </body>
 </html>
-""" % (orientation, w, h, css, version, duration, w, h, duration, "\n      ".join(parts),
+""" % (orientation, w, h, css, version, duration, w, h, "1" if _width_css(gstyle.get("caption_width")) else "0", duration, "\n      ".join(parts),
        "\n      ".join(js), version)
     return doc
 
@@ -399,6 +441,23 @@ def _position_css(position, width, height, group_index):
     return ""
 
 
+def _width_css(caption_width):
+    """A chosen caption box width (% of frame). 0/None keeps the approved one-line look."""
+    try:
+        pct = float(caption_width or 0)
+    except (TypeError, ValueError):
+        pct = 0
+    if pct <= 0:
+        return ""
+    pct = max(10.0, min(100.0, pct))
+    return ("      .grp { width: %(p)s%% !important; }\n"
+            "      .grp .caption-pill { width: 100%%; max-width: 100%%; }\n"
+            "      .caption-line { flex-wrap: wrap; white-space: normal; row-gap: 0.1em; }\n"
+            "      .grp .caption-copy, .grp .caption-line { width: 100%%; max-width: 100%%; align-items: center; }\n"
+            "      .grp .caption-copy { align-items: stretch; }\n"
+            "      .grp { height: auto; min-height: 120px; }\n" % {"p": ("%g" % pct)})
+
+
 def _css(st, w, h):
     size = st.get("size_px", 25)
     spoken = st.get("color_spoken", "#fcbe11")
@@ -420,6 +479,7 @@ def _css(st, w, h):
       .caption-copy { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%%;
                       color: %(unspoken)s; font-size: %(size)spx; line-height: 1.2; white-space: nowrap; overflow: visible; }
       .caption-line { display: flex; align-items: baseline; justify-content: center; gap: 0 %(gap)sem; white-space: nowrap; overflow: visible; }
+%(width_css)s
       .caption-word { display: inline-block; color: %(unspoken)s;
                       -webkit-text-stroke: %(stroke)s; paint-order: stroke fill; }
       .caption-letter { display: inline-block; }
@@ -438,6 +498,7 @@ def _css(st, w, h):
         "ls_emph": st.get("letter_spacing_emph", "-0.055em"),
         "font_deva": st.get("font_deva", "Noto Sans Devanagari"), "wt_deva": st.get("font_weight_deva", 350),
         "ls_deva": st.get("letter_spacing_deva", "-0.065em"),
+        "width_css": _width_css(st.get("caption_width")),
     }
 
 

@@ -18,7 +18,10 @@ pipeline/original/        exact approved processing code (byte-identical copies,
   job1-v2/{verify,verify_retakes,check_audio,atoms}.py  verification helpers from the approved run
 pipeline/reference/       older/reference scripts and earlier skill notes
 pipeline/HANDOFF_SHA256SUMS  checksums of the handoff archive contents
-src/chitram/              wrappers: jobs, steps, legacy path handling, CLI
+src/chitram/              pipeline wrappers: jobs, steps, CLI, MCP helpers
+apps/api/                 FastAPI HTTP API (OpenAPI at /docs)
+apps/web/                 React + Vite + TanStack Router editor
+packages/contracts/       shared API notes for later clients
 mcp/server.py             local stdio MCP server (stdlib only) + client config examples
 skills/chitram/SKILL.md   full instructions (linked from .agents/skills, .claude/skills, ./SKILL.md)
 examples/grok-bot-test/   approved inputs, expected outputs, HyperFrames caption templates
@@ -85,6 +88,51 @@ CHITRAM_TEST_SOURCE=/workspace/video-editor/projects/grok-bot-test/input/grok_bo
 ```
 
 Without `CHITRAM_TEST_SOURCE` the media steps are skipped (the source video is not in the repo).
+
+## Web UI
+
+The monorepo keeps the pipeline, API, and web app separate. The React app talks only to the FastAPI API.
+
+One command starts everything: the API, the job worker processes, and the web app.
+
+```
+chitram start                 # API + workers + built web app at http://127.0.0.1:8765
+chitram start --dev           # same, with the Vite dev server (/api proxy) instead of the built app
+chitram start --workers 2 --port 8765
+```
+
+The frontend is built automatically when it is missing or out of date (`--rebuild` forces it,
+`--no-build` skips it). Uploads are queued in a durable queue and processed by the worker
+processes, not by the API, so more workers can be added with `--workers`. A worker that dies is
+restarted. Ctrl+C stops the API, the workers, and the dev server together.
+
+The older separate commands still work:
+
+```
+make install
+make seed
+make build
+make api          # serves the API and the built web app at http://127.0.0.1:8765
+```
+
+For frontend development, run the API and Vite together:
+
+```
+make api
+make web          # http://127.0.0.1:5173 proxies /api to the backend
+```
+
+OpenAPI docs: http://127.0.0.1:8765/docs
+
+Drop an MP4 or MOV to create a job. Upload streams to disk, processing runs in the background, and
+`GET /api/projects/{id}/status` reports progress. `GEMINI_API_KEY` is required for a new video.
+The demo seed builds projects from the approved fixtures and the design still.
+
+The UI covers Projects, the caption editor (Style / Cuts / Format), timeline editing, and Export
+(burned-in MP4 or SRT). Approved defaults stay: 25 px captions, spoken `#fcbe11`, unspoken `#A6A6A6`,
+3–4 words, locked fonts, pause cut only above 1.5 s with 0.5 s air, romanized `kinaki` / `gardaichhu` / `tar`.
+Login, payments, and Supabase are not built yet. Jobs stay tenant-scoped under `data/jobs/<tenant>/` so
+accounts and object storage can be added later without moving the pipeline.
 
 ## Later: hosted multi-tenant
 

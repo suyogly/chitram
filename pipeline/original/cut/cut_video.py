@@ -293,12 +293,23 @@ def build_edl(args, probe, smap, words, repaired, decisions, db):
             st = min(st, on0 - 0.02)
         off1 = repaired[w1]["cut_end"]
         seg_end = max([sg["end"] for sg in segs if sg["start"] - 0.05 <= repaired[w1]["start"] <= sg["end"] + 0.05] or [off1])
-        off1 = max(off1, seg_end)
+        # Only carry the removal on to the end of the speech segment when no later word
+        # starts inside that segment. When the discarded take ends mid-segment (the
+        # speaker kept talking), extending to the segment end deleted the kept words
+        # that followed it.
+        nxt_word_start = repaired[w1 + 1]["cut_start"] if w1 + 1 < len(repaired) else None
+        if nxt_word_start is None or nxt_word_start >= seg_end - 0.05:
+            off1 = max(off1, seg_end)
         if w1 + 1 < len(words):
             nxt = repaired[w1 + 1]["cut_start"]
             nxt_seg = min([sg["start"] for sg in segs if sg["start"] >= off1 - 0.01] or [nxt])
-            en = min(off1 + margin, min(nxt, nxt_seg) - 0.02)
+            limit = min(nxt, nxt_seg)
+            en = min(off1 + margin, limit - 0.02)
             en = max(en, off1 + 0.02)
+            if en > limit:
+                # the next kept word starts right after the discarded take: never let the
+                # removal reach its start, or that word is dropped from the captions
+                en = max(off1, limit)
         else:
             en = dur
         removals.append({"start": st, "end": en, "kind": r.get("label", "retake"), "reason": r["reason"],
@@ -306,9 +317,21 @@ def build_edl(args, probe, smap, words, repaired, decisions, db):
         retaken_words.update(range(w0, w1 + 1))
 
     def removed_len(t0, t1):
-        tot = 0.0
-        for rm in removals:
-            tot += max(0.0, min(t1, rm["end"]) - max(t0, rm["start"]))
+        # union of the removals inside [t0, t1]: overlapping retake removals (an
+        # opening removal that contains smaller ones) must not be counted twice
+        spans = sorted((max(t0, rm["start"]), min(t1, rm["end"])) for rm in removals)
+        tot, cur0, cur1 = 0.0, None, None
+        for a, b in spans:
+            if b <= a:
+                continue
+            if cur1 is None or a > cur1:
+                if cur1 is not None:
+                    tot += cur1 - cur0
+                cur0, cur1 = a, b
+            else:
+                cur1 = max(cur1, b)
+        if cur1 is not None:
+            tot += cur1 - cur0
         return tot
 
     def fully_removed(t0, t1):
@@ -440,6 +463,22 @@ def build_edl(args, probe, smap, words, repaired, decisions, db):
         m["start"] = round(m["start_frame"] / fps, 4)
         m["end"] = round(m["end_frame"] / fps, 4)
     merged_r = [m for m in merged_r if m["end_frame"] > m["start_frame"]]
+    # Frame rounding can push a retake removal's end a few ms past the start of the
+    # next kept word, and the caption step then drops that word. Pull such an end
+    # back to the frame at or before that word start.
+    import math
+    for m in merged_r:
+        if not any(p.get("kind") not in ("pause", "lead_in", "tail") for p in m["parts"]):
+            continue
+        for i, rp in enumerate(repaired):
+            if i in retaken_words:
+                continue
+            ws = rp["start"]
+            if m["start"] < ws < m["end"] - 1e-6:
+                f = int(math.floor(ws * fps + 1e-6))
+                if f > m["start_frame"]:
+                    m["end_frame"] = f
+                    m["end"] = round(f / fps, 4)
     keeps = []
     cur = 0
     for m in merged_r:

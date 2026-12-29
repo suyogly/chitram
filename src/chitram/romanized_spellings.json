@@ -6,8 +6,38 @@
     "तर": "tar"
   },
   "avoid": {
-    "किनकि": ["kinki"],
-    "गर्दैछु": ["gardeichu"],
-    "तर": ["tara"]
-  }
+    "किनकि": [
+      "kinki"
+    ],
+    "गर्दैछु": [
+      "gardeichu"
+    ],
+    "तर": [
+      "tara"
+    ]
+  },
+  "phrases": [
+    {
+      "original": [
+        "सुयोग",
+        "लि",
+        "डट",
+        "कम"
+      ],
+      "replace": [
+        "suyogly.com"
+      ],
+      "note": "Suyog Lee dot com -> suyogly.com"
+    },
+    {
+      "original": [
+        "सुयोग",
+        "लि"
+      ],
+      "replace": [
+        "suyogly"
+      ],
+      "note": "Suyog Lee -> suyogly; सुयोग देव खनाल stays Suyog Dev Khanal"
+    }
+  ]
 }
