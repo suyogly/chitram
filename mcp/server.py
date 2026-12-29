@@ -86,6 +86,32 @@ HANDLERS = {
     "chitram_set_caption_style": lambda a: __import__("chitram.captions_edit", fromlist=["set_caption_style"]).set_caption_style(a["job"], a["patch"], a.get("tenant", "local"), a.get("groups")),
 }
 
+
+def with_macos_setup(fn):
+    def call(a):
+        from chitram import launcher
+        if sys.platform == "darwin":
+            launcher.ensure_ssl_certificates()
+            # The MCP server uses the standard library, so certifi may not be installed.
+            # Use macOS's trusted CA bundle while keeping certificate verification enabled.
+            if not os.environ.get("SSL_CERT_FILE") and not os.environ.get("SSL_CERT_DIR"):
+                import ssl
+                paths = ssl.get_default_verify_paths()
+                cafile = paths.cafile or paths.openssl_cafile
+                if (not cafile or not os.path.isfile(cafile)) and not (
+                    paths.capath and os.path.isdir(paths.capath)
+                ) and os.path.isfile("/etc/ssl/cert.pem"):
+                    os.environ["SSL_CERT_FILE"] = "/etc/ssl/cert.pem"
+        if not pipeline._key_present():
+            launcher.load_gemini_key_from_keychain()
+        return fn(a)
+    return call
+
+
+for _tool in ("chitram_doctor", "chitram_transcribe", "chitram_normalize"):
+    HANDLERS[_tool] = with_macos_setup(HANDLERS[_tool])
+
+
 INSTRUCTIONS = ("Chitram: automatic cuts + Nepali/English captions. Before calling tools, read the skill: "
                 "resources/read chitram://skill, the chitram_get_skill tool, or prompts/get 'chitram'. "
                 "Order: create_job -> transcribe -> normalize -> (audit corrections) -> analyze_cut -> review retakes -> "

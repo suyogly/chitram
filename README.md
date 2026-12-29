@@ -1,8 +1,68 @@
 # Chitram
 
-Captioning tool + automatic cuts for talking-head videos (Nepali/English). Local backend with an MCP server for
-OpenCode, Claude Code, Codex or Grok Bot. Job folders are scoped by tenant (`data/jobs/<tenant>/<job>`) so a hosted,
-logged-in multi-tenant service can be added later without moving the pipeline.
+Chitram cuts talking-head videos and adds captions in romanized Nepali or in Devanagari with English. Its MCP server lets an AI agent run that process, step by step. It creates a job from a local video, transcribes the audio with Google Gemini, shortens long pauses and removes selected retakes, builds and renders captions, and checks the result.
+
+## Who can call it
+
+Any MCP client that can start a local process and communicate over standard input and output (stdio). The repository includes connection instructions for Claude Code, OpenCode, Codex, and Grok Bot. A person can also use the command-line interface or the local web editor.
+
+The server runs on the user's own computer. It does not provide a hosted endpoint.
+
+## Start the server
+
+The MCP server itself uses only the Python 3 standard library (the project requires Python 3.10 or newer). From the repository root:
+
+```sh
+python3 mcp/server.py
+```
+
+It waits for MCP messages on standard input and exits when that input closes. Normally the agent starts it for you.
+
+- **Claude Code:** open the repository. The root `.mcp.json` defines the server.
+- **OpenCode:** open the repository. The root [opencode.json](opencode.json) defines the server; [mcp/opencode.json](mcp/opencode.json) is an identical copy for merging into another configuration. OpenCode can start in the repository root or a subdirectory. See [mcp/README.md](mcp/README.md) for checking the connection.
+- **Codex:** copy [mcp/codex.config.toml](mcp/codex.config.toml) to `.codex/config.toml`, trust the project, and start Codex from the repository root.
+- **Grok Bot or another client:** use the command `python3 mcp/server.py` from the repository root, or give the absolute path to `mcp/server.py`.
+
+Example using the repository's Codex file:
+
+```toml
+[mcp_servers.chitram]
+command = "python3"
+args = ["mcp/server.py"]
+```
+
+Starting the server only connects the agent. Processing a video also needs FFmpeg and ffprobe, a Python environment with NumPy and faster-whisper for cutting, Node.js with npx for HyperFrames caption rendering, and a Gemini API key. Jobs are stored in `data/jobs/<tenant>/<job>`, or under `CHITRAM_JOBS_DIR` if set. Creating a job copies the video; the original video is not modified.
+
+## What an agent can do
+
+The server exposes 22 tools. An agent should first read the instructions through the `chitram_get_skill` tool, the `chitram://skill` resource, or the `chitram` prompt.
+
+The usual sequence is:
+
+1. Create a job from a local video (`chitram_create_job`).
+2. Transcribe it and prepare both caption languages (`chitram_transcribe`, `chitram_normalize`). Correct words if needed (`chitram_apply_corrections`).
+3. Find pauses and possible retakes, save decisions, and cut the video (`chitram_analyze_cut`, `chitram_set_cut_decisions`, `chitram_apply_cut`).
+4. Build and render captions with HyperFrames (`chitram_build_captions`, `chitram_render_captions`), then verify the result (`chitram_verify`).
+
+Other tools check the setup, list jobs, show job status, inspect audio and aspect ratio, make a vertical crop, and edit the timeline or captions.
+
+## Authentication and secrets
+
+Transcription and caption-language preparation need a Gemini key, provided through `GEMINI_API_KEY` in the environment of the MCP server process or, on macOS, through the Keychain. If neither provides it, those two tools return an error. The diagnostic tool `chitram_doctor` reports only whether the key is present.
+
+None of the client configuration files (`.mcp.json`, `opencode.json`, `mcp/claude-code.mcp.json`, `mcp/opencode.json`, and `mcp/codex.config.toml`) contains a key. The `.gitignore` file excludes `.env` files and `*.key` files. Make sure the client passes this environment variable to the server process.
+
+On macOS, when the environment variable is not set, both the MCP server and the web-app launcher can load the key from the login Keychain item `chitram-gemini` (or the item named by `CHITRAM_KEYCHAIN_SERVICE`). An environment variable takes precedence.
+
+Chitram sends audio extracted from the video to Gemini for transcription, and sends transcript text to Gemini to prepare the captions. The default transcription step does not upload the video itself. Video cutting and caption rendering run locally.
+
+The MCP server has no login or per-user permissions of its own. The client that launches it can call every tool, with the file access of the local user running the process. Job folders are grouped by a `tenant` name, but the caller supplies that name and can also pass an absolute job directory, so it is not a security boundary. Connect only clients you trust.
+
+## Where this server fits
+
+It fits when one person, or their trusted local agent, wants to cut and caption a talking-head video while reviewing individual steps, such as which repeated takes to remove. The same pipeline is available to several agents through one interface.
+
+It is the wrong tool for a hosted service shared by multiple users, remote access over the web, or fully offline processing of a new video, because new transcriptions and language preparation use Gemini. If you only want to run one command yourself, the command-line interface is more direct. If you prefer to drag captions and adjust cuts visually, use the web editor.
 
 **Agents: read [skills/chitram/SKILL.md](skills/chitram/SKILL.md) first.**
 

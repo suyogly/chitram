@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "chitram": {
+      "type": "local",
+      "command": [
+        "python3",
+        "-c",
+        "import os, runpy, sys\nd = os.getcwd()\nwhile not (os.path.isfile(os.path.join(d, 'mcp', 'server.py')) and os.path.isfile(os.path.join(d, 'src', 'chitram', '__init__.py'))):\n    parent = os.path.dirname(d)\n    if parent == d:\n        sys.exit('Chitram MCP: start OpenCode inside the chitram repository, or configure an absolute path to mcp/server.py.')\n    d = parent\nos.chdir(d)\np = os.path.join(d, 'mcp', 'server.py')\nsys.argv = [p]\nsys.path.insert(0, os.path.dirname(p))\nrunpy.run_path(p, run_name='__main__')"
+      ],
+      "cwd": ".",
+      "enabled": true
+    }
+  }
+}
